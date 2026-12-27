@@ -83,6 +83,9 @@ def experiments():
     X["share"] = [job("share", f"share{i}", p, 500 + s, m, dict(steps=6000), save=True, arm=a, pair=i)
                   for i, p in enumerate(spec.share_pairs()) for a, m in (("stream1", dict(d=1)), ("stream8_rank1", dict(d=8, rk=1)), ("stream2_rank1", dict(d=2, rk=1)))
                   for s in range(8)]
+    pr = spec.share_pairs()
+    X["share_layers"] = [job("share_layers", f"share{i}", pr[i], 500 + s, dict(d=1, L=L), dict(steps=6000), pair=i, L=L) for i in (0, 2, 4, 6, 7) for L in (1, 3) for s in range(8)]
+    X["grouping"] = [job("grouping", k, spec.grouping(k), 550 + s, dict(d=2), dict(steps=6000), save=True, kind=k) for k in ("mixed", "same") for s in range(16)]
     C = []
     for r in spec.E5_R:
         for hard in (False, True):

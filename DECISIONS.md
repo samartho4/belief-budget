@@ -67,3 +67,12 @@ Format: what was open, what I chose, what else I considered, why.
 - Pilots (28 Dec, before the freeze) used one 4-factor process, a few pairs, and the slow/hard
   pair. They suggested the hypotheses; the frozen runs use new processes, new seeds, stated criteria.
 - Considered: calling everything exploratory; or pre-registering without pilots.
+
+## D10. Ways the first sharing results changed the plan (28 Dec, 03:55)
+- Saw: with one dimension, two equally valuable beliefs are stored as their sum OR their difference.
+  The two are equivalent by symmetry, so a probe for "the" predicted mixture fails on half the seeds.
+- Chose: score the better of the equivalent mixtures, and say so. Considered: aligning signs per model by
+  hand; dropping the probe result.
+- Saw: a minority of seeds share even when memories differ a lot. All-layer probes recover both beliefs
+  there, i.e. the model uses the two layers as two storage slots.
+- Chose: add a follow-up with 1, 2 and 3 layers (not pre-registered, reported as exploratory).

@@ -82,6 +82,12 @@ def share_pairs(v=0.15):
     return [Process((fac(2, a, v), fac(2, b, v))) for a, b in E4_EPS]
 
 
+# ---- E4b (addendum): four equally valuable beliefs, two forget fast and two slowly, two dimensions
+def grouping(kind="mixed", v=0.12):
+    eps = dict(mixed=(0.015, 0.21, 0.025, 0.17), same=(0.07, 0.07, 0.07, 0.07))[kind]     # slow, fast, slow, fast
+    return Process(tuple(fac(2, e, v) for e in eps))
+
+
 # ---- E5: a slow belief (plain or hard) against a fast plain one worth 1/r as much
 E5_R = [0.5, 0.7, 0.85, 1.0, 1.2, 1.5, 2.0, 3.0, 5.0]
 SLOW = (2, 0.02, 0.25)

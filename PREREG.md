@@ -56,3 +56,12 @@ averaged over processes, widths and seeds.
   queries correctly and is within 0.5% of the optimal loss, while linear probes on all layers
   concatenated, at the last write position, get mean R² < 0.1 for register bits older than the last
   two tokens.
+
+## Addendum A — 28 Dec, 04:05, after seeing H4's runs, before running these
+- **H4b (who shares with whom).** Four equally valuable binary beliefs, two with long memory and two with
+  short, in a width-2 stream. The read-out alone does not care which beliefs pair up, so if pairing
+  were indifferent the two long-memory beliefs would share a direction in 1/3 of the seeds. Prediction: they
+  do in ≥ 80% of the seeds in which all four beliefs are at least partly kept (retention > 0.1). Control: four
+  beliefs with equal memory should pair up at random (no pairing above 60%).
+- **Layers (exploratory, no criterion).** If the minority of seeds that share despite different memories
+  does so by using the two layers as two filters, 1-layer models should show no such minority.
