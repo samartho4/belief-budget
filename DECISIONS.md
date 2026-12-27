@@ -1,0 +1,69 @@
+# Running decision log
+
+Taste and design decisions that were not specified in the brief, logged as they came up.
+Format: what was open, what I chose, what else I considered, why.
+
+## D1. Which question to ask (28 Dec, after the literature pass)
+- Open: the brief leaves the concrete question and framework to me.
+- Chose: "When a transformer cannot hold every belief, which one does it give up, and what is the
+  *currency* of that choice: loss per dimension, loss per bit, belief variance, or ease of learning?"
+- Considered:
+  1. Shrink d_model on Mess3 and watch the fractal degrade. Already done publicly
+     (llevadot11/belief-geometry-finite-capacity; KyleJWright/squeezing-belief-geometries).
+  2. Test Shai et al.'s conjecture that rate-distortion predicts geometry *during training*.
+  3. Grid-world agents with bounded memory (Tishby & Polani framing).
+  4. Joint vs factored representation under pressure (Shai et al. 2026 already covers most of it).
+- Why: Wright's repo already shows a narrow model drops one of two processes, "cheapest first", but
+  with one pair in which every currency agrees. The open question is which currency is the real one.
+
+## D2. How to use agents
+- Open: the brief says "swarm" but not for what.
+- Chose: do reading, design and main code in one head; use separate agents only where independence
+  buys something (blind re-implementation from a written spec, adversarial review).
+- Considered: a research swarm for the literature; splitting experiments across agents.
+- Why: the reading shapes the question, so it has to sit in one context. Two CPU cores also mean
+  parallel agents would only queue for compute.
+
+## D3. Process class: products of n-state switching processes
+- Open: brief asks for "a class of processes" that big transformers learn and small ones cannot.
+- Chose: independent factors, each an n-state sticky hidden category with noisy emission
+  (n=2 telegraph, n=3 Mess3-type). Four knobs per belief that can be set separately: value (nats),
+  read-out dimensions (n-1), bits, and memory length. Tokens are the composite symbol.
+- Considered: Mess3 / RRXOR from the paper; group walks (S3, A5); grid worlds; Bloch-walk factors.
+- Why: to tell currencies apart, the currencies must be separately adjustable. Mess3 has one size
+  and degenerate directions; group walks mix up representation and computation.
+
+## D4. A "computational twin" to separate holding a belief from computing it
+- Chose: hard version of any factor = running sum mod n of the same symbols. Same value, same bits,
+  same read-out dimensions, but evidence appears only after comparing neighbouring tokens.
+- Considered: parity since last reset (even process); non-abelian group products; double sums.
+- Why: it changes exactly one thing.
+
+## D5. What "narrow" means: only the residual stream shrinks
+- Chose: heads (4), head size (4) and MLP (64) stay fixed while d_model goes 1..8. No LayerNorm.
+  Relative position bias, so positions do not use up residual dimensions.
+- Considered: scaling heads and MLP with d (GPT-style); keeping LayerNorm and absolute positions.
+- Why: at d = 1..8, LayerNorm removes about two dimensions and positions use more, so "width 3" would
+  not mean three usable numbers. The standard version is run as a robustness check instead.
+
+## D6. Own trainer in C instead of PyTorch/JAX
+- Considered: JAX with vmap (measured 6 ms/step per model), PyTorch.
+- Why: two CPU cores, no GPU. With 1-8 numbers per position the frameworks are mostly overhead; the C
+  version runs at 1-2 ms/step, which buys seeds. Gradients are tested against JAX autodiff.
+
+## D7. Main outcome: per-belief retention from exact KL, not probe R^2
+- Chose: retention_k = 1 - KL(true || model marginal for factor k) / KL(true || uniform).
+- Considered: linear-probe R^2 (field standard); total loss only.
+- Why: it says what the model *uses*, has a natural 0 and 1, and probes are then a second,
+  independent reading instead of the headline.
+
+## D8. Theory computed as an optimum, not as a formula
+- Chose: numerically exact optimum for each kind of scarcity (d numbers + softmax; bits via the
+  information bottleneck; one filter per direction), all from the process alone.
+- Considered: Gaussian approximations (PCA / water-filling), which are closed-form but wrong for
+  strongly predictive or many-way beliefs.
+
+## D9. Pilot runs first, then freeze
+- Pilots (28 Dec, before the freeze) used one 4-factor process, a few pairs, and the slow/hard
+  pair. They suggested the hypotheses; the frozen runs use new processes, new seeds, stated criteria.
+- Considered: calling everything exploratory; or pre-registering without pilots.

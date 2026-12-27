@@ -1,0 +1,58 @@
+# Predictions and criteria, frozen before the main runs
+
+Frozen 28 Dec 2026. Commit order in this repository shows what was fixed before what.
+
+**Question.** When a transformer cannot hold every belief about its data-generating process, which
+belief does it give up, and which theory predicts the choice?
+
+**Data.** Products of independent n-state switching processes (`beliefbudget/process.py`,
+`experiments/spec.py`). For each belief k the exact Bayesian prediction p_k is known.
+**Outcome.** retention_k = 1 − KL(p_k ‖ model's marginal for k) / KL(p_k ‖ uniform), averaged over
+512 held-out sequences × 32 positions. 1 = held exactly, 0 = absent.
+
+## What I had already seen (pilot, not used in any result)
+One 4-belief process at widths 1–7 and 16, three equal-value pairs plus three unequal pairs at width
+1 (some with a wide stream and rank-1 read-out), one 2-way/8-way pair with few dimensions or few
+bits, one plain/hard pair at four value ratios (4 seeds). They suggested H1–H5 below. The main runs
+use other processes or parameters, new training seeds, and more of both.
+
+## Theories compared (all computed from the process alone, `results/predictions.json`)
+- **Best d-number code**: the loss-optimal predictor whose logits are linear in d numbers.
+- **Whole dimensions**: same currency, but each belief gets an integer number of dimensions.
+- **Rate–distortion**: optimal split of a *bit* budget between beliefs (information bottleneck),
+  at the same total retained information as the model being scored.
+- **Belief variance**: top-d principal components of the belief vector, with the best read-out.
+- **Most valuable first**: beliefs in order of total value, not value per dimension.
+- **Learned first**: beliefs in the order in which a wide model reaches 50% retention.
+- **Equal shares**: every belief keeps the same fraction.
+Error of a theory = mean absolute difference between predicted and observed retention over beliefs,
+averaged over processes, widths and seeds.
+
+## Hypotheses and what would count against them
+- **H0 (sufficiency).** Wide models (d = D + 6) retain ≥ 97% on average in every plain process.
+- **H1 (currency).** On 24 random plain processes at widths 1…min(D−1, 6), the best d-number code
+  has error ≤ 0.10 and every rival outside its family (rate–distortion, belief variance, most
+  valuable first, learned first, equal shares) has an error at least 1.5× larger.
+  *Fails if any of them comes within 1.5×.*
+- **H2 (loss).** Total retained information is within 0.05 of the best d-number code on average and
+  never exceeds it by more than 0.005.
+- **H3 (dimensions vs bits).** On the 2-way/12-way pair (chosen from theory because the two currencies
+  disagree): with one noiseless dimension the 2-way belief is kept (> 0.9) and the 12-way one is not
+  (< 0.1). With a noisy 16-dimensional channel instead, rate–distortion has error ≤ 0.12 and beats
+  the dimension theory; with few dimensions it is the other way round.
+- **H4 (sharing needs equal memory).** Two equally valuable beliefs, one dimension. Sharing index
+  = smaller / larger retention. Stream of width 1: index > 0.8 when memories match, < 0.25 when they
+  differ 8-fold or more. Same pairs, stream of width 8 but rank-1 read-out: index > 0.7 throughout.
+  *A read-out-only account predicts no dependence on memory in either arm.*
+- **H5 (hard beliefs are locked out).** One dimension, slow belief vs fast belief. Both plain: the more
+  valuable one is kept in ≥ 90% of seeds at ratios ≤ 0.7 and ≥ 1.5. Slow one hard: still lost in more
+  than half of the seeds when it is worth twice as much. With a 2000-step head start it is kept in
+  ≥ 90% of seeds at ratio 2, so the narrow model *can* hold it.
+- **H6 (boundary of H1).** On 16 random processes that mix plain and hard beliefs, the error of the best
+  d-number code is at least twice its error in H1.
+- **H7 (what to probe for).** In width-1 models that share, a linear probe for the predicted mixture
+  reaches R² > 0.9 while probes for either true belief stay below 0.7.
+- **H8 (Q2 in the brief).** On the random-access-memory process a small transformer answers ≥ 99% of
+  queries correctly and is within 0.5% of the optimal loss, while linear probes on all layers
+  concatenated, at the last write position, get mean R² < 0.1 for register bits older than the last
+  two tokens.
