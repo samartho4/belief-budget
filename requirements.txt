@@ -1,0 +1,16 @@
+# Versions used for the study (Python 3.13). `pip install -e .` installs the toy part without pins.
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+jax==0.12.2
+jaxlib==0.12.2
+optax==0.2.9
+pytest==9.1.1
+# Pythia part (pip install -e ".[pythia]")
+torch==2.16.0
+transformers==5.27.1
+safetensors==0.8.0
+tokenizers==0.23.3
+huggingface_hub==2.8.0
+zstandard==0.26.0
+requests==2.34.2

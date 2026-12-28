@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "What a transformer gives up when it cannot hold every belief"
+authors:
+  - family-names: Sharma
+    given-names: Samarth
+date-released: 2026-12-29
+version: 0.1.0
+repository-code: "https://github.com/samartho4/belief-budget"
+license: MIT
+abstract: >-
+  Pre-registered tests of which beliefs a capacity-limited transformer keeps, on about 2,100 small
+  transformers trained on processes with exactly known beliefs and on ten Pythia training runs. A narrow model
+  keeps what a wide model learns first; hard-to-compute beliefs lose their place; two beliefs share a dimension
+  only if they forget at similar speeds; and small language models keep what a larger model at equal loss has.
+keywords:
+  - interpretability
+  - belief states
+  - hidden Markov models
+  - transformers
+  - Pythia
+  - pre-registration

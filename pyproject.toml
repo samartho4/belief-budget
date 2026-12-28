@@ -1,8 +1,18 @@
 [project]
 name = "beliefbudget"
 version = "0.1.0"
+description = "What a transformer gives up when it cannot hold every belief"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Samarth Sharma"}]
 requires-python = ">=3.10"
 dependencies = ["numpy", "scipy", "matplotlib", "jax", "optax", "pytest"]
+
+[project.optional-dependencies]
+pythia = ["torch", "transformers", "safetensors", "tokenizers", "huggingface_hub", "zstandard", "requests"]
+
+[project.urls]
+Repository = "https://github.com/samartho4/belief-budget"
 [tool.pytest.ini_options]
 pythonpath = ["."]
 
