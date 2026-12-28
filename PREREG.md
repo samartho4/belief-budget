@@ -314,3 +314,26 @@ puts 0.997 at one thousand steps before the end. Scoring the 14m and 31m runs (b
   curve (0.795 and 0.841).
 - Reported, not predicted: how much averaging each run's per-token losses over its last four checkpoints
   lowers the disagreement between the two runs.
+
+## Addendum N — 28 Dec, 21:17, runs with the same start and the same data order. Written before scoring weight-seed 2
+Seen so far (after Addendum K, exploratory): weight-seed 1 changes on the same tokens as the original far more
+than any other pair does. Correlation over tokens of the per-token change between steps 100,000 and 143,000:
+original vs weight-seed 1 0.51, against 0.12 for original vs seed 1 and 0.19 for weight-seed 1 vs seed 1; between
+64,000 and 100,000, 0.16 against 0.01-0.03. Yet at step 100,000 the two disagree only a little less than unrelated
+runs (0.279 against 0.300-0.312). The model cards say the weight-seed runs keep the original's data order; they
+also restart from the original's weights (Addendum K; weight-seed 2 checked the same way just now: different at
+step 0, the original's weights at step 1). If so, the original and the weight-seed runs differ only in
+uncontrolled numerical details, and the question becomes how much of two runs' disagreement survives sharing
+both the start and the data order.
+
+**Set-up.** Score weight-seed 2 at steps 64,000, 100,000 and 143,000 (full context). Change = per-token loss at
+the later step minus the earlier one; correlations over tokens with gains above 1 nat in both 410m runs, document
+37 left out. Disagreement as in Addendum K. Code: `pythia/phase7.py`, committed with this addendum.
+
+**Predictions.**
+- **N1 (it shares the original's data order).** Between 100,000 and 143,000, weight-seed 2's change correlates
+  with the original's at 0.3 or more, and by at least 0.15 more than with seed 1's. Between 64,000 and 100,000
+  its correlation with the original's change exceeds that with seed 1's by at least 0.08.
+- **N2.** Between 100,000 and 143,000, weight-seed 2's change correlates with weight-seed 1's at 0.3 or more.
+- **N3 (sharing both still leaves most of the disagreement).** At step 100,000, original vs weight-seed 2 and
+  weight-seed 1 vs weight-seed 2 each disagree at least 0.75 times as much as original vs seed 1.
