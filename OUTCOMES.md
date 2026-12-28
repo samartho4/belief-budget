@@ -85,3 +85,30 @@ as `review` and `other_model_at_matched_loss`):
   160m -> 14m 0.77, 70m -> 31m 0.67, 160m -> 31m 0.66, 160m -> 70m 0.60 (410m: 0.74, 0.66, 0.60).
 - Precision check repeated at an early checkpoint (410m, step 2,000): bfloat16 linear layers move per-token
   losses by 0.004 nats on average.
+
+
+# What small language models give up (Addendum H)
+
+Numbers from `pythia/phase3.py` (`results/pythia/outcomes_h.json`); nats per token, 95% intervals from resampling documents.
+
+| Prediction | Outcome | Numbers |
+| --- | --- | --- |
+| H1 late tokens: names, numbers, long-range at least 1.5x | pass | names 3.54x, numbers 1.71x, long-range 3.80x |
+| H1 late tokens: function words and word pieces at most 2/3 | **fail** | function words 0.73x, word pieces 2.17x |
+| H2 knowledge further from learned first than skills (31m, 70m, 160m) | **fail** | 31m -0.045 [-0.074, +0.003]; 70m -0.032 [-0.064, +0.013]; 160m -0.015 [-0.048, +0.021] |
+| H3 long-range tokens further from learned first (all four) | pass | 14m +0.090 [+0.030, +0.166]; 31m +0.168 [+0.063, +0.342]; 70m +0.170 [+0.070, +0.320]; 160m +0.071 [+0.043, +0.092] |
+| H4 late training: knowledge drifts up relative to skills (31m, 70m, 160m) | **fail** | 31m -0.026 [-0.095, +0.056]; 70m -0.007 [-0.092, +0.083]; 160m -0.040 [-0.104, +0.019] |
+| H5 late training: frequent third drifts down relative to rare third (70m, 160m) | **fail** | 70m -0.097 [-0.203, +0.021]; 160m -0.043 [-0.102, +0.023] |
+
+Also reported:
+- Retention by kind matches the learned-first prediction to within 0.03 for every kind and model (e.g. names
+  for 14m: 0.60 vs 0.59).
+- Context use: cutting the context to 64-127 tokens costs the 14m model 0.81 nats on copied tokens and the
+  410m model 0.45.
+
+After seeing the results:
+- Long-range tokens are picked with the main 410m run. With learned first from the independent 410m run instead:
+  14m +0.022 [-0.019, +0.070]; 31m +0.110 [+0.010, +0.262]; 70m +0.162 [+0.049, +0.274]; 160m +0.066 [+0.035, +0.095]. The 14m part of H3 may come from how the tokens were picked.
+- The frequency tilt in late training that H5 predicted for 70m and 160m is clear for 14m (-0.177 [-0.217, -0.091]) and
+  31m (-0.331 [-0.414, -0.237]), the two smallest models. For 14m the comparison falls on a fast-changing early stretch of the
+  410m path.

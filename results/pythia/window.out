@@ -1,0 +1,6 @@
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 66/292 [00:00<00:00, 632.25it/s]Loading weights:  53%|█████▎    | 156/292 [00:00<00:00, 784.04it/s]Loading weights:  86%|████████▋ | 252/292 [00:00<00:00, 850.91it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 849.19it/s]
+pythia-410m test step143000 [lin16, short context]: mean loss 2.3837 (261s)
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 36051.47it/s]
+pythia-14m test step143000 [fp32, short context]: mean loss 3.7734 (41s)

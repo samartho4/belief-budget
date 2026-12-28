@@ -168,6 +168,14 @@ def main(n_boot):
         print(name, "end: knowledge-skill %.3f [%.3f, %.3f]; long-range %.3f [%.3f, %.3f]" % (
             e["knowledge_minus_skill"]["est"], e["knowledge_minus_skill"]["lo"], e["knowledge_minus_skill"]["hi"],
             e["long_range"]["est"], e["long_range"]["lo"], e["long_range"]["hi"]), flush=True)
+    # Added after seeing the results: long-range tokens are selected with the main 410m run, so its quirks could
+    # inflate the residual. Repeat with learned first taken from the independent 410m run (own random stream).
+    rng2 = np.random.default_rng(5)
+    for name in TEST_MODELS:
+        y = load_loss(name, FINAL)
+        lf2 = R.learned_first(D["traj2"], y.mean(), np.ones_like(y))[0]
+        out["models"][name]["long_range_independent_reference"] = boot(D, y - lf2, {"kind": True, "freq": True},
+                                                                      200, rng2)["long_range"]
     out["checks"] = checks(out)
     (RES / "outcomes_h.json").write_text(json.dumps(out, indent=1))
     figure(out)
@@ -215,9 +223,9 @@ def figure(out):
     for yi, k in zip(y, order):
         ax.text(ratio[k] * 1.08, yi, f"{ratio[k]:.2f}\u00d7", va="center", fontsize=7.8, color=INK)
     ax.set_xscale("log")
-    ax.set_xlim(.25, 6)
-    ax.set_xticks([.25, .5, 1, 2, 4])
-    ax.set_xticklabels(["\u00bc", "\u00bd", "1", "2", "4"])
+    ax.set_xlim(.08, 7)
+    ax.set_xticks([.125, .25, .5, 1, 2, 4])
+    ax.set_xticklabels(["\u215b", "\u00bc", "\u00bd", "1", "2", "4"])
     ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
     ax.set_yticks(y)
@@ -260,4 +268,9 @@ def figure(out):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--boot", type=int, default=500)
-    main(ap.parse_args().boot)
+    ap.add_argument("--figure-only", action="store_true")
+    a = ap.parse_args()
+    if a.figure_only:
+        figure(json.loads((RES / "outcomes_h.json").read_text()))
+    else:
+        main(a.boot)

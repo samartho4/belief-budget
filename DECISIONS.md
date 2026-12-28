@@ -301,3 +301,13 @@ Format: what was open, what I chose, what else I considered, why.
   every token is scored once; long-range = not copying and more than 0.5 nats worse.
 - Considered: position in the sequence (confounded with document structure); attention patterns (indirect); a
   much shorter window (mixes long range with ordinary syntax).
+
+## D44. Reading the third phase (28 Dec, 19:00)
+- Two of five predictions held (long-range context; names, numbers and long-range tokens are learned late), three
+  failed (knowledge is not lost beyond learned first; late training neither adds less knowledge nor favours
+  frequent tokens in 70m and 160m). Chose: say plainly that the knowledge idea failed, and that learned first
+  already accounts for the knowledge small models lack.
+- Added after seeing the results, and labelled so: the long-range result with learned first from the independent
+  410m run (it holds for 31m-160m, not for 14m), and the frequency tilt in 14m and 31m.
+- Considered: reporting the 14m long-range result without the independent check (it passed as frozen, but the
+  check shows it may be a selection effect).
