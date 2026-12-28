@@ -53,7 +53,7 @@ def rules(O):
             lo, hi = ci[k]
             ax.plot([max(lo, lo_x), max(hi, lo_x)], [yi, yi], color=INK, lw=1.0, zorder=3, solid_capstyle="butt")
             txt = f"{v:.2f}".replace("-", "\u2212")
-            if v > 0.8:
+            if v > 0.5:
                 ax.text(min(v, 1) - .03, yi, txt, va="center", ha="right", fontsize=7.8, color="white", zorder=4)
             else:
                 ax.text(max(hi, 0) + .03, yi, txt, va="center", fontsize=7.8, color=INK)
