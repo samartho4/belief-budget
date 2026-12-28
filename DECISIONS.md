@@ -234,3 +234,25 @@ Format: what was open, what I chose, what else I considered, why.
   re-serve the Hub (a way round the network policy); fewer checkpoints (changes frozen choices).
 - Checked: both file formats give the same weights (14m bit-identical; 14m-160m final losses equal to four
   decimals), and the two seed runs really differ (410m: 0.36 nats mean per-token difference, correlation 0.96).
+
+## D35. Two failed Pythia predictions (28 Dec, 16:40)
+- F4 (closed-form best code at the small model's width beats it by 0.2 nats) and F6 (14m keeps under 30% of the
+  latest-learned third) failed. Chose: report both as failed, explain why (the closed form is a second-order
+  approximation; 81% of tokens are learned before any matched step, so the latest third is mostly early tokens),
+  and turn the open question into a next experiment.
+- Considered: re-binning F6 by learning step, where the drop is steep (the curve is shown, but F6 stays failed);
+  training the bottleneck now (about an hour of compute here, and it would not change the frozen outcome).
+
+## D36. Analysis while the exploratory part was still scoring (28 Dec, 16:32)
+- Chose: run the final analysis as soon as the independent runs were scored, and write the report while the
+  small models' own trajectories were still being scored. The resampling seeds are fixed, so the pipeline's own
+  final run reproduces every number and only adds the trajectories.
+- Considered: waiting for the whole pipeline (another hour of the user waiting).
+
+## D37. Where the result goes and how strongly to state it
+- Chose: a new report section after the toy results, a bold line in the summary ("carries over, but softened"),
+  the two failures in Checks, and the next experiments rewritten around what is still open.
+- Considered: leading the report with Pythia (the toy results are the mechanism and most of the evidence);
+  a separate document (splits one argument in two).
+- Two extra checks were added after seeing the main result and are labelled as such: other small models as
+  predictors, and a frequency control for the order test.

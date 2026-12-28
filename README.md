@@ -40,3 +40,9 @@ python experiments/score.py
 All runs together take about four hours on two CPU cores. Weights are saved only for the experiments
 that are probed afterwards (`results/params/`). The commit history shows which predictions were written
 before which runs.
+
+## The Pythia test (second phase)
+
+`pythia/` scores Pythia checkpoints on held-out Pile text and compares rules for what a small language model
+keeps (Addenda F and G in `PREREG.md`, results in `OUTCOMES.md`). `python pythia/run_all.py` runs everything
+(about four hours on two CPU cores, needs access to huggingface.co); `pythia/README.md` has the details.

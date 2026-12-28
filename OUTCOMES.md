@@ -31,3 +31,30 @@ Wording and pass marks are in `PREREG.md`. Numbers are recomputed by `experiment
 
 Not frozen in advance: the eight-belief theory values (left out of the predictions file by oversight), the
 depth check, the longer noisy runs, and everything marked exploratory in `experiments/run.py`.
+
+# Pythia (Addenda F and G)
+
+Wording and pass marks in `PREREG.md`; numbers recomputed by `pythia/analyse.py` from `results/pythia/`.
+
+| Prediction | Outcome | Numbers |
+| --- | --- | --- |
+| F1 learned first scores highest, 1.5x the best rival for 14m-70m | pass | learned first: 14m 0.74, 31m 0.66, 70m 0.60, 160m 0.28; best rival: 14m equal shares 0.12, 31m equal shares 0.08, 70m equal shares 0.06, 160m equal shares 0.02 |
+| F2 earlier-learned third keeps more, in 9 of 10 gain bins | pass | 14m 10 of 10, 31m 10 of 10, 70m 10 of 10, 160m 10 of 10 |
+| F3 learned first from the second 410m run within 0.05 | pass | 14m +0.005, 31m -0.007, 70m -0.019, 160m +0.004 |
+| F4 best code at the small model's width is 0.2 nats better | **fail** | 14m -1.19, 31m -0.54, 70m 0.14 |
+| F5 copyable tokens keep more, in 8 of 10 gain bins | pass | 14m 10 of 10, 31m 10 of 10, 70m 10 of 10, 160m 10 of 10 |
+| F6 14m keeps < 30% of the latest third and > 70% of the earliest | **fail** | earliest 90%, middle 86%, latest 60% |
+
+Also reported (fixed in advance, no pass mark):
+- Ceiling, a second training run of each small model shifted to the same mean: 0.743, 0.703, 0.648, 0.398 for
+  14m, 31m, 70m, 160m. Learned first reaches 1.00, 0.94, 0.92 and 0.70 of it.
+- Mean absolute error instead of squared error: learned first 0.56, 0.50, 0.44, 0.29; best rival 0.05 or less.
+- Each rule's parameter chosen for least squared error instead of by the mean: same order, learned first 0.75,
+  0.67, 0.60, 0.30.
+- Retention by Pile domain: within 0.07 across domains for every model, highest for DM Mathematics.
+
+Not planned in advance:
+- Resampling the 76 documents instead of the 96 sequences: ratio intervals 5.1-7.4, 6.7-9.9, 8.0-12.9, 8.4-18.4.
+- Learning order within gain deciles and word-pair-frequency terciles: early third keeps more in 30 of 30 cells,
+  every model.
+- Another small model shifted to the same mean, best of the three: 0.68, 0.64, 0.52, -0.005.
