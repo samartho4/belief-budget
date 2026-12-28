@@ -1,5 +1,9 @@
 # Adversarial review of Addenda I–M (Pythia phases 4–6)
 
+> Paths: this review was written on the machine where the study ran. Its scripts, referenced below under
+> `/home/claude/review_scratch/`, are in [`scripts/i_to_o/`](scripts/i_to_o/), unchanged; `/home/claude/scratch/` is
+> [`exploratory/`](../exploratory/) and `/home/claude/belief-budget/` is the root of this repository.
+
 Reviewer: separate agent, working from the saved per-token losses only. Every number below was recomputed with
 my own loader (`/home/claude/review_scratch/rl.py`), which rebuilds the token mask (gains > 1 nat in both 410m
 runs: 91,809 tokens, as frozen), the 76 documents and the kinds from `results/pythia/` without importing the

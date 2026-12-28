@@ -1,5 +1,9 @@
 # Adversarial review of Addenda P, Q, R and the bottom-line split (29 Dec)
 
+> Paths: this review was written on the machine where the study ran. Its scripts, referenced below under
+> `/home/claude/review2_scratch/`, are in [`scripts/p_to_r/`](scripts/p_to_r/), unchanged; `/home/claude/scratch/` is
+> [`exploratory/`](../exploratory/) and `/home/claude/belief-budget/` is the root of this repository.
+
 What I read: PREREG.md Addenda P, Q and R; OUTCOMES.md from "Does the recipe decide what a too-small toy model keeps?"
 to the end, including "Bottom line after the review"; DECISIONS.md D60-D64; the code (`experiments/instability.py`,
 `experiments/chaos.py`, `beliefbudget/ctrain.py` and the trainer and sampler in `ctrain.c`, `pythia/forecast.py`,

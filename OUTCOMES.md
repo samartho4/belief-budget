@@ -258,8 +258,8 @@ Addendum K). `pythia/phase7.py`.
 
 # Review of Addenda I-O (29 Dec) and what changed
 
-A second agent recomputed everything from the saved losses (`/home/claude/review_phase4_6.md`, kept with the
-handover). What it found, checked again here, and what this changes:
+A second agent recomputed everything from the saved losses (`reviews/review_phase4_6.md`, with its scripts in
+`reviews/scripts/i_to_o/`). What it found, checked again here, and what this changes:
 
 - **One token.** Token 97,495 (a UTF-8 byte fragment in a GitHub userscript, inside the token mask) has a loss of
   308 nats for weight-seed 1 and 105 for the original at the end (9 for weight-seed 2). It alone made K1's frozen
@@ -375,11 +375,11 @@ shifted to the target's mean loss.
 Also reported: the other 410m run, used as a forecast, reaches 0.48 and 0.47. (This is not a ceiling, as first
 written: that run carries its own noise; a perfect forecast of the expected 410m loss would reach about 0.74.) Ranking the tokens the 410m gets at least 1 nat better (10% of tokens): area under the curve 0.67.
 
-After seeing the results (exploratory, `/home/claude/scratch/forecast_explore.py`):
+After seeing the results (exploratory, `exploratory/forecast_explore.py`):
 - As first written: the 160m's own late training (steps 16,000 to 100,000) correlates -0.07 with what the 410m gains
   beyond it, and the step from 70m to 160m 0.08. **Withdrawn**: the predictor and the outcome shared the same 160m
   checkpoint with opposite signs (regression to the mean). With no shared run the correlations are +0.11 to +0.20
-  and +0.18 to +0.23 (checked here: `/home/claude/scratch/check_r.py`).
+  and +0.18 to +0.23 (checked here: `exploratory/check_r.py`).
 - For reference, the 410m's own step-64,000 state predicts its end with skill 0.65.
 
 # Is the checkpoint-specific part a PolyPythias property? (Addendum S)
@@ -396,7 +396,7 @@ seed 2 0.264.
 
 # Review of Addenda P-R and the bottom line (29 Dec)
 
-A further agent recomputed everything (`review_p_to_r.md`, kept with the handover; it was stopped before finishing
+A further agent recomputed everything (`reviews/review_p_to_r.md`, scripts in `reviews/scripts/p_to_r/`; it was stopped before finishing
 two extra toy checks, so its sections 1.6 and 2.6 are empty). All frozen numbers reproduce. Readings corrected:
 - **Forecast (R).** The forecast's direction is right (correlation 0.23; the 70m-to-160m step from runs that share
   nothing with the baseline, +0.18 to +0.23); it fails on its size. Skill = 2·rho·a - a^2 with rho = 0.23 and a = 0.82
