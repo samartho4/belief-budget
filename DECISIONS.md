@@ -436,3 +436,11 @@ Format: what was open, what I chose, what else I considered, why.
 - Considered: wider models (the choice is no longer discrete); comparing seeds only (cannot separate start from
   data); perturbing part-way through training as in arXiv 2611.28830 (left for later: the first question is
   whether the start or the data decides at all).
+
+## D61. Reading the toy test (29 Dec, 04:40)
+- All four predictions passed cleanly: in the toy contest the starting weights alone decide which belief is kept,
+  within the first 250 steps; one bit and the data stream change nothing.
+- Chose: report it as the opposite of Pythia (where neither start nor data decides a run's quirks), with the
+  difference put down, tentatively, to one discrete choice against many small continuous ones.
+- Considered: calling the toy chaotic near the tipping ratio (it is not: agreement 1.0 at every ratio tested);
+  explaining the winner from the starting embedding (tried; it does not work).

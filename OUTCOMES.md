@@ -304,3 +304,25 @@ handover). What it found, checked again here, and what this changes:
   [0.14, 0.54]) of the rise, with document 37 left out; with it, both intervals include 0. In the slumping 160m
   runs, 28 byte-fragment tokens blow up at the last checkpoint (original mean loss 3.0 to 6.75, weight-seed 1 2.9
   to 13.8).
+
+# Does the recipe decide what a too-small toy model keeps? (Addendum P)
+
+Numbers from `experiments/instability.py` (`results/instability.json`); 24 seeds per condition. Agreement = share
+of seeds where the variant keeps the same belief as the base run.
+
+| Prediction | Outcome | Numbers (hard r = 1, hard r = 2) |
+| --- | --- | --- |
+| P1 another data stream keeps the same belief in at least 80% of seeds | pass | 1.00, 1.00 |
+| P2 one flipped bit keeps the same belief in at least 90% of seeds | pass | 1.00, 1.00 |
+| P3 other starting weights agree only at chance (within 0.15) | pass | 0.71 vs chance 0.67; 0.63 vs 0.63 |
+| P4 replays bit-for-bit identical | pass | all three conditions |
+
+Also reported:
+- Plain contest at r = 1: flip 1.00, other data 1.00, other start 0.42 (chance 0.56).
+- In all 72 base runs the belief that is ahead at the first check (step 250 of 7,000) is the one kept at the end.
+- Per seed, the kept belief is mostly the same across the three conditions (17 of 24 seeds identical in all
+  three).
+
+After seeing the results (exploratory): the starting embedding's contrasts alone do not predict the winner (best
+threshold 0.79-0.85 correct, against a base rate of 0.67-0.79), so the decision involves more of the starting
+weights than the embedding.
