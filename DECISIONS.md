@@ -123,3 +123,23 @@ Format: what was open, what I chose, what else I considered, why.
 ## D18. Trimmed the robustness grid (28 Dec, 04:10)
 - 330 -> 196 runs (one seed for most variants, first four processes with at most 7 dimensions) because the
   replication agent was sharing the two cores. Considered: dropping variants instead; dropping widths.
+
+## D19. What to do with a hostile review that was mostly right (28 Dec, 06:15)
+- The reviewer found an arm I had under-reported (narrow stream + MLP decoder reverses the order from width 3), a
+  pre-registered rival that beats rate-distortion under noise (equal shares), counts that were not
+  independent, and an alternative to my explanation of sharing (first come, first served).
+- Chose: change the text, and spend compute on the alternative before the remaining robustness runs.
+- Considered: answering in prose only; finishing the robustness grid first (it was already queued).
+- Cost: robustness grid cut again, 196 -> 91 runs (variants on two processes, GPT-2-style on four).
+
+## D20. A frozen criterion I now think was badly set
+- H1 demanded that *every* rival be 1.5x worse. "Learned first" is only 1.2x worse, because for easy beliefs it
+  makes nearly the same prediction (rank correlation 0.92 with value per dimension).
+- Chose: report H1 as failed, and use the contest experiment to separate the two.
+- Considered: redefining the rival set after the fact; scoring only cases where the two disagree
+  (done as an extra: 108 cases, value per dimension closer in 60, learned first in 48).
+
+## D21. How to separate "filter mismatch" from "first come" (28 Dec, 06:28)
+- Chose: start from a model that already shares, then change the beliefs' memories underneath it.
+- Considered: matching learning speeds by tuning values (changes the ideal code too); freezing attention
+  kernels by hand; more seeds of the original experiment (cannot separate them).
