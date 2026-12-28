@@ -143,6 +143,14 @@ def figure(P, K):
                 label="same start, other data order", zorder=3)
         a2.plot(st, [dr[str(s)]["same_order"] for s in st], color="#1b64be", linewidth=1.8, marker="o", markersize=4,
                 label="same start and data order", zorder=3)
+    t_path = RES / "outcomes_t.json"
+    if t_path.exists():
+        T2 = json.loads(t_path.read_text())["course2"]
+        st = sorted(int(s) for s in T2)
+        a2.plot(st, [T2[str(s)]["other_order"] for s in st], color="#f47230", linewidth=1.4, linestyle=(0, (4, 2)),
+                marker="s", markersize=3, zorder=3, label="second pair of each kind")
+        a2.plot(st, [T2[str(s)]["same_order"] for s in st], color="#1b64be", linewidth=1.4, linestyle=(0, (4, 2)),
+                marker="o", markersize=3, zorder=3)
     if lv_path.exists():
         L = json.loads(lv_path.read_text())
         for s, v in L.items():
