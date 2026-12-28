@@ -66,7 +66,7 @@ averaged over processes, widths and seeds.
 - **Layers (exploratory, no criterion).** If the minority of seeds that share despite different memories
   does so by using the two layers as two filters, 1-layer models should show no such minority.
 
-## Addendum B — 28 Dec, 06:05, after the first register run (n = 16), before running this
+## Addendum B — 28 Dec, 05:45, after the first register run (n = 16), before running this
 - H8 failed on the first seed: prediction is near-optimal (99.99% of queries) but older bits are readable with
   mean R² 0.18, not < 0.1, and one old bit with 0.98. The *untrained* network gives 0.72, so training removes
   most of it. Reading: a few heads leave a few mixtures of old bits behind, whatever the register length.
