@@ -347,3 +347,16 @@ Also reported (one-bit ratio / other-data ratio by peak rate 0.5, 1, 2, 4, 8 tim
 - d = 8: 0.010 / 0.44, 0.042 / 0.65, 0.14 / 0.66, 0.37 / 0.81, 0.38 / 0.83
 - Disagreement of two unrelated runs: about 0.19 nats² at d = 3 (seeds keep different beliefs) and 0.003-0.008 at
   d = 8 (every seed ends near the same predictor).
+
+# Bottom line after the review (exploratory, `pythia/bottomline.py`)
+
+The split of Addendum I recomputed with losses capped at 20 nats and document 37 left out
+(`results/pythia/bottomline.json`; 300 document resamples):
+
+| Model | Path | Systematic | Run noise | Being early, share of the reproducible part | Two runs' shared share of per-token variation |
+| --- | --- | --- | --- | --- | --- |
+| 14m | 0.736 | 0.084 | 0.180 | 0.90 | 0.949 |
+| 31m | 0.694 | 0.065 | 0.241 | 0.91 | 0.952 |
+| 70m | 0.594 | 0.072 | 0.334 | 0.89 | 0.950 |
+| 160m | 0.377 | 0.072 | 0.551 | 0.84 (0.88 at step 100,000) | 0.955 |
+| 410m | - | - | - | - | 0.961 |
