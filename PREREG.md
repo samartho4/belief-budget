@@ -376,3 +376,21 @@ chance = the agreement expected from the base runs' split alone.
 - **P3 (the start decides).** With other starting weights, agreement is within 0.15 of chance, at both r.
 - **P4.** Replays are bit-for-bit identical.
 The plain contest is reported without predictions.
+
+## Addendum Q — 29 Dec, 03:40, what makes training sensitive to a one-bit change? Written before the runs
+Why: in the toy contest a one-bit change at the start moved the final retention by about 1e-5, against about 1 for
+another start: toy training at the default settings is stable. In Pythia, runs that share start and data end up
+nearly as different as unrelated runs, and recent work ties sensitivity to the learning rate (arXiv 2611.28830).
+If the learning rate is the switch, raising it should make the toy as sensitive as a language model.
+
+**Set-up (`experiments/chaos.py`, committed with this addendum).** Plain process 0 (four beliefs, seven read-out
+dimensions); widths d = 3 and d = 8; peak learning rates 0.5, 1, 2, 4 and 8 times the default 5e-3; 5,000 steps;
+seeds 900-905. Per seed: base run, one flipped bit at the start, another data stream. Ratio = disagreement with
+the base run (half the variance of the per-token loss difference over 32,768 evaluation tokens) over that of two
+base runs with neighbouring seeds. Runs that diverge are left out.
+
+**Predictions.**
+- **Q1.** At the default learning rate, the one-bit twin's ratio is below 0.05 at both widths.
+- **Q2.** The one-bit ratio rises with the learning rate at both widths (rank correlation at least 0.9 over the
+  rates that do not diverge).
+- **Q3.** At the highest rate that does not diverge, the one-bit ratio is above 0.3 for at least one width.
