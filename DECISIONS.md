@@ -411,7 +411,7 @@ Format: what was open, what I chose, what else I considered, why.
 - Considered: weight-seed 1 (it slumps at the end, which does not matter early, but weight-seed 2 is the cleaner
   run); only late steps (would not show how fast).
 
-## D58. Answering the review of Addenda I-O (29 Dec, 03:30)
+## D58. Answering the review of Addenda I-O (29 Dec, 03:13)
 - Chose: keep every frozen outcome as computed, and add beside it: losses capped at 20 nats for variance-type
   numbers (0-2 tokens per run exceed it), document 37 left out, the weight-seed runs counted as sharing the
   original's data order, and a leave-one-run-out range, since runs, not documents, are the main uncertainty.
@@ -437,7 +437,7 @@ Format: what was open, what I chose, what else I considered, why.
   data); perturbing part-way through training as in arXiv 2611.28830 (left for later: the first question is
   whether the start or the data decides at all).
 
-## D61. Reading the toy test (29 Dec, 04:40)
+## D61. Reading the toy test (29 Dec, 03:37)
 - All four predictions passed cleanly: in the toy contest the starting weights alone decide which belief is kept,
   within the first 250 steps; one bit and the data stream change nothing.
 - Chose: report it as the opposite of Pythia (where neither start nor data decides a run's quirks), with the
@@ -452,7 +452,7 @@ Format: what was open, what I chose, what else I considered, why.
   through training (a second step once the first shows whether the rate matters); widths 3 and 13 (13 took ten
   times as long as 3; 8 is enough to hold all seven read-out dimensions).
 
-## D63. Reading the learning-rate grid (29 Dec, 05:40)
+## D63. Reading the learning-rate grid (29 Dec, 03:54)
 - Q1 and Q3 passed; Q2 met its mark exactly (0.90) though the frozen code, by rounding, printed a fail. Reported
   with that note rather than silently recoded.
 - Chose: the reading "the toy turns sensitive as the learning rate rises (one bit: from 0.04 to 0.38 of unrelated
@@ -468,5 +468,5 @@ Format: what was open, what I chose, what else I considered, why.
   nearest small model; the other 410m run as the ceiling.
 - Considered: fitting curves per token (too few states near the frontier); using the 410m's own early checkpoints
   (not a forecast from small models); classification of big gains only (reported as a secondary number).
-- Reading (29 Dec, 06:10): all three predictions failed. Learned first runs backwards, not forwards: a small model
+- Reading (29 Dec, 03:58): all three predictions failed. Learned first runs backwards, not forwards: a small model
   is a larger one's past, but its own trends do not show what the larger model learns next.
