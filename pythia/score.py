@@ -213,11 +213,13 @@ def run_window(name, split, step, mode="fp32"):
         raise RuntimeError(f"window scoring {name} {split} step{step} failed ({r.returncode})")
 
 
-def run(name, split, steps, feat=False, mode="fp32"):
-    """Score several checkpoints of one model, downloading the next while scoring the current."""
+def run(name, split, steps, feat=False, mode="fp32", window=False):
+    """Score several checkpoints of one model, downloading the next while scoring the current.
+    With window=True each downloaded checkpoint is also scored with short context, so it is fetched once."""
     toks = text(split)
     todo = [s for s in steps if not loss_path(name, split, s).exists()
-            or (feat and s == FINAL and not feat_path(name, split, s).exists())]
+            or (feat and s == FINAL and not feat_path(name, split, s).exists())
+            or (window and not window_path(name, split, s).exists())]
     if not todo:
         return
     box = {}
@@ -244,9 +246,12 @@ def run(name, split, steps, feat=False, mode="fp32"):
         # to the system, and a long run in one process was killed for lack of memory.
         cmd = [sys.executable, str(Path(__file__).resolve()), "_one", name, split, str(step), "--mode", mode,
                "--path", str(path)] + (["--feat"] if want else [])
-        r = subprocess.run(cmd)
+        r = subprocess.run(cmd) if (not loss_path(name, split, step).exists() or want) else None
+        if (r is None or r.returncode == 0) and window and not window_path(name, split, step).exists():
+            r = subprocess.run([sys.executable, str(Path(__file__).resolve()), "_window", name, split, str(step),
+                                "--mode", mode, "--path", str(path)])
         shutil.rmtree(path, ignore_errors=True)
-        if r.returncode != 0:
+        if r is not None and r.returncode != 0:
             raise RuntimeError(f"scoring {name} {split} step{step} failed ({r.returncode})")
 
 
@@ -358,6 +363,7 @@ if __name__ == "__main__":
     ap.add_argument("--feat", action="store_true")
     ap.add_argument("--mode", default="fp32", choices=["fp32", "lin16"])
     ap.add_argument("--path")
+    ap.add_argument("--window", action="store_true", help="with run: also score each checkpoint with short context")
     a = ap.parse_args()
     if a.cmd == "discover":
         discover()
@@ -375,6 +381,6 @@ if __name__ == "__main__":
         for st in a.steps:
             run_window(a.model, a.split, st, mode=a.mode)
     elif a.cmd == "run":
-        run(a.model, a.split, a.steps, feat=a.feat, mode=a.mode)
+        run(a.model, a.split, a.steps, feat=a.feat, mode=a.mode, window=a.window)
     else:
         print(json.dumps(refine(a.model, a.split, a.targets), indent=1))

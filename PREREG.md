@@ -255,3 +255,33 @@ with size?
   out of order.
 - **J3 (it is early history, not late data).** For 14m and 31m, persistence at step 4,000 is at least half of
   persistence at step 64,000.
+
+## Addendum K — 28 Dec, 19:55, does the starting point leave a lasting mark? Written before scoring any of these runs
+Why: the run-to-run difference turns over during training (Addendum J: persistence from step 4,000 is about
+0.05). That says a run's early per-token quirks do not last; it does not say whether its starting weights shape
+what it ends up good or bad at, through choices made later. PolyPythias has 160m runs that share the original's
+starting weights but see the data in another order, which separates the two.
+
+**What the runs are (checked, `pythia/startcheck.py`: md5 of the first 4 KB of each of the first six weight
+blocks, read by range requests).** data-seed 1 at step 0 has exactly the original's random weights; seed 1 does
+not. weight-seed 1 at step 0 has other weights, but at step 1 (before any update; the learning rate starts at 0)
+it has exactly the original's, so it trained from the original's start, as a recent paper also found
+(arXiv 2610.30884, appendix A.4.1). At step 2 the original, data-seed 1 and weight-seed 1 all differ: their first
+batches differ. So weight-seed 1 is used as a same-start run with its own data order.
+
+**Set-up (code in `pythia/phase6.py`, committed with this addendum).**
+- Same start, other data order: original, data-seed 1, data-seed 2, weight-seed 1 (6 pairs). Other start and
+  other data order: each of those with seed 1 and seed 2, and seed 1 with seed 2 (9 pairs).
+- Disagreement of a pair = half the variance over tokens of the difference of their per-token losses at step
+  143,000. Lasting share of the start = 1 − mean same-start disagreement / mean other-start disagreement.
+- Course: original vs data-seed 1 against original vs seed 1 at steps 128, 512, 2,000, 8,000, 32,000, 64,000.
+- Tokens: gains above 1 nat in both 410m runs; 95% intervals resample the 76 documents. Also reported without
+  document 37 and over all tokens.
+
+**Predictions.**
+- **K1 (no lasting mark).** The lasting share of the start is below 0.10, with the upper end of its interval
+  below 0.20.
+- **K2 (forgotten early).** At step 2,000, original vs data-seed 1 disagree at least 0.8 times as much as original
+  vs seed 1.
+- **K3 (same turnover).** At step 32,000, persistence of the same-start difference (correlation with its value
+  at the end) is within 0.15 of the persistence of the other-start difference.
