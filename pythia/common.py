@@ -3,6 +3,10 @@ import json
 import os
 from pathlib import Path
 
+# The Xet download path asks the Hub's API for a token per file, and that API is rate-limited from this network;
+# plain downloads (resolve -> CDN) are not.
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+
 ROOT = Path(__file__).resolve().parents[1]
 RES = Path(os.environ.get("PYTHIA_RES", ROOT / "results" / "pythia"))
 FIG = Path(os.environ.get("PYTHIA_FIG", ROOT / "figures"))
