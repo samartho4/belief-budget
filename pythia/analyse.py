@@ -198,13 +198,27 @@ def main(n_boot):
             matched_k=k_match, code_loss_at_width=(float(code_means[kpos]) if kpos is not None else None),
             matched_tau=matched(temp_means, D["tau"], y.mean(), increasing=True),
             bands=bands,
-            domains=domain_retention(D, y),
+            domains=domain_retention(D, y), curve=retention_curve(D, y, idx50),
         )
         print(name, json.dumps({k: round(v, 3) for k, v in sc.items()}), "ratio", round(out["models"][name]["ratio"], 2),
               "F2", bands["f2_deciles"], "F5", bands["f5_deciles"], "thirds", np.round(bands["thirds"], 3), flush=True)
     out["own"] = own_trajectories(D, idx50)
     out["checks"] = checks(out)
     (RES / "outcomes.json").write_text(json.dumps(out, indent=1))
+
+
+def retention_curve(D, y, idx50, min_tokens=300):
+    """Share of gain kept, by the reference checkpoint at which each token reached half of its final gain."""
+    ref2 = D.get("ref2_final")
+    if ref2 is None:
+        ref2 = D["ref_final"]
+    m = (D["g"] > 1) & ((D["u"] - ref2) > 1)
+    rows = []
+    for k, step in enumerate(D["steps"]):
+        mk = m & (idx50 == k)
+        if mk.sum() >= min_tokens:
+            rows.append([int(step), int(mk.sum()), retention(D, y, ref2, mk)])
+    return rows
 
 
 def domain_retention(D, y):

@@ -4,8 +4,8 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RES = ROOT / "results" / "pythia"
-FIG = ROOT / "figures"
+RES = Path(os.environ.get("PYTHIA_RES", ROOT / "results" / "pythia"))
+FIG = Path(os.environ.get("PYTHIA_FIG", ROOT / "figures"))
 CACHE = Path(os.environ.get("PYTHIA_CACHE", "/home/claude/hf_cache"))
 
 ORG = "EleutherAI"
