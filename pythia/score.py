@@ -60,7 +60,14 @@ def fetch(name, step):
     if (d / "done").exists():
         return d
     rev = f"step{step}"
-    _get(name, rev, "config.json", d)
+    # Every checkpoint of a run has the same config.json: fetch it once per run (halves the requests per checkpoint).
+    cfg = CACHE / "config" / f"{name}.json"
+    if not cfg.exists():
+        got = _get(name, rev, "config.json", CACHE / "config" / f"{name}_{rev}")
+        cfg.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(got, cfg)
+    d.mkdir(parents=True, exist_ok=True)
+    shutil.copy(cfg, d / "config.json")
     # The original float16 release files exist for every run; the later safetensors conversions are float32 in
     # some repos and missing in others, so the originals are used throughout (Addendum G).
     try:
