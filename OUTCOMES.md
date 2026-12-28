@@ -77,3 +77,11 @@ as `review` and `other_model_at_matched_loss`):
   0.98 vs 0.87.
 - Checked and held: every number in the text, no code bug that changes a conclusion, no regression to the mean,
   no advantage from sharing a data order (all four pairings of the two 410m runs with the two small runs).
+- Each small model's own trajectory (exploratory, fixed in advance as "reported whatever happens"): learned first
+  predicts the small model at 0.95, 0.94, 0.90, 0.91 at its step 512, and at 0.74, 0.66, 0.60, 0.28 at the end.
+  14m levels off from step 4,000; 31m, 70m and 160m drift away steadily, 160m most (0.80 at step 2,000, 0.42 at
+  step 100,000, 0.28 at the end, where its loss rises from 2.502 to 2.531).
+- Larger models' own checkpoints at a smaller model's mean loss, all pairs: 31m -> 14m 0.76, 70m -> 14m 0.78,
+  160m -> 14m 0.77, 70m -> 31m 0.67, 160m -> 31m 0.66, 160m -> 70m 0.60 (410m: 0.74, 0.66, 0.60).
+- Precision check repeated at an early checkpoint (410m, step 2,000): bfloat16 linear layers move per-token
+  losses by 0.004 nats on average.

@@ -1,0 +1,28 @@
+{
+ "dataset": "monology/pile-uncopyrighted",
+ "files": {
+  "val": "val.jsonl.zst",
+  "test": "test.jsonl.zst"
+ },
+ "seq_len": 1024,
+ "check_docs": 14,
+ "fit_docs": 33,
+ "count_tokens": 31331632,
+ "count_docs": 22000,
+ "test_docs": 76,
+ "domains": [
+  "PubMed Abstracts",
+  "Github",
+  "StackExchange",
+  "Enron Emails",
+  "FreeLaw",
+  "USPTO Backgrounds",
+  "Pile-CC",
+  "Wikipedia (en)",
+  "PubMed Central",
+  "HackerNews",
+  "Gutenberg (PG-19)",
+  "ArXiv",
+  "DM Mathematics"
+ ]
+}

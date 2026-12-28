@@ -1,0 +1,21 @@
+{
+ "indep": {
+  "pythia-14m": "pythia-14m-seed1",
+  "pythia-31m": "pythia-31m-seed1",
+  "pythia-70m": "pythia-70m-seed1",
+  "pythia-160m": "pythia-160m-seed1",
+  "pythia-410m": "pythia-410m-seed1"
+ },
+ "checked": {
+  "pythia-14m-seed1@step143000": "ok",
+  "pythia-14m-seed1@step1000": "ok",
+  "pythia-31m-seed1@step143000": "ok",
+  "pythia-31m-seed1@step1000": "ok",
+  "pythia-70m-seed1@step143000": "ok",
+  "pythia-70m-seed1@step1000": "ok",
+  "pythia-160m-seed1@step143000": "ok",
+  "pythia-160m-seed1@step1000": "ok",
+  "pythia-410m-seed1@step143000": "ok",
+  "pythia-410m-seed1@step1000": "ok"
+ }
+}

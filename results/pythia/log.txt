@@ -1,0 +1,115 @@
+13:22:21 start text
+13:22:21 done text (0.0 min)
+13:22:21 start discover
+13:22:22 independent runs: {'pythia-14m': 'pythia-14m-seed1', 'pythia-31m': 'pythia-31m-seed1', 'pythia-70m': 'pythia-70m-seed1', 'pythia-160m': 'pythia-160m-seed1', 'pythia-410m': 'pythia-410m-seed1'}
+13:22:22 done discover (0.0 min)
+13:22:22 start precision
+13:23:19 precision check: worst mean |bf16 - fp32| = 0.3512 nats -> float32
+13:23:19 done precision (0.9 min)
+13:23:19 start small_finals
+13:29:54 small models' final losses: {"pythia-14m": 3.5247, "pythia-31m": 3.1411, "pythia-70m": 2.8969, "pythia-160m": 2.5312}
+13:29:54 done small_finals (6.6 min)
+13:29:54 start reference
+13:30:19 start text
+13:30:19 done text (0.0 min)
+13:30:19 start discover
+13:30:19 independent runs: {'pythia-14m': 'pythia-14m-seed1', 'pythia-31m': 'pythia-31m-seed1', 'pythia-70m': 'pythia-70m-seed1', 'pythia-160m': 'pythia-160m-seed1', 'pythia-410m': 'pythia-410m-seed1'}
+13:30:19 done discover (0.0 min)
+13:30:19 start precision
+13:31:13 precision check pythia-410m: mean |lin16 - fp32| = 0.0126 nats -> lin16
+13:33:09 start text
+13:33:09 done text (0.0 min)
+13:33:09 start discover
+13:33:09 independent runs: {'pythia-14m': 'pythia-14m-seed1', 'pythia-31m': 'pythia-31m-seed1', 'pythia-70m': 'pythia-70m-seed1', 'pythia-160m': 'pythia-160m-seed1', 'pythia-410m': 'pythia-410m-seed1'}
+13:33:09 done discover (0.0 min)
+13:33:09 start precision
+13:33:09 precision check pythia-410m: mean |lin16 - fp32| = 0.0126 nats -> lin16
+13:34:11 precision check pythia-410m-seed1: mean |lin16 - fp32| = 0.0124 nats -> lin16
+13:34:11 done precision (1.0 min)
+13:34:11 start small_finals
+13:34:12 small models' final losses: {"pythia-14m": 3.5247, "pythia-31m": 3.1411, "pythia-70m": 2.8969, "pythia-160m": 2.5312}
+13:34:12 done small_finals (0.0 min)
+13:34:12 start reference
+13:37:49 start text
+13:37:49 done text (0.0 min)
+13:37:49 start discover
+13:37:49 independent runs: {'pythia-14m': 'pythia-14m-seed1', 'pythia-31m': 'pythia-31m-seed1', 'pythia-70m': 'pythia-70m-seed1', 'pythia-160m': 'pythia-160m-seed1', 'pythia-410m': 'pythia-410m-seed1'}
+13:37:49 done discover (0.0 min)
+13:37:49 start precision
+13:37:49 precision check pythia-410m: mean |lin16 - fp32| = 0.0126 nats -> lin16
+13:37:49 precision check pythia-410m-seed1: mean |lin16 - fp32| = 0.0124 nats -> lin16
+13:37:49 done precision (0.0 min)
+13:37:49 start small_finals
+13:42:25 small models' final losses: {"pythia-14m": 3.5247, "pythia-31m": 3.1411, "pythia-70m": 2.8969, "pythia-160m": 2.5312}
+13:42:25 done small_finals (4.6 min)
+13:42:25 start reference
+13:44:37 FAILED reference:
+Traceback (most recent call last):
+  File "/home/claude/belief-budget/pythia/run_all.py", line 132, in main
+    fn()
+    ~~^^
+  File "/home/claude/belief-budget/pythia/run_all.py", line 83, in stage_reference
+    S.run(REF, "fit", [FINAL], feat=True, mode=mode(REF))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/belief-budget/pythia/score.py", line 191, in run
+    np.save(feat_path(name, split, step), feats)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 568, in save
+    file_ctx = open(file, "wb")
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/belief-budget/results/pythia/feat/pythia-410m_fit_step143000.npy'
+
+13:47:27 start text
+13:47:27 done text (0.0 min)
+13:47:27 start discover
+13:47:27 independent runs: {'pythia-14m': 'pythia-14m-seed1', 'pythia-31m': 'pythia-31m-seed1', 'pythia-70m': 'pythia-70m-seed1', 'pythia-160m': 'pythia-160m-seed1', 'pythia-410m': 'pythia-410m-seed1'}
+13:47:27 done discover (0.0 min)
+13:47:27 start precision
+13:47:27 precision check pythia-410m: mean |lin16 - fp32| = 0.0126 nats -> lin16
+13:47:27 precision check pythia-410m-seed1: mean |lin16 - fp32| = 0.0124 nats -> lin16
+13:47:27 done precision (0.0 min)
+13:47:27 start small_finals
+13:47:27 small models' final losses: {"pythia-14m": 3.5247, "pythia-31m": 3.1411, "pythia-70m": 2.8969, "pythia-160m": 2.5312}
+13:47:27 done small_finals (0.0 min)
+13:47:27 start reference
+14:28:55 start text
+14:28:55 done text (0.0 min)
+14:28:55 start discover
+14:28:55 independent runs: {'pythia-14m': 'pythia-14m-seed1', 'pythia-31m': 'pythia-31m-seed1', 'pythia-70m': 'pythia-70m-seed1', 'pythia-160m': 'pythia-160m-seed1', 'pythia-410m': 'pythia-410m-seed1'}
+14:28:55 done discover (0.0 min)
+14:28:55 start precision
+14:28:55 precision check pythia-410m: mean |lin16 - fp32| = 0.0126 nats -> lin16
+14:28:55 precision check pythia-410m-seed1: mean |lin16 - fp32| = 0.0124 nats -> lin16
+14:28:55 done precision (0.0 min)
+14:28:55 start small_finals
+14:28:55 small models' final losses: {"pythia-14m": 3.5247, "pythia-31m": 3.1411, "pythia-70m": 2.8969, "pythia-160m": 2.5312}
+14:28:55 done small_finals (0.0 min)
+14:28:55 start reference
+14:49:38 start text
+14:49:38 done text (0.0 min)
+14:49:38 start discover
+14:49:38 independent runs: {'pythia-14m': 'pythia-14m-seed1', 'pythia-31m': 'pythia-31m-seed1', 'pythia-70m': 'pythia-70m-seed1', 'pythia-160m': 'pythia-160m-seed1', 'pythia-410m': 'pythia-410m-seed1'}
+14:49:38 done discover (0.0 min)
+14:49:38 start precision
+14:49:38 precision check pythia-410m: mean |lin16 - fp32| = 0.0126 nats -> lin16
+14:49:38 precision check pythia-410m-seed1: mean |lin16 - fp32| = 0.0124 nats -> lin16
+14:49:38 done precision (0.0 min)
+14:49:38 start small_finals
+14:49:38 small models' final losses: {"pythia-14m": 3.5247, "pythia-31m": 3.1411, "pythia-70m": 2.8969, "pythia-160m": 2.5312}
+14:49:38 done small_finals (0.0 min)
+14:49:38 start reference
+15:18:18 reference trajectory: 25 checkpoints
+15:18:18 done reference (28.7 min)
+15:18:18 start bestcode
+15:41:40 done bestcode (23.4 min)
+15:41:40 start main
+15:42:11 checks: {"F1_highest_all": true, "F1_ratio_1.5": {"pythia-14m": 6.232102877612138, "pythia-31m": 8.366313000471992, "pythia-70m": 10.353267636649791}, "F1": true, "F2": {"pythia-14m": 10, "pythia-31m": 10, "pythia-70m": 10, "pythia-160m": 10}, "F2_pass": true, "F4": {"pythia-14m": -1.1870353725978862, "pythia-31m": -0.5350261300695411, "pythia-70m": 0.14054307890112172}, "F4_pass": false, "F5": {"pythia-14m": 10, "pythia-31m": 10, "pythia-70m": 10, "pythia-160m": 10}, "F5_pass": true, "F6": [0.9108797535686458, 0.859968048564859, 0.5931563447587447], "F6_pass": false}
+15:42:11 done main (0.5 min)
+15:42:11 start independent
+16:31:50 independent runs scored
+16:31:50 done independent (49.6 min)
+16:31:50 start own
+17:18:53 own trajectories scored
+17:18:53 done own (47.1 min)
+17:18:53 start final
+17:20:54 checks: {"F1_highest_all": true, "F1_ratio_1.5": {"pythia-14m": 6.232102877612138, "pythia-31m": 8.366313000471992, "pythia-70m": 10.353267636649791}, "F1": true, "F2": {"pythia-14m": 10, "pythia-31m": 10, "pythia-70m": 10, "pythia-160m": 10}, "F2_pass": true, "F3": {"pythia-14m": 0.004752207714860512, "pythia-31m": -0.007240426264628175, "pythia-70m": -0.01930891585732164, "pythia-160m": 0.0036786788633140777}, "F3_pass": true, "F4": {"pythia-14m": -1.1870353725978862, "pythia-31m": -0.5350261300695411, "pythia-70m": 0.14054307890112172}, "F4_pass": false, "F5": {"pythia-14m": 10, "pythia-31m": 10, "pythia-70m": 10, "pythia-160m": 10}, "F5_pass": true, "F6": [0.9029997317891217, 0.8583111553324572, 0.600967890914192], "F6_pass": false}
+17:20:54 done final (2.0 min)
