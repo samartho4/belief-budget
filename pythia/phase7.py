@@ -151,3 +151,30 @@ def levels(n_boot=300):
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "levels":
     levels()
+
+
+# ---- Addendum T: second course pairs ----
+def course2():
+    D, _ = P3.setup()
+    m = D["m"]
+    W1_, DS2, S2 = "pythia-160m-weight-seed1", "pythia-160m-data-seed2", "pythia-160m-seed2"
+    first = {"same": {2000: 0.520, 8000: 0.707, 32000: 0.792}, "other": {2000: 0.758, 8000: 0.892, 32000: 0.942}}
+    out = {}
+    for st in [2000, 8000, 32000]:
+        if not all(st in scored_steps(r, "test") for r in [O, W1_, DS2, S2]):
+            continue
+        a, w1, d2, s2 = (load_loss(r, st)[m] for r in [O, W1_, DS2, S2])
+        base = np.var(a - s2)
+        out[str(st)] = {"same_order": float(np.var(a - w1) / base), "other_order": float(np.var(a - d2) / base)}
+    chk = {}
+    if len(out) == 3:
+        chk["T1"] = all(abs(out[str(s)]["same_order"] - first["same"][s]) <= 0.1 for s in first["same"])
+        chk["T2"] = all(abs(out[str(s)]["other_order"] - first["other"][s]) <= 0.1 for s in first["other"])
+        chk["T3"] = all(v["same_order"] < v["other_order"] for v in out.values())
+    res = {"course2": out, "checks": chk}
+    (RES / "outcomes_t.json").write_text(json.dumps(res, indent=1))
+    print(json.dumps(res, indent=1))
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "course2":
+    course2()
