@@ -32,16 +32,26 @@ def sharing():
     of = json.load(open(os.path.join(spec.RES, "one_filter.json"))); P = predictions(); g = collections.defaultdict(list)
     for r in load("share"): g[(r["tags"]["arm"], r["tags"]["pair"])].append(min(r["final"]["retention"]))
     x = np.array([o["memory"][0] / o["memory"][1] for o in of]); rng = np.random.default_rng(1)
-    fig, ax = plt.subplots(figsize=(6.9, 3.7))
-    ax.plot(x, [min(o["best"]["retention"]) for o in of], color=BLUE, lw=2, zorder=3, label="Theory: one filter for the whole stream")
-    ax.plot(x, [min(P[f"share{i}"]["widths"]["1"]["best_code"]["retention"]) for i in range(9)], color=ORANGE, lw=2, zorder=3, label="Theory: only the output is limited")
-    for arm, c, dx, lab in (("stream1", BLUE, .965, "Transformers with a 1-number stream"), ("stream8_rank1", ORANGE, 1.035, "Transformers with 8 numbers, read out through 1")):
+    fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.5), sharey=True, gridspec_kw=dict(width_ratios=[1.45, 1], wspace=.07)); ax = axs[0]
+    ax.plot(x, [min(o["best"]["retention"]) for o in of], color=BLUE, lw=2, zorder=3, label="Limit with one filter for the whole stream")
+    ax.plot(x, [min(P[f"share{i}"]["widths"]["1"]["best_code"]["retention"]) for i in range(9)], color=ORANGE, lw=2, zorder=3, label="Best code if only the output is limited")
+    for arm, c, dx, lab in (("stream1", BLUE, .965, "Transformers, 1-number stream"), ("stream8_rank1", ORANGE, 1.035, "Transformers, 8 numbers read out through 1")):
         X = np.concatenate([[xi * dx] * len(g[(arm, i)]) for i, xi in enumerate(x)]); Y = np.concatenate([g[(arm, i)] for i in range(9)])
-        ax.scatter(X * np.exp(rng.normal(0, .012, len(X))), Y, s=26, color=c, edgecolor="white", linewidth=.8, zorder=4, label=lab, alpha=.9)
-    ax.set_xscale("log"); ax.set_xticks([1, 2, 3, 5, 10, 20]); ax.set_xticklabels(["1×\n(equal)", "2×", "3×", "5×", "10×", "20×"]); ax.minorticks_off()
-    ax.set_ylim(-.03, .6); ax.set_yticks([0, .1, .2, .3, .4, .5]); ax.set_xlabel("How much longer one belief’s memory is than the other’s"); ax.set_ylabel("Retention of the weaker belief"); ax.grid(axis="x", visible=False)
-    h, l = ax.get_legend_handles_labels(); o = [2, 0, 3, 1]
-    ax.legend([h[i] for i in o], [l[i] for i in o], loc="lower center", bbox_to_anchor=(.5, 1.0), ncol=2, fontsize=8.5, labelcolor=INK2, handlelength=1.6, columnspacing=1.6)
+        ax.scatter(X * np.exp(rng.normal(0, .012, len(X))), Y, s=24, color=c, edgecolor="white", linewidth=.8, zorder=4, label=lab)
+    ax.set_title("Trained from scratch", loc="left", fontsize=9.5, fontweight="semibold", color=INK, pad=6)
+    ax.set_ylabel("Retention of the weaker belief"); h, l = ax.get_legend_handles_labels()
+    ax = axs[1]; f = [r for r in load("from_shared")]
+    ok = {(r["tags"]["L"], r["seed"]) for r in f if r["tags"]["pair"] == 0 and min(r["final"]["retention"]) > .3}      # models that were sharing at the switch
+    ax.plot(x, [min(o["best"]["retention"]) for o in of], color=BLUE, lw=2, zorder=3)
+    X, Y = np.array([(x[r["tags"]["pair"]], min(r["final"]["retention"])) for r in f if (r["tags"]["L"], r["seed"]) in ok]).T
+    pts = ax.scatter(X * np.exp(rng.normal(0, .035, len(X))), Y, s=24, color=AQUA, edgecolor="white", linewidth=.8, zorder=4)
+    ax.set_title("Memories changed after sharing was learned", loc="left", fontsize=9.5, fontweight="semibold", color=INK, pad=6)
+    for ax, tk in zip(axs, ([1, 2, 3, 5, 10, 20], [1, 2, 3, 5, 10])):
+        ax.set_xscale("log"); ax.set_xticks(tk); ax.set_xticklabels([f"{t}×" for t in tk]); ax.minorticks_off(); ax.grid(axis="x", visible=False)
+        ax.set_ylim(-.025, .56); ax.set_yticks([0, .1, .2, .3, .4, .5])
+    axs[1].set_xlim(.85, 15); fig.supxlabel("Memory of the longer-lived belief relative to the other", fontsize=9, color=INK2, y=-.03)
+    o = [2, 0, 3, 1]; H = [h[i] for i in o] + [pts]; Lb = [l[i] for i in o] + ["Transformers that already shared, 1-number stream"]
+    fig.legend(H, Lb, loc="lower center", bbox_to_anchor=(.5, .97), ncol=2, fontsize=8.5, labelcolor=INK2, handlelength=1.6, columnspacing=1.6)
     save(fig, "sharing")
 
 
@@ -102,15 +112,18 @@ def staircase():
 
 
 def currency():
-    recs = tournament("plain", "plain_wide"); T = table(recs); order = sorted(T, key=lambda k: T[k]["by_process"])
-    fig, ax = plt.subplots(figsize=(6.6, 2.9)); y = np.arange(len(order))[::-1]
-    ours = ("best_code", "whole_dims")
-    for yi, k in zip(y, order):
-        ax.barh(yi, T[k]["by_process"], height=.58, color=BLUE if k in ours else GRAY, zorder=2)
-        ax.plot([T[k]["lo"], T[k]["hi"]], [yi, yi], color=INK, lw=1.1, zorder=3, solid_capstyle="butt")
-        ax.text(T[k]["hi"] + .006, yi, f"{T[k]['by_process']:.2f}", va="center", fontsize=8.5, color=INK)
-    ax.set_yticks(y); ax.set_yticklabels([NAMES[k] for k in order], color=INK, fontsize=9); ax.grid(axis="y", visible=False); ax.spines["left"].set_visible(True)
-    ax.set_xlabel("Mean error in predicted retention, 0 = perfect (line: 95% interval over 24 processes)"); ax.set_xlim(0, max(t["hi"] for t in T.values()) * 1.12)
+    T = [table(tournament(e, e + "_wide")) for e in ("plain", "mixed")]
+    order = sorted(T[0], key=lambda k: T[0][k]["by_process"] + T[1][k]["by_process"]); y = np.arange(len(order))[::-1]
+    names = dict(NAMES, learned_first="Learned first by a wide model", best_code="Best d-number code", whole_dims="Same, whole dimensions only")
+    fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.0), sharey=True, gridspec_kw=dict(wspace=.06))
+    for ax, t, tt in zip(axs, T, ("All beliefs easy to compute (24 processes)", "Some beliefs hard to compute (16 processes)")):
+        for yi, k in zip(y, order):
+            ax.barh(yi, t[k]["by_process"], height=.56, color=BLUE if k == "learned_first" else GRAY, zorder=2)
+            ax.plot([t[k]["lo"], t[k]["hi"]], [yi, yi], color=INK, lw=1.1, zorder=3, solid_capstyle="butt")
+            ax.text(t[k]["hi"] + .012, yi, f"{t[k]['by_process']:.2f}", va="center", fontsize=8.5, color=INK)
+        ax.set_title(tt, loc="left", fontsize=9.2, fontweight="semibold", color=INK, pad=6); ax.grid(axis="y", visible=False); ax.set_xlim(0, .58); ax.set_xticks([0, .1, .2, .3, .4, .5])
+    axs[0].set_yticks(y); axs[0].set_yticklabels([names[k] for k in order], color=INK, fontsize=9)
+    fig.supxlabel("Mean error in predicted retention (0 = perfect; lines: 95% intervals over processes)", fontsize=9, color=INK2, y=-.04)
     save(fig, "currency")
 
 

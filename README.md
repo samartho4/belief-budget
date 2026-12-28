@@ -11,7 +11,7 @@ compared with what the trained models keep.
 
 | Path | What it is |
 | --- | --- |
-| `PREREG.md` | Hypotheses and pass marks, committed before the main runs, with two dated addenda |
+| `PREREG.md` | Hypotheses and pass marks, committed before the main runs, with four dated addenda |
 | `DECISIONS.md` | Running log of design decisions and the alternatives considered |
 | `beliefbudget/process.py` | The processes and their exact Bayesian filters |
 | `beliefbudget/theory.py` | Ideal predictors for scarce dimensions, scarce bits, and one filter per direction |
@@ -36,5 +36,6 @@ python experiments/run.py plain plain_wide        # about 40 minutes on two core
 python experiments/score.py
 ```
 
-All runs together take about four hours on two CPU cores. Trained weights are not included in the
-archive; `run.py` recreates them from fixed seeds.
+All runs together take about four hours on two CPU cores. Weights are saved only for the experiments
+that are probed afterwards (`results/params/`). The commit history shows which predictions were written
+before which runs.
