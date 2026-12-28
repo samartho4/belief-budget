@@ -128,6 +128,9 @@ def experiments():
     X["gpt2_wide"] = ([job("gpt2_wide", f"plain{i}", plain[i], 860 + s, dict(d=plain[i].D + 8, **G), dict(steps=8000), evals=ev_wide + (5000, 6500), d=plain[i].D + 8) for i in (0, 2, 3, 4) for s in range(2)] +
                       [job("gpt2_wide", f"mixed{i}", mixed[i], 860 + s, dict(d=mixed[i].D + 8, **G), dict(steps=8000), evals=ev_wide + (5000, 6500), d=mixed[i].D + 8) for i in range(4) for s in range(2)])
     X["gpt2_mixed"] = [job("gpt2_mixed", f"mixed{i}", mixed[i], 870 + s, dict(d=d, **G), dict(steps=8000), d=d) for i in range(4) for d in range(2, mixed[i].D + 4) for s in range(2)]
+    # one belief alone, easy or hard, by depth and width (repeats a pilot with new seeds)
+    X["depth"] = [job("depth", "hard" if h else "easy", Process((Factor(*spec.SLOW, h),)), 950 + s, dict(d=d, L=L), dict(steps=6000), d=d, L=L, hard=h)
+                  for h in (False, True) for L in (1, 2, 3) for d in (1, 2, 4, 8) for s in range(4)]
     # follow-ups decided after seeing the main runs (exploratory)
     X["staircase_long"] = [job("staircase_long", v, st, 100 + s, dict(d=d, **m), dict(steps=n), variant=v, d=d)
                            for d in (6, 8) for v, m, n in (("24000 steps", {}, 24000), ("8 heads", dict(H=8), 6000)) for s in range(2)]

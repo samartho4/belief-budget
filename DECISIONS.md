@@ -143,3 +143,21 @@ Format: what was open, what I chose, what else I considered, why.
 - Chose: start from a model that already shares, then change the beliefs' memories underneath it.
 - Considered: matching learning speeds by tuning values (changes the ideal code too); freezing attention
   kernels by hand; more seeds of the original experiment (cannot separate them).
+
+## D22. Where the headline ended up (28 Dec, 07:05)
+- The frozen hypothesis said "value per dimension". The data said "learned first by a wide model", which is
+  just as good on easy processes and three times better on processes with hard beliefs.
+- Chose: rewrite the report around the rule that survived, and say that it was the rival.
+- Considered: keeping the original headline with hard beliefs as an exception.
+
+## D23. Question 2: which process to propose
+- Chose: random-access memory (write bits, then ask for one of them).
+- Considered: a mixture of many biased coins (the belief is a softmax of a two-number count, so it is
+  present but not linearly); hidden parity with almost no effect on the next token; a pseudorandom
+  generator whose state cannot be inferred.
+- Why: it uses something specific to transformers (looking back is free), and it can be tested.
+- Tested it although the brief said evidence was not needed, because a wrong answer would be cheap to catch.
+
+## D24. Form of the hand-over
+- Chose: an editable report with five figures, a code archive with its commit history, and this log.
+- Considered: a LaTeX paper; a notebook; a dashboard of runs.

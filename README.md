@@ -11,7 +11,8 @@ compared with what the trained models keep.
 
 | Path | What it is |
 | --- | --- |
-| `PREREG.md` | Hypotheses and pass marks, committed before the main runs, with four dated addenda |
+| `PREREG.md` | Hypotheses and pass marks, committed before the main runs, with five dated addenda |
+| `OUTCOMES.md` | What happened to every prediction, including the ones that failed |
 | `DECISIONS.md` | Running log of design decisions and the alternatives considered |
 | `beliefbudget/process.py` | The processes and their exact Bayesian filters |
 | `beliefbudget/theory.py` | Ideal predictors for scarce dimensions, scarce bits, and one filter per direction |
@@ -23,7 +24,7 @@ compared with what the trained models keep.
 | `experiments/score.py` | The comparison of theories |
 | `experiments/probe.py`, `grouping.py`, `one_filter.py`, `channel_optimum.py`, `register.py` | The remaining analyses |
 | `experiments/figures.py` | Every figure, from `results/` only |
-| `replication/` | Independent re-implementation written from a spec by an agent that did not see this code |
+| `replication/` | Independent re-implementation, written from a spec by an agent that did not see this code |
 | `results/` | Per-run results (`runs_*.jsonl`), predictions and analysis outputs |
 
 ## Reproduce
