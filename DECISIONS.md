@@ -444,3 +444,10 @@ Format: what was open, what I chose, what else I considered, why.
   difference put down, tentatively, to one discrete choice against many small continuous ones.
 - Considered: calling the toy chaotic near the tipping ratio (it is not: agreement 1.0 at every ratio tested);
   explaining the winner from the starting embedding (tried; it does not work).
+
+## D62. Looking for the switch between a stable toy and an unstable language model (Addendum Q)
+- Chose: one toy process with four beliefs, a narrow and a sufficient width, and five peak learning rates up to
+  8 times the default, measuring the one-bit twin's disagreement per token exactly as for Pythia.
+- Considered: model size (the toy cannot get near Pythia's), data richness (no clean knob), perturbing part-way
+  through training (a second step once the first shows whether the rate matters); widths 3 and 13 (13 took ten
+  times as long as 3; 8 is enough to hold all seven read-out dimensions).
