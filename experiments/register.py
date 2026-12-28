@@ -68,6 +68,7 @@ def main(n, seed, steps, blocks=3, d=64):
 
 if __name__ == "__main__":
     n, seed, steps = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
-    r = main(n, seed, steps)
-    json.dump(r, open(os.path.join(spec.RES, f"register_n{n}_s{seed}.json"), "w"))
+    blocks = int(sys.argv[4]) if len(sys.argv) > 4 else 3
+    r = main(n, seed, steps, blocks)
+    json.dump(dict(r, blocks=blocks), open(os.path.join(spec.RES, f"register_n{n}_s{seed}.json"), "w"))
     print({k: (np.round(v, 3).tolist() if isinstance(v, list) else v) for k, v in r["trained"].items()})

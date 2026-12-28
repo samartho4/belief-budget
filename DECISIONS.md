@@ -111,3 +111,15 @@ Format: what was open, what I chose, what else I considered, why.
 - Chose: four equal beliefs, two dimensions, ask who shares with whom.
 - Considered: larger random sets; a formal proof of the one-filter rule for one layer.
 - Why: it is the most direct way for the rule to be wrong in a setting I had not looked at.
+
+## D17. What to do when the ideal theory missed (28 Dec, 04:50)
+- Saw: some transformers beat the computed "best d-number code" by up to 0.013 on equal-value pairs.
+  Cause: sum and difference codes are equally good in law but not on a finite sample, and my solver
+  polished only one of them; also the solver restricts codes to linear functions of the log-odds.
+- Chose: leave the frozen predictions alone for scoring, recompute the one-filter limit on the
+  exact scoring contexts with both kinds of start, and report the gap to the strict bound separately.
+- Considered: silently replacing the predictions; a much larger evaluation set.
+
+## D18. Trimmed the robustness grid (28 Dec, 04:10)
+- 330 -> 196 runs (one seed for most variants, first four processes with at most 7 dimensions) because the
+  replication agent was sharing the two cores. Considered: dropping variants instead; dropping widths.

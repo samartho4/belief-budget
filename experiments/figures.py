@@ -53,14 +53,22 @@ def scarcity():
     fig, ax = plt.subplots(figsize=(5.6, 4.5))
     W = [1, 2, 3, 4, 6, 8]
     T = np.array([[0, 0]] + [P["widths"][str(d)]["best_code"]["retention"] for d in W] + [[1, 1]])
-    R = np.array([[0, 0]] + P["rd_retention"] + [[1, 1]])
+    from beliefbudget import ctrain as CT, theory as Th
+    ev = CT.Evaluator(spec.dims_vs_bits(), spec.T, B=512, seed=4242)      # finer trade-off grid than the frozen one, for a smooth line
+    ib = [Th.ib_curve(q.reshape(-1, q.shape[-1]), seed=k, betas=np.geomspace(400, 1.02, 160), iters=80) for k, q in enumerate(ev.ps)]
+    R = np.array([[0, 0]] + [Th.rate_allocation(ib, total_value=f * ev.values.sum())["value"] / ev.values for f in np.linspace(.01, .99, 99)] + [[1, 1]])
     C = np.array([[0, 0]] + [np.mean(ch[k], 0) for k in sorted(ch)] + [[1, 1]])
     ax.plot(T[:, 1], T[:, 0], color=BLUE, lw=2, label="Theory: best d-number code", zorder=2)
     ax.plot(R[:, 1], R[:, 0], color=ORANGE, lw=2, label="Theory: rate–distortion", zorder=2)
     ax.plot(C[:, 1], C[:, 0], color=ORANGE, lw=1.3, dashes=(5, 3), label="Ideal one-position code for this noisy channel", zorder=2)
     lab = dict(fontsize=8, color=INK2)
     for d in W:
-        Y = np.array(g[("dims", d)]); Y = Y[Y[:, 0] > .5] if d == 1 else Y; m = Y.mean(0)
+        Y = np.array(g[("dims", d)])
+        if d == 1:
+            odd = Y[Y[:, 0] < .5]; Y = Y[Y[:, 0] >= .5]
+            ax.scatter(odd[:, 1], odd[:, 0], s=30, color=BLUE, edgecolor="white", lw=1, zorder=5)
+            for o in odd: ax.annotate("1 (one model of five)", (o[1], o[0]), xytext=(7, 4), textcoords="offset points", **lab)
+        m = Y.mean(0)
         ax.scatter(m[1], m[0], s=52, color=BLUE, edgecolor="white", lw=1.2, zorder=5, label="Transformers, narrow stream (width)" if d == 1 else None)
         ax.annotate(str(d), (m[1], m[0]), xytext=(0, 7), textcoords="offset points", ha="center", **lab)
     for q in (.5, 1, 2, 4, 8, 16, 32):
@@ -72,6 +80,38 @@ def scarcity():
     ax.set_xlabel("Retention of the 12-way belief (11 dimensions, few bits each)"); ax.set_ylabel("Retention of the 2-way belief (1 dimension)")
     ax.legend(loc="lower center", bbox_to_anchor=(.5, 1.0), ncol=1, fontsize=8.5, labelcolor=INK2, handlelength=2.2)
     save(fig, "scarcity")
+
+
+def staircase():
+    P = json.load(open(os.path.join(spec.RES, "predictions_staircase.json"))); W = [1, 2, 3, 4, 5, 6, 7, 8]; K = len(P["values"])
+    g = collections.defaultdict(list)
+    for r in load("staircase"): g[r["tags"]["d"]].append(r["final"]["retention"])
+    th = np.array([P["widths"][str(d)]["best_code"]["retention"] if d < 8 else [1] * K for d in W]).T
+    ob = np.array([np.mean(g[d], 0) for d in W]).T
+    fr = [np.mean([r["final"]["frac"] for r in load("staircase") if r["tags"]["d"] == d]) for d in W]
+    rd = np.array([rd_at(P, f) for f in fr]).T
+    fig, axs = plt.subplots(1, 3, figsize=(7.4, 3.1), sharey=True, gridspec_kw=dict(wspace=.09))
+    for ax, M, t in zip(axs, (ob, th, rd), ("Transformers", "Best d-number code", "Rate–distortion")):
+        im = ax.pcolormesh(np.arange(9) + .5, np.arange(K + 1) + .5, np.clip(M, 0, 1), cmap=SEQ, vmin=0, vmax=1, edgecolors="white", lw=1.6)
+        ax.set_title(t, loc="left", fontsize=9.5, fontweight="semibold", color=INK, pad=6); ax.set_xticks(W); ax.grid(False); ax.invert_yaxis()
+        for sp in ax.spines.values(): sp.set_visible(False)
+    axs[0].set_yticks(range(1, K + 1)); axs[0].set_yticklabels([f"{v:.2f}" for v in P["values"]]); axs[0].set_ylabel("Belief, by value (nats per token)")
+    axs[1].set_xlabel("Width of the residual stream")
+    cb = fig.colorbar(im, ax=axs, fraction=.022, pad=.015, ticks=[0, .5, 1]); cb.outline.set_visible(False); cb.ax.tick_params(length=0, labelsize=8); cb.set_label("Retention", color=INK2, fontsize=8.5)
+    save(fig, "staircase")
+
+
+def currency():
+    recs = tournament("plain", "plain_wide"); T = table(recs); order = sorted(T, key=lambda k: T[k]["by_process"])
+    fig, ax = plt.subplots(figsize=(6.6, 2.9)); y = np.arange(len(order))[::-1]
+    ours = ("best_code", "whole_dims")
+    for yi, k in zip(y, order):
+        ax.barh(yi, T[k]["by_process"], height=.58, color=BLUE if k in ours else GRAY, zorder=2)
+        ax.plot([T[k]["lo"], T[k]["hi"]], [yi, yi], color=INK, lw=1.1, zorder=3, solid_capstyle="butt")
+        ax.text(T[k]["hi"] + .006, yi, f"{T[k]['by_process']:.2f}", va="center", fontsize=8.5, color=INK)
+    ax.set_yticks(y); ax.set_yticklabels([NAMES[k] for k in order], color=INK, fontsize=9); ax.grid(axis="y", visible=False); ax.spines["left"].set_visible(True)
+    ax.set_xlabel("Mean error in predicted retention, 0 = perfect (line: 95% interval over 24 processes)"); ax.set_xlim(0, max(t["hi"] for t in T.values()) * 1.12)
+    save(fig, "currency")
 
 
 def contest():
@@ -86,7 +126,8 @@ def contest():
         ax.set_xscale("log"); ax.minorticks_off(); ax.set_ylim(-4, 104); ax.set_yticks([0, 25, 50, 75, 100]); ax.grid(axis="x", visible=False)
         ax.set_title(tt, loc="left", fontsize=9.5, fontweight="semibold", color=INK, pad=6)
     axs[0].set_xticks([.5, .7, 1, 1.5, 2, 3, 5]); axs[0].set_xticklabels(["½×", "0.7×", "1×", "1.5×", "2×", "3×", "5×"]); axs[0].set_xlim(.45, 5.6)
-    for ax in axs[1:]: ax.set_xticks([1, 1.2, 2, 3]); ax.set_xticklabels(["1×", "1.2×", "2×", "3×"]); ax.set_xlim(.93, 3.3)
+    for ax in axs[1:]: ax.set_xticks([1.2, 2, 3]); ax.set_xticklabels(["1.2×", "2×", "3×"]); ax.set_xlim(.93, 3.3)
+    axs[0].annotate("equal value", (1, 100), xytext=(-5, -3), textcoords="offset points", ha="right", va="top", fontsize=8, color=INK2)
     axs[0].set_yticklabels(["0%", "25%", "50%", "75%", "100%"]); axs[0].set_ylabel("Models that keep the slow belief"); fig.supxlabel("Value of the slow belief relative to the fast one", fontsize=9, color=INK2, y=-.045)
     fig.legend(*axs[0].get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(.5, 1.1), ncol=2, fontsize=8.5, labelcolor=INK2)
     save(fig, "contest")
