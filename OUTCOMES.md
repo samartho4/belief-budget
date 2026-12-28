@@ -244,3 +244,63 @@ Also reported:
   not have (its mean loss on all tokens: 2.464 at step 100,000, 2.470 at the end).
 - Disagreement relative to original vs seed 1, at step 64,000: same start and order 0.79-0.82; same start, other
   order (original vs data-seed 1) 0.93.
+
+# How fast runs with the same start and data drift apart (Addendum O)
+
+Ratio = disagreement of original vs weight-seed 2 over that of original vs seed 1, same step (tokens as in
+Addendum K). `pythia/phase7.py`.
+
+| Prediction | Outcome | Numbers |
+| --- | --- | --- |
+| O1 below the same-start, other-order pair at every step | pass | 0.054 / 0.111, 0.357 / 0.540, 0.520 / 0.758, 0.707 / 0.892, 0.792 / 0.942 at steps 128, 512, 2k, 8k, 32k |
+| O2 below 0.05 at step 128 | **fail** | 0.054 |
+| O3 at least 0.6 by step 8,000 | pass | 0.707 |
+
+# Review of Addenda I-O (29 Dec) and what changed
+
+A second agent recomputed everything from the saved losses (`/home/claude/review_phase4_6.md`, kept with the
+handover). What it found, checked again here, and what this changes:
+
+- **One token.** Token 97,495 (a UTF-8 byte fragment in a GitHub userscript, inside the token mask) has a loss of
+  308 nats for weight-seed 1 and 105 for the original at the end (9 for weight-seed 2). It alone made K1's frozen
+  estimate negative (-0.142), made weight-seed 1 look twice as different from every run, and made the premise of
+  Addendum N (0.51) large: capped at 20 nats it is 0.16. Variance-type numbers below are now given with losses
+  capped at 20 nats (only 0-2 tokens per run exceed it) and document 37 left out.
+- **Weight-seed runs share the original's data order** as well as its start (Tang et al. 2026 conclude this; the
+  co-movement in Addendum N agrees). Addendum K's description ("its own data order") was wrong; its design put one
+  same-order pair among the same-start pairs.
+- **Corrected comparison** (`phase7.py levels`, capped, doc 37 out; disagreement as a share of other-start
+  pairs'; brackets: document resampling; braces: range when any one run is left out):
+  - step 64,000: same start, other order 0.93 [0.91, 0.95] {0.93, 0.94}; same start and order 0.82 [0.81, 0.85]
+    {0.81, 0.84}
+  - step 100,000: same start and order 0.89 [0.87, 0.90] {0.87, 0.91}
+  - step 143,000: same start, other order 0.96 [0.95, 0.97] {0.95, 0.97}; same start and order 0.96 [0.94, 0.98]
+    {0.92, 1.01}
+  So a shared start leaves a small mark at the end (about 4%; a model with a separate effect per run gives about 8%),
+  not none, and sharing the data order as well adds nothing by the end.
+- **Persistence (J).** For 410m it is 0.020 at step 4,000, not 0.04-0.06. The size of the disagreement is roughly
+  constant from step 8,000 for 14m-70m, falls about 20% for 160m and 36% for 410m (0.305 to 0.195). Removing each
+  run's position on the path changes the 160m by up to 0.15 (0.518 to 0.372 at step 100,000), not "at most 0.02".
+  The main result holds under every check tried (capping, document 37, leaving documents out, a mask chosen from
+  other runs, tokens already learned at step 4,000, an averaged end point).
+- **Clock (L).** The learning-rate-weighted clock is normalised per model, so it is the same function of the step
+  for every size: the collapse across sizes says nothing about the learning rate. A clock in the learning rate
+  actually applied fits 2.5 times worse (rms 0.114 against 0.045), so the turnover does not scale with the
+  learning rate. A power law in plain steps fits as well as the frozen curve (rms 0.037), and the mean of the sizes
+  already seen at the same step predicts the new values as well as the curve did. The sizes agree closely up to
+  step 32,000 and spread after it.
+- **Fast part (M).** It does not depend on the gap: checkpoints 1,000 and 22,000 steps apart correlate about the
+  same (14m 0.86 and 0.83). Each checkpoint carries a component of its own; about three quarters of it comes from
+  the PolyPythias seed-1 runs, whose checkpoints move 2-3 times more than the originals'. Those runs also get worse
+  after step 32,000 (14m: 3.616 to 3.657 nats; 31m 3.208 to 3.215) while the originals improve.
+- **Systematic departure (I).** Without document 37 the systematic share is 0.065 (31m) and 0.072 (70m), half the
+  frozen values. The 70m's growth in I3 comes from document 37 (it carries 56% of the 70m's systematic covariance
+  at the end). The 160m does grow late, by about a third of its final size after step 100,000 once document 37 and
+  28 byte-fragment tokens are left out.
+- **Content tokens.** Disagreement climbs with how hard a token is. At equal difficulty, function words are
+  disagreed on about half as much as other tokens; the low figure for copies comes from their being easy. Kinds do
+  not all turn over at the same pace (persistence at 64k spans up to 0.17 within a size).
+- **Late slump.** Lost use of distant text is a quarter (70m, 0.26 [0.10, 0.39]) to a third (160m, 0.34
+  [0.14, 0.54]) of the rise, with document 37 left out; with it, both intervals include 0. In the slumping 160m
+  runs, 28 byte-fragment tokens blow up at the last checkpoint (original mean loss 3.0 to 6.75, weight-seed 1 2.9
+  to 13.8).

@@ -68,6 +68,28 @@ def evaluate(J, K):
     # fits of both clocks on every value, for the record (not a prediction)
     pts = [(s, p) for n, d in P.items() for s, p in d.items() if 2000 <= s < FINAL]
     out["refit"] = {}
+    PEAK = {"pythia-14m": 1e-3, "pythia-31m": 1e-3, "pythia-70m": 1e-3, "pythia-160m": 6e-4, "pythia-410m": 3e-4}
+    pts_n = [(n, s, p) for n, d in P.items() for s, p in d.items() if 2000 <= s < FINAL]
+    # power law in plain steps, p = A (t / T)^b (added after the review of 29 Dec)
+    ys = np.array([p for *_, p in pts_n])
+    lt = np.log(np.array([s for _, s, _ in pts_n], float) / T)
+    best = None
+    for b in np.linspace(0.05, 2.0, 400):
+        a = float((ys * np.exp(b * lt)).sum() / np.exp(2 * b * lt).sum())
+        err = float(((a * np.exp(b * lt) - ys) ** 2).mean())
+        if best is None or err < best[0]:
+            best = (err, a, float(b))
+    out["refit"]["power_law_steps"] = {"rms": best[0] ** 0.5, "A": best[1], "b": best[2], "n": len(pts_n)}
+    # learning rate actually applied (peak of each size times the schedule), exponential
+    xs = np.array([PEAK[n] * to_come(s) for n, s, _ in pts_n], float)
+    best = None
+    for a in np.linspace(0.5, 2.5, 201):
+        k = np.linspace(1e-3, 0.3, 600)
+        err = ((a * np.exp(-np.outer(k, xs)) - ys) ** 2).mean(1)
+        i = int(err.argmin())
+        if best is None or err[i] < best[0]:
+            best = (float(err[i]), float(a), float(k[i]))
+    out["refit"]["actual_learning_rate"] = {"rms": best[0] ** 0.5, "A": best[1], "k": best[2], "n": len(pts_n)}
     for kind, x in [("lr_weighted", lambda s: to_come(s)), ("steps", lambda s: T - s)]:
         xs = np.array([x(s) for s, _ in pts], float)
         ys = np.array([p for _, p in pts])
@@ -92,64 +114,52 @@ def figure(P, K):
             font_manager.fontManager.addfont(f)
     plt.rcParams.update({"font.family": "Inter", "font.size": 10, "axes.spines.top": False,
                          "axes.spines.right": False})
-    ncol = 2 if K is not None else 1
-    fig, axes = plt.subplots(1, ncol, figsize=(10.2 if ncol == 2 else 6.2, 4.0),
-                             gridspec_kw={"width_ratios": [1.45, 1]} if ncol == 2 else None)
-    a1 = axes[0] if ncol == 2 else axes
-    used = lambda s: THETA[s] / THETA[T]  # noqa: E731
-    u = np.linspace(0, 1, 300)
-    a1.plot(u, A_L * np.exp(-K_L * THETA[T] * (1 - u)), color="#9a9a9a", linewidth=1.5, linestyle=(0, (4, 3)),
-            zorder=1, label="curve frozen in Addendum L")
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.4, 4.1), gridspec_kw={"width_ratios": [1.25, 1]})
     for n, c in zip(SIZES, COLORS):
         d = P.get(n, {})
         st = sorted(s for s in d if 2000 <= s < FINAL)
-        if not st:
-            continue
-        a1.plot([used(s) for s in st], [d[s] for s in st], color=c, linewidth=1.6, marker="o", markersize=4,
-                label=n.replace("pythia-", ""), zorder=3)
-    if K is not None:
-        ps = {int(s): v for s, v in K["estimate"]["p_same"].items() if int(s) >= 2000}
-        st = sorted(ps)
-        a1.plot([used(s) for s in st], [ps[s] for s in st], color="#f47230", linewidth=1.6, marker="s",
-                markersize=4.5, label="160m, same start", zorder=4)
-    a1.set_xlim(0, 1.02)
-    a1.set_ylim(-0.03, 1.03)
-    a1.set_xlabel("share of the learning-rate budget used")
-    a1.set_ylabel("correlation with the difference at the end")
-    a1.set_title("Two runs' differences turn over on one clock", loc="left", fontsize=10)
-    top = a1.secondary_xaxis("top", functions=(lambda x: x, lambda x: x))
-    ticks = [8000, 32000, 64000, 100000, 143000]
-    top.set_xticks([used(s) for s in ticks], [f"{s // 1000}k" for s in ticks])
-    top.set_xlabel("training step", fontsize=9)
-    top.tick_params(labelsize=8)
-    a1.legend(frameon=False, fontsize=8, loc="upper left", ncol=2)
-    a1.scatter([1.0], [1.0], s=26, color="#3a3a3a", zorder=5)
-    a1.annotate("the end", (1.0, 1.0), xytext=(-8, -2), textcoords="offset points", ha="right", va="center",
+        if st:
+            a1.plot(st, [d[s] for s in st], color=c, linewidth=1.6, marker="o", markersize=3.5,
+                    label=n.replace("pythia-", ""), zorder=3)
+    a1.scatter([FINAL], [1.0], s=24, color="#3a3a3a", zorder=5)
+    a1.annotate("the end", (FINAL, 1.0), xytext=(-7, 0), textcoords="offset points", ha="right", va="center",
                 fontsize=8, color="#3a3a3a")
-    if K is not None:
-        a2 = axes[1]
-        e, c = K["estimate"], K["ci"]
-        st = sorted(int(s) for s in e["ratio"])
-        r = [e["ratio"][str(s)] for s in st]
-        lo = [c["ratio"][str(s)][0] for s in st]
-        hi = [c["ratio"][str(s)][1] for s in st]
-        a2.fill_between(st, lo, hi, color="#f7d9ca", linewidth=0, zorder=1)
-        a2.plot(st, r, color="#f47230", linewidth=1.8, marker="s", markersize=4.5, zorder=3,
-                label="original vs data-seed 1,\nover original vs seed 1")
-        w = K["robustness"].get("without_weight_seed1")
-        if w:
-            v = 1 - w["lasting_share"]
-            a2.errorbar([FINAL], [v], yerr=[[v - (1 - w["ci"][1])], [(1 - w["ci"][0]) - v]], fmt="o", color="#3a3a3a",
-                        markersize=5, capsize=3, zorder=4, label="all 160m pairs at the end\n(weight-seed 1 left out)")
-        a2.axhline(1, color="#9a9a9a", linewidth=1, linestyle=(0, (4, 3)), zorder=0)
-        a2.set_xscale("log")
-        a2.set_ylim(0, 1.15)
-        a2.set_xlabel("training step")
-        a2.set_ylabel("same-start / other-start disagreement")
-        a2.set_title("A shared start is forgotten early", loc="left", fontsize=10)
-        a2.legend(frameon=False, fontsize=8, loc="lower right")
-        a2.minorticks_off()
-        a2.set_xticks([100, 1000, 10000, 100000], ["100", "1k", "10k", "100k"])
+    a1.set_xscale("log")
+    a1.set_xticks([2000, 8000, 32000, 143000], ["2k", "8k", "32k", "143k"])
+    a1.minorticks_off()
+    a1.set_ylim(-0.03, 1.05)
+    a1.set_xlabel("training step")
+    a1.set_ylabel("correlation with the difference at the end")
+    a1.set_title("Two runs' differences are rewritten through training", loc="left", fontsize=10)
+    a1.legend(frameon=False, fontsize=8, loc="upper left", title="size (original vs seed 1)", title_fontsize=8)
+    # right: what sharing the start, or the start and the data order, buys
+    lv_path = RES / "outcomes_n_levels.json"
+    n_path = RES / "outcomes_n.json"
+    if n_path.exists():
+        N = json.loads(n_path.read_text())
+        dr = N.get("drift", {})
+        st = sorted(int(s) for s in dr)
+        a2.plot(st, [dr[str(s)]["other_order"] for s in st], color="#f47230", linewidth=1.8, marker="s", markersize=4,
+                label="same start, other data order", zorder=3)
+        a2.plot(st, [dr[str(s)]["same_order"] for s in st], color="#1b64be", linewidth=1.8, marker="o", markersize=4,
+                label="same start and data order", zorder=3)
+    if lv_path.exists():
+        L = json.loads(lv_path.read_text())
+        for s, v in L.items():
+            for k, col, mk in [("same start, other order", "#f47230", "s"), ("same start and order", "#1b64be", "o")]:
+                if k in v["ratio"]:
+                    r, (lo, hi) = v["ratio"][k], v["leave_one_run_out"][k]
+                    a2.errorbar([int(s) * (1.04 if mk == "o" else 0.96)], [r], yerr=[[r - min(lo, r)], [max(hi, r) - r]],
+                                fmt=mk, color=col, markersize=5, mfc="white", mew=1.5, capsize=2.5, zorder=4)
+    a2.axhline(1, color="#9a9a9a", linewidth=1, linestyle=(0, (4, 3)), zorder=0)
+    a2.set_xscale("log")
+    a2.set_xticks([100, 1000, 10000, 100000], ["100", "1k", "10k", "100k"])
+    a2.minorticks_off()
+    a2.set_ylim(0, 1.12)
+    a2.set_xlabel("training step")
+    a2.set_ylabel("disagreement, as a share of unrelated runs'")
+    a2.set_title("160m runs that share a start, or start and data", loc="left", fontsize=10)
+    a2.legend(frameon=False, fontsize=8, loc="lower right")
     fig.tight_layout()
     FIG.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG / "pythia_turnover.png", dpi=200)

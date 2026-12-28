@@ -405,3 +405,26 @@ Format: what was open, what I chose, what else I considered, why.
 - Pass marks: change correlation with the original at least 0.3 and 0.15 above that with seed 1 (late), 0.08
   above (mid-training), from the gap seen for weight-seed 1; disagreement at least 0.75 of an unrelated pair's,
   below the 0.89 seen for weight-seed 1, to leave room for chance.
+
+## D57. How fast same-start, same-order runs drift apart (Addendum O)
+- Chose: score weight-seed 2 at five early steps and set its drift beside the same-start, other-order pair.
+- Considered: weight-seed 1 (it slumps at the end, which does not matter early, but weight-seed 2 is the cleaner
+  run); only late steps (would not show how fast).
+
+## D58. Answering the review of Addenda I-O (29 Dec, 03:30)
+- Chose: keep every frozen outcome as computed, and add beside it: losses capped at 20 nats for variance-type
+  numbers (0-2 tokens per run exceed it), document 37 left out, the weight-seed runs counted as sharing the
+  original's data order, and a leave-one-run-out range, since runs, not documents, are the main uncertainty.
+  Freeze the 29 values behind Addendum L's curve in `clock_fit.py` so it reproduces. Drop the claims the review
+  showed wrong: a learning-rate clock, "renewed every 1,000 steps", the 70m's late growth, "3-4 times on content".
+- Considered: re-freezing the predictions on capped losses (would rewrite history); a trimmed estimator instead of
+  a cap (similar numbers, harder to explain); a pair model with one effect per run (reported, but with 4 degrees
+  of freedom too fragile to lead with).
+
+## D59. What to call the main finding of this round
+- Chose: "two runs of one model disagree about individual tokens almost as much when they share their start and
+  their data order as when they share nothing; the shared recipe is visible early and fades." It survives the
+  review (capped, document 37 out, leave-one-run-out ranges 0.92-1.01 at the end), it was tested with frozen
+  predictions (N3, O1, O3), and it matches a known result for image classifiers (Summers and Dinneen 2021).
+- Considered: "quirks turn over on a learning-rate clock" (not supported); "a shared start is forgotten" (true
+  only up to about 4-8%).

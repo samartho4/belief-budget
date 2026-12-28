@@ -80,5 +80,74 @@ def main():
     print(json.dumps(out, indent=1))
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and len(sys.argv) == 1:
     main()
+
+
+# ---- Added after the review of 29 Dec (DECISIONS.md, D58): three kinds of pairs, losses capped at 20 nats ----
+START = {"pythia-160m": "o", "pythia-160m-data-seed1": "o", "pythia-160m-data-seed2": "o",
+         "pythia-160m-weight-seed1": "o", "pythia-160m-weight-seed2": "o",
+         "pythia-160m-seed1": "s1", "pythia-160m-seed2": "s2"}
+ORDER = {"pythia-160m": "o", "pythia-160m-weight-seed1": "o", "pythia-160m-weight-seed2": "o",
+         "pythia-160m-data-seed1": "d1", "pythia-160m-data-seed2": "d2",
+         "pythia-160m-seed1": "s1", "pythia-160m-seed2": "s2"}
+CAP = 20.0
+
+
+def kind_of(a, b):
+    if START[a] != START[b]:
+        return "other start"
+    return "same start and order" if ORDER[a] == ORDER[b] else "same start, other order"
+
+
+def levels(n_boot=300):
+    D, _ = P3.setup()
+    m = D["m"] & (D["doc"] != 37)
+    doc = D["doc"][m]
+    ndoc = int(D["doc"].max()) + 1
+    rng = np.random.default_rng(2)
+    draws = [rng.multinomial(ndoc, np.full(ndoc, 1 / ndoc)).astype(np.float64)[doc] for _ in range(n_boot)]
+    out = {}
+    for st in [64000, 100000, 143000]:
+        runs = [r for r in START if st in scored_steps(r, "test")]
+        y = {r: np.minimum(load_loss(r, st)[m], CAP) for r in runs}
+        pairs = list(itertools.combinations(runs, 2))
+
+        def stat(w):
+            w = w / w.sum()
+            d = {}
+            for a, b in pairs:
+                x = y[a] - y[b]
+                mu = (w * x).sum()
+                d[(a, b)] = (w * (x - mu) ** 2).sum() / 2
+            cat = {}
+            for p, v in d.items():
+                cat.setdefault(kind_of(*p), []).append(v)
+            res = {k: float(np.mean(v)) for k, v in cat.items()}
+            base = res.get("other start")
+            return res, {k: v / base for k, v in res.items() if base and k != "other start"}, d
+
+        est, ratio, d = stat(np.ones(m.sum()))
+        boots = [stat(w)[1] for w in draws]
+        ci = {k: [float(np.percentile([b[k] for b in boots], 2.5)), float(np.percentile([b[k] for b in boots], 97.5))]
+              for k in ratio}
+        # run-level spread: leave each run out in turn
+        loo = {}
+        for r in runs:
+            keep = {p: v for p, v in d.items() if r not in p}
+            cat = {}
+            for p, v in keep.items():
+                cat.setdefault(kind_of(*p), []).append(v)
+            if "other start" in cat:
+                for k, v in cat.items():
+                    if k != "other start":
+                        loo.setdefault(k, []).append(float(np.mean(v) / np.mean(cat["other start"])))
+        out[str(st)] = {"runs": runs, "mean": est, "ratio": ratio, "ci": ci,
+                        "leave_one_run_out": {k: [min(v), max(v)] for k, v in loo.items()},
+                        "n_pairs": {k: sum(1 for p in pairs if kind_of(*p) == k) for k in est}}
+    (RES / "outcomes_n_levels.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "levels":
+    levels()

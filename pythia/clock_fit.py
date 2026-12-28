@@ -8,7 +8,12 @@ s = np.arange(T + 1)
 lr = np.where(s < W, s / W, 0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * (s - W) / (T - W))))
 theta = np.concatenate([[0], np.cumsum(lr[:-1])])
 def rem(t, kind): return float((T - t) if kind == "steps" else (theta[T] - theta[t]))
-seen = [(n, int(st), e["est"]) for n, v in d.items() for st, e in v.items() if int(st) >= 2000]
+# The 29 values seen when Addendum L was written (later values are excluded so the frozen fit reproduces).
+FROZEN = {"pythia-14m": range(2000, 100001), "pythia-31m": range(2000, 100001), "pythia-410m": range(2000, 64001),
+          "pythia-70m": range(2000, 32001), "pythia-160m": range(4000, 4001)}
+seen = [(n, int(st), e["est"]) for n, v in d.items() for st, e in v.items()
+        if n in FROZEN and int(st) in FROZEN[n] and int(st) >= 2000]
+assert len(seen) == 29, len(seen)
 fits = {}
 for kind in ["steps", "schedule"]:
     x = np.array([rem(t, kind) for _, t, _ in seen]); y = np.array([p for *_, p in seen])
