@@ -153,6 +153,28 @@ def run(name, split, steps, feat=False, bf16=True):
         print(f"{name} {split} step{step}: mean loss {loss.mean():.4f} ({time.time() - t0:.0f}s)", flush=True)
 
 
+def precision(name, step=FINAL, split="check"):
+    """Technical check (Addendum G): the same checkpoint scored in float32 and in bfloat16."""
+    toks = text(split)
+    path = fetch(name, step)
+    t0 = time.time()
+    a, _, _ = score_dir(path, toks, bf16=False)
+    t1 = time.time()
+    b, _, _ = score_dir(path, toks, bf16=True)
+    t2 = time.time()
+    shutil.rmtree(path, ignore_errors=True)
+    d = np.abs(b.astype(np.float64) - a)
+    res = dict(model=name, step=step, tokens=int(d.size), mean_fp32=float(a.mean()), mean_bf16=float(b.mean()),
+               mean_abs_diff=float(d.mean()), p99_abs_diff=float(np.percentile(d, 99)), max_abs_diff=float(d.max()),
+               sd_loss=float(a.std()), seconds_fp32=round(t1 - t0, 1), seconds_bf16=round(t2 - t1, 1))
+    out = RES / "precision.json"
+    old = json.loads(out.read_text()) if out.exists() else {}
+    old[f"{name}_step{step}"] = res
+    out.write_text(json.dumps(old, indent=1))
+    print(json.dumps(res), flush=True)
+    return res
+
+
 def means(name, split, steps=None):
     steps = steps or scored_steps(name, split)
     return {s: float(np.load(loss_path(name, split, s)).mean()) for s in steps}
@@ -167,7 +189,7 @@ def bracket(m, target):
     return None
 
 
-def refine(name, split, targets, max_gap=1000):
+def refine(name, split, targets, max_gap=1000, bf16=True):
     """Score extra checkpoints until every target mean is bracketed by neighbouring available steps."""
     avail = available_steps()
     while True:
@@ -184,7 +206,7 @@ def refine(name, split, targets, max_gap=1000):
                 extra.add(inside[len(inside) // 2])
         if not extra:
             return m
-        run(name, split, sorted(extra))
+        run(name, split, sorted(extra), bf16=bf16)
 
 
 def discover():
