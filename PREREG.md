@@ -427,3 +427,16 @@ and at 143,000.
 **Predictions.**
 - **S1.** The checkpoint-specific share of seed 1 vs seed 2 is at least 1.3 times that of original vs seed 1.
 - **S2.** The 14m seed-2 run's mean loss over all tokens is higher at step 143,000 than at step 32,000.
+
+## Addendum T — 29 Dec, 04:03, second course pairs for the drift of shared-recipe runs. Written before scoring
+The courses in Addenda K and O rest on one pair each (original vs data-seed 1, original vs weight-seed 2, each
+over original vs seed 1). Second pairs: original vs weight-seed 1 (same start and order) and original vs
+data-seed 2 (same start, other order), each over original vs seed 2 (other start and order).
+
+**Set-up.** Score weight-seed 1, data-seed 2 and seed 2 of the 160m at steps 2,000, 8,000 and 32,000. Ratios as in
+`pythia/phase7.py` (frozen mask, all documents, no cap, as in Addendum O).
+
+**Predictions.**
+- **T1.** At each of the three steps, the second same-order ratio is within 0.1 of the first (0.52, 0.71, 0.79).
+- **T2.** At each of the three steps, the second other-order ratio is within 0.1 of the first (0.76, 0.89, 0.94).
+- **T3.** At each step the second same-order ratio is below the second other-order ratio.
