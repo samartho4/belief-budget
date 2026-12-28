@@ -320,8 +320,8 @@ of seeds where the variant keeps the same belief as the base run.
 Also reported:
 - Plain contest at r = 1: flip 1.00, other data 1.00, other start 0.42 (chance 0.56).
 - In all 72 base runs the belief that is ahead at the first check (step 250 of 7,000) is the one kept at the end.
-- Per seed, the kept belief is mostly the same across the three conditions (17 of 24 seeds identical in all
-  three).
+- Per seed, the kept belief is mostly the same across the three conditions (18 of 24 seeds identical in all
+  three; corrected from 17 by the review).
 
 After seeing the results (exploratory): the starting embedding's contrasts alone do not predict the winner (best
 threshold 0.79-0.85 correct, against a base rate of 0.67-0.79), so the decision involves more of the starting
@@ -372,13 +372,14 @@ shifted to the target's mean loss.
 | R2 skill at least 0.10 (410m seed 1) | **fail** | -0.30 |
 | R3 forecast improvement correlates with the actual at 0.3 or more | **fail** | 0.23 |
 
-Also reported: the other 410m run, used as a forecast, reaches 0.48 and 0.47 (the most any forecast could hope for
-given run noise). Ranking the tokens the 410m gets at least 1 nat better (10% of tokens): area under the curve 0.67.
+Also reported: the other 410m run, used as a forecast, reaches 0.48 and 0.47. (This is not a ceiling, as first
+written: that run carries its own noise; a perfect forecast of the expected 410m loss would reach about 0.74.) Ranking the tokens the 410m gets at least 1 nat better (10% of tokens): area under the curve 0.67.
 
 After seeing the results (exploratory, `/home/claude/scratch/forecast_explore.py`):
-- The 160m's own late training (steps 16,000 to 100,000) moves the wrong way: its per-token change correlates -0.07
-  with what the 410m gains beyond it. The step from 70m to 160m correlates 0.08. Shrinking either forecast does not
-  make the skill positive.
+- As first written: the 160m's own late training (steps 16,000 to 100,000) correlates -0.07 with what the 410m gains
+  beyond it, and the step from 70m to 160m 0.08. **Withdrawn**: the predictor and the outcome shared the same 160m
+  checkpoint with opposite signs (regression to the mean). With no shared run the correlations are +0.11 to +0.20
+  and +0.18 to +0.23 (checked here: `/home/claude/scratch/check_r.py`).
 - For reference, the 410m's own step-64,000 state predicts its end with skill 0.65.
 
 # Is the checkpoint-specific part a PolyPythias property? (Addendum S)
@@ -392,3 +393,27 @@ Numbers from `pythia/phase8.py` (`results/pythia/outcomes_s.json`).
 
 Also reported: variance of each run's own change between steps 142,000 and 143,000: original 0.079, seed 1 0.241,
 seed 2 0.264.
+
+# Review of Addenda P-R and the bottom line (29 Dec)
+
+A further agent recomputed everything (`review_p_to_r.md`, kept with the handover; it was stopped before finishing
+two extra toy checks, so its sections 1.6 and 2.6 are empty). All frozen numbers reproduce. Readings corrected:
+- **Forecast (R).** The forecast's direction is right (correlation 0.23; the 70m-to-160m step from runs that share
+  nothing with the baseline, +0.18 to +0.23); it fails on its size. Skill = 2·rho·a - a^2 with rho = 0.23 and a = 0.82
+  gives -0.29; shrunk by a factor chosen on the other 410m run it reaches +0.05. "Learned first runs backwards, not
+  forwards" is withdrawn.
+- **Toy contest (P).** "All 72 runs" is 24 starting points, each tested on three related processes (same weights and
+  random stream). In 14 of the 72 one-bit runs the flip left predictions untouched. Chance agreement from both
+  splits is 0.56-0.74, and with 24 seeds the agreement is known to about ±0.2: "consistent with chance". The
+  contest is decided by step 250 (median retention gap 0.9). "The start decides" holds for this one-dimensional
+  contest at the default rate, not for toy training in general.
+- **Learning-rate grid (Q).** The narrow model's 0.31 is two of six seeds ending in a different configuration. The
+  absolute one-bit trace is about the same at both widths up to four times the default; the ratios differ through
+  the denominators. A higher peak rate also means more learning-rate time and noisier steps, which these runs do
+  not separate. Narrow-to-wide disagreement: about 20-65 times.
+- **Bottom line.** "95-96% shared" is mostly token difficulty (a 160m and a 410m share 91%) and is dropped. The part
+  two runs do not share includes the 410m reference's own noise (the small models' own run part is 12-30% of the
+  baseline's error). The 84-91% depends on the anchor (160m: 0.51-0.84 with the 410m at steps 16,000 to 143,000).
+  The reproducible departure from the path contains the effect of size but also the end-of-training learning-rate
+  phase and interpolation between the 410m's checkpoints (for the 14m, the nearest 410m checkpoint instead of
+  interpolation raises its systematic share from 0.084 to 0.139).
