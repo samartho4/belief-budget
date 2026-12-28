@@ -413,3 +413,17 @@ forecast ranks the tokens the 410m gets at least 1 nat better (area under the cu
 - **R2.** Skill at least 0.10 for the 410m seed-1 run.
 - **R3.** The forecast's per-token improvement over the baseline correlates with the actual improvement at 0.3 or
   more (original run).
+
+## Addendum S — 29 Dec, 03:59, is the checkpoint-specific part a property of the PolyPythias runs? Written before scoring
+The review of 29 Dec found that about three quarters of the checkpoint-specific part (Addendum M) comes from the
+PolyPythias seed-1 runs, whose checkpoints move two to three times as much as the originals', and that their 14m
+and 31m runs get worse after step 32,000 while the originals improve. A second PolyPythias run tests whether these
+are properties of that family.
+
+**Set-up.** Score pythia-14m-seed2 at steps 32,000, 64,000, 141,000, 142,000 and 143,000. Checkpoint-specific share
+of a pair = 1 − correlation (over tokens, as in Addendum J) between the pair's per-token difference at step 142,000
+and at 143,000.
+
+**Predictions.**
+- **S1.** The checkpoint-specific share of seed 1 vs seed 2 is at least 1.3 times that of original vs seed 1.
+- **S2.** The 14m seed-2 run's mean loss over all tokens is higher at step 143,000 than at step 32,000.
