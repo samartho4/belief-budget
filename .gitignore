@@ -13,3 +13,6 @@ results/chaos_loss/
 
 # The evaluation text is rebuilt by `python pythia/data.py` (checked against results/pythia/text_sha256.json)
 results/pythia/text.npz
+
+# Byte-level text for the learning-rate-schedule experiment (rebuilt by experiments/lrclock_prep.py)
+results/lrclock/

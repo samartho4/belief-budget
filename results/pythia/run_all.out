@@ -1,0 +1,272 @@
+13:47:27 start text
+13:47:27 done text (0.0 min)
+13:47:27 start discover
+13:47:27 independent runs: {'pythia-14m': 'pythia-14m-seed1', 'pythia-31m': 'pythia-31m-seed1', 'pythia-70m': 'pythia-70m-seed1', 'pythia-160m': 'pythia-160m-seed1', 'pythia-410m': 'pythia-410m-seed1'}
+13:47:27 done discover (0.0 min)
+13:47:27 start precision
+13:47:27 precision check pythia-410m: mean |lin16 - fp32| = 0.0126 nats -> lin16
+13:47:27 precision check pythia-410m-seed1: mean |lin16 - fp32| = 0.0124 nats -> lin16
+13:47:27 done precision (0.0 min)
+13:47:27 start small_finals
+13:47:27 small models' final losses: {"pythia-14m": 3.5247, "pythia-31m": 3.1411, "pythia-70m": 2.8969, "pythia-160m": 2.5312}
+13:47:27 done small_finals (0.0 min)
+13:47:27 start reference
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<00:33,  8.71it/s]Loading weights:  21%|██        | 62/292 [00:00<00:00, 341.85it/s]Loading weights:  45%|████▌     | 132/292 [00:00<00:00, 495.52it/s]Loading weights:  68%|██████▊   | 198/292 [00:00<00:00, 558.75it/s]Loading weights:  89%|████████▉ | 260/292 [00:00<00:00, 578.75it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 518.19it/s]
+pythia-410m fit step143000 [lin16]: mean loss 2.1512 (169s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   5%|▍         | 14/292 [00:00<00:02, 136.18it/s]Loading weights:  49%|████▊     | 142/292 [00:00<00:00, 800.98it/s]Loading weights:  82%|████████▏ | 240/292 [00:00<00:00, 864.44it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 808.53it/s]
+pythia-410m test step64 [lin16]: mean loss 8.7983 (177s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<00:29,  9.81it/s]Loading weights:  29%|██▉       | 84/292 [00:00<00:00, 483.67it/s]Loading weights:  50%|█████     | 146/292 [00:00<00:00, 537.42it/s]Loading weights:  73%|███████▎  | 212/292 [00:00<00:00, 573.89it/s]Loading weights:  92%|█████████▏| 270/292 [00:00<00:00, 545.62it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 501.53it/s]
+pythia-410m test step128 [lin16]: mean loss 7.6821 (172s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/292 [00:00<00:04, 57.21it/s]Loading weights:  44%|████▍     | 128/292 [00:00<00:00, 724.85it/s]Loading weights:  73%|███████▎  | 212/292 [00:00<00:00, 771.22it/s]Loading weights:  99%|█████████▉| 290/292 [00:00<00:00, 758.25it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 707.08it/s]
+pythia-410m test step256 [lin16]: mean loss 6.4755 (163s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   8%|▊         | 24/292 [00:00<00:01, 236.66it/s]Loading weights:  43%|████▎     | 126/292 [00:00<00:00, 689.46it/s]Loading weights:  67%|██████▋   | 195/292 [00:00<00:00, 683.89it/s]Loading weights:  90%|█████████ | 264/292 [00:00<00:00, 648.22it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 641.63it/s]
+pythia-410m test step512 [lin16]: mean loss 5.2982 (185s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<00:29,  9.86it/s]Loading weights:  29%|██▉       | 86/292 [00:00<00:00, 484.19it/s]Loading weights:  52%|█████▏    | 152/292 [00:00<00:00, 561.07it/s]Loading weights:  73%|███████▎  | 212/292 [00:00<00:00, 562.67it/s]Loading weights:  92%|█████████▏| 269/292 [00:00<00:00, 535.40it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 530.09it/s]
+pythia-410m test step1000 [lin16]: mean loss 3.8290 (172s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   1%|          | 2/292 [00:00<00:15, 18.72it/s]Loading weights:  34%|███▎      | 98/292 [00:00<00:00, 550.16it/s]Loading weights:  54%|█████▍    | 158/292 [00:00<00:00, 560.73it/s]Loading weights:  74%|███████▍  | 216/292 [00:00<00:00, 565.58it/s]Loading weights:  93%|█████████▎| 273/292 [00:00<00:00, 557.79it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 544.12it/s]
+pythia-410m test step2000 [lin16]: mean loss 3.0711 (185s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<00:31,  9.25it/s]Loading weights:  36%|███▌      | 104/292 [00:00<00:00, 577.90it/s]Loading weights:  66%|██████▋   | 194/292 [00:00<00:00, 698.89it/s]Loading weights:  95%|█████████▍| 276/292 [00:00<00:00, 744.62it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 671.67it/s]
+pythia-410m test step3000 [lin16]: mean loss 2.8252 (175s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   8%|▊         | 24/292 [00:00<00:01, 234.49it/s]Loading weights:  41%|████▏     | 121/292 [00:00<00:00, 662.90it/s]Loading weights:  70%|██████▉   | 204/292 [00:00<00:00, 734.63it/s]Loading weights:  95%|█████████▌| 278/292 [00:00<00:00, 719.69it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 697.31it/s]
+pythia-410m test step4000 [lin16]: mean loss 2.7109 (176s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   1%|          | 2/292 [00:00<00:15, 18.55it/s]Loading weights:  37%|███▋      | 108/292 [00:00<00:00, 609.95it/s]Loading weights:  59%|█████▊    | 171/292 [00:00<00:00, 604.27it/s]Loading weights:  80%|███████▉  | 233/292 [00:00<00:00, 561.16it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 551.07it/s]
+pythia-410m test step5000 [lin16]: mean loss 2.6288 (201s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   4%|▍         | 12/292 [00:00<00:02, 118.02it/s]Loading weights:  41%|████      | 120/292 [00:00<00:00, 662.79it/s]Loading weights:  68%|██████▊   | 200/292 [00:00<00:00, 707.31it/s]Loading weights:  93%|█████████▎| 272/292 [00:00<00:00, 702.79it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 667.60it/s]
+pythia-410m test step6000 [lin16]: mean loss 2.5708 (187s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<00:29,  9.90it/s]Loading weights:  34%|███▎      | 98/292 [00:00<00:00, 553.68it/s]HTTP Error 429 thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/step10000/config.json
+Rate limited. Waiting 6.0s before retry [Retry 1/5].
+Loading weights:  60%|██████    | 176/292 [00:00<00:00, 650.25it/s]Loading weights:  85%|████████▍ | 248/292 [00:00<00:00, 666.05it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 631.07it/s]
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/step10000/config.json
+Rate limited. Waiting 61.0s before retry [Retry 2/5].
+pythia-410m test step8000 [lin16]: mean loss 2.5101 (176s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   4%|▍         | 12/292 [00:00<00:02, 114.87it/s]Loading weights:  38%|███▊      | 110/292 [00:00<00:00, 602.60it/s]Loading weights:  60%|██████    | 176/292 [00:00<00:00, 613.94it/s]Loading weights:  82%|████████▏ | 238/292 [00:00<00:00, 607.89it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 591.66it/s]
+pythia-410m test step10000 [lin16]: mean loss 2.4691 (163s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   1%|          | 2/292 [00:00<00:14, 19.35it/s]Loading weights:  36%|███▌      | 104/292 [00:00<00:00, 595.91it/s]Loading weights:  58%|█████▊    | 168/292 [00:00<00:00, 609.04it/s]Loading weights:  79%|███████▉  | 230/292 [00:00<00:00, 596.17it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 584.08it/s]
+pythia-410m test step13000 [lin16]: mean loss 2.4314 (168s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   1%|          | 2/292 [00:00<00:17, 16.70it/s]Loading weights:  41%|████      | 120/292 [00:00<00:00, 636.78it/s]Loading weights:  64%|██████▍   | 188/292 [00:00<00:00, 631.13it/s]Loading weights:  87%|████████▋ | 254/292 [00:00<00:00, 615.82it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 585.97it/s]
+14:28:55 start text
+14:28:55 done text (0.0 min)
+14:28:55 start discover
+14:28:55 independent runs: {'pythia-14m': 'pythia-14m-seed1', 'pythia-31m': 'pythia-31m-seed1', 'pythia-70m': 'pythia-70m-seed1', 'pythia-160m': 'pythia-160m-seed1', 'pythia-410m': 'pythia-410m-seed1'}
+14:28:55 done discover (0.0 min)
+14:28:55 start precision
+14:28:55 precision check pythia-410m: mean |lin16 - fp32| = 0.0126 nats -> lin16
+14:28:55 precision check pythia-410m-seed1: mean |lin16 - fp32| = 0.0124 nats -> lin16
+14:28:55 done precision (0.0 min)
+14:28:55 start small_finals
+14:28:55 small models' final losses: {"pythia-14m": 3.5247, "pythia-31m": 3.1411, "pythia-70m": 2.8969, "pythia-160m": 2.5312}
+14:28:55 done small_finals (0.0 min)
+14:28:55 start reference
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  21%|██        | 60/292 [00:00<00:00, 583.46it/s]Loading weights:  41%|████      | 120/292 [00:00<00:00, 578.91it/s]Loading weights:  61%|██████    | 178/292 [00:00<00:00, 481.92it/s]Loading weights:  78%|███████▊  | 228/292 [00:00<00:00, 464.89it/s]Loading weights:  95%|█████████▍| 276/292 [00:00<00:00, 459.81it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 474.32it/s]
+pythia-410m test step16000 [lin16]: mean loss 2.3940 (184s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<00:38,  7.61it/s]Loading weights:  25%|██▍       | 72/292 [00:00<00:00, 346.32it/s]Loading weights:  44%|████▍     | 128/292 [00:00<00:00, 426.40it/s]Loading weights:  62%|██████▏   | 182/292 [00:00<00:00, 465.21it/s]Loading weights:  79%|███████▉  | 230/292 [00:00<00:00, 463.09it/s]Loading weights:  97%|█████████▋| 284/292 [00:00<00:00, 476.70it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 432.70it/s]
+pythia-410m test step20000 [lin16]: mean loss 2.3661 (191s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<00:32,  9.00it/s]Loading weights:  29%|██▉       | 84/292 [00:00<00:00, 456.01it/s]Loading weights:  54%|█████▍    | 158/292 [00:00<00:00, 575.80it/s]Loading weights:  77%|███████▋  | 224/292 [00:00<00:00, 598.50it/s]Loading weights:  98%|█████████▊| 285/292 [00:00<00:00, 530.15it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 506.37it/s]
+pythia-410m test step25000 [lin16]: mean loss 2.3403 (189s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   1%|          | 2/292 [00:00<00:16, 18.04it/s]HTTP Error 429 thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-410m/resolve/step40000/pytorch_model.bin
+Rate limited. Waiting 14.0s before retry [Retry 1/5].
+Loading weights:  21%|██        | 60/292 [00:00<00:00, 333.30it/s]Loading weights:  44%|████▍     | 128/292 [00:00<00:00, 486.42it/s]Loading weights:  66%|██████▋   | 194/292 [00:00<00:00, 552.16it/s]Loading weights:  89%|████████▉ | 260/292 [00:00<00:00, 578.08it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 508.76it/s]
+pythia-410m test step32000 [lin16]: mean loss 2.3189 (228s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<00:32,  8.89it/s]Loading weights:  29%|██▉       | 84/292 [00:00<00:00, 461.69it/s]Loading weights:  54%|█████▍    | 158/292 [00:00<00:00, 569.80it/s]Loading weights:  75%|███████▍  | 218/292 [00:00<00:00, 580.15it/s]Loading weights:  95%|█████████▍| 277/292 [00:00<00:00, 531.10it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 490.55it/s]
+14:49:38 start text
+14:49:38 done text (0.0 min)
+14:49:38 start discover
+14:49:38 independent runs: {'pythia-14m': 'pythia-14m-seed1', 'pythia-31m': 'pythia-31m-seed1', 'pythia-70m': 'pythia-70m-seed1', 'pythia-160m': 'pythia-160m-seed1', 'pythia-410m': 'pythia-410m-seed1'}
+14:49:38 done discover (0.0 min)
+14:49:38 start precision
+14:49:38 precision check pythia-410m: mean |lin16 - fp32| = 0.0126 nats -> lin16
+14:49:38 precision check pythia-410m-seed1: mean |lin16 - fp32| = 0.0124 nats -> lin16
+14:49:38 done precision (0.0 min)
+14:49:38 start small_finals
+14:49:38 small models' final losses: {"pythia-14m": 3.5247, "pythia-31m": 3.1411, "pythia-70m": 2.8969, "pythia-160m": 2.5312}
+14:49:38 done small_finals (0.0 min)
+14:49:38 start reference
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  16%|█▋        | 48/292 [00:00<00:00, 444.93it/s]Loading weights:  43%|████▎     | 125/292 [00:00<00:00, 630.06it/s]Loading weights:  68%|██████▊   | 200/292 [00:00<00:00, 666.41it/s]Loading weights:  95%|█████████▌| 278/292 [00:00<00:00, 680.55it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 665.65it/s]
+pythia-410m test step40000 [lin16]: mean loss 2.2951 (206s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 38/292 [00:00<00:00, 361.64it/s]Loading weights:  29%|██▉       | 84/292 [00:00<00:00, 414.53it/s]Loading weights:  48%|████▊     | 140/292 [00:00<00:00, 456.38it/s]Loading weights:  66%|██████▋   | 194/292 [00:00<00:00, 483.87it/s]Loading weights:  83%|████████▎ | 243/292 [00:00<00:00, 463.76it/s]Loading weights:  99%|█████████▉| 290/292 [00:00<00:00, 450.07it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 452.45it/s]
+pythia-410m test step50000 [lin16]: mean loss 2.2715 (208s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<00:41,  6.96it/s]Loading weights:  19%|█▉        | 56/292 [00:00<00:00, 268.80it/s]Loading weights:  37%|███▋      | 108/292 [00:00<00:00, 369.13it/s]Loading weights:  56%|█████▌    | 164/292 [00:00<00:00, 429.13it/s]Loading weights:  77%|███████▋  | 224/292 [00:00<00:00, 477.04it/s]Loading weights:  94%|█████████▍| 274/292 [00:00<00:00, 482.65it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 413.82it/s]
+pythia-410m test step64000 [lin16]: mean loss 2.2507 (197s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   7%|▋         | 20/292 [00:00<00:01, 196.00it/s]Loading weights:  25%|██▍       | 72/292 [00:00<00:00, 354.06it/s]Loading weights:  42%|████▏     | 122/292 [00:00<00:00, 408.99it/s]Loading weights:  60%|██████    | 176/292 [00:00<00:00, 437.51it/s]Loading weights:  77%|███████▋  | 224/292 [00:00<00:00, 446.58it/s]Loading weights:  95%|█████████▍| 276/292 [00:00<00:00, 459.47it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 430.64it/s]
+pythia-410m test step80000 [lin16]: mean loss 2.2207 (233s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   8%|▊         | 24/292 [00:00<00:01, 223.93it/s]Loading weights:  27%|██▋       | 80/292 [00:00<00:00, 386.87it/s]Loading weights:  44%|████▍     | 128/292 [00:00<00:00, 412.88it/s]Loading weights:  60%|█████▉    | 174/292 [00:00<00:00, 429.06it/s]Loading weights:  75%|███████▍  | 218/292 [00:00<00:00, 419.84it/s]Loading weights:  90%|████████▉ | 262/292 [00:00<00:00, 421.66it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 414.36it/s]
+pythia-410m test step100000 [lin16]: mean loss 2.1911 (231s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 36/292 [00:00<00:00, 333.68it/s]Loading weights:  29%|██▉       | 84/292 [00:00<00:00, 404.16it/s]Loading weights:  49%|████▉     | 144/292 [00:00<00:00, 465.44it/s]Loading weights:  68%|██████▊   | 200/292 [00:00<00:00, 487.92it/s]Loading weights:  85%|████████▌ | 249/292 [00:00<00:00, 482.54it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 464.63it/s]
+pythia-410m test step120000 [lin16]: mean loss 2.1858 (198s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   5%|▍         | 14/292 [00:00<00:02, 128.39it/s]Loading weights:  29%|██▉       | 84/292 [00:00<00:00, 437.90it/s]Loading weights:  53%|█████▎    | 156/292 [00:00<00:00, 557.72it/s]Loading weights:  77%|███████▋  | 224/292 [00:00<00:00, 591.53it/s]Loading weights:  97%|█████████▋| 284/292 [00:00<00:00, 549.79it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 525.52it/s]
+pythia-410m test step143000 [lin16]: mean loss 2.1743 (202s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   1%|          | 2/292 [00:00<00:16, 17.28it/s]Loading weights:  31%|███       | 90/292 [00:00<00:00, 487.61it/s]Loading weights:  49%|████▊     | 142/292 [00:00<00:00, 473.14it/s]Loading weights:  82%|████████▏ | 240/292 [00:00<00:00, 649.45it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 603.13it/s]
+pythia-410m test step7000 [lin16]: mean loss 2.5355 (188s)
+15:18:18 reference trajectory: 25 checkpoints
+15:18:18 done reference (28.7 min)
+15:18:18 start bestcode
+best code k=1: mean loss 8.1172
+best code k=2: mean loss 8.1173
+best code k=3: mean loss 8.0632
+best code k=4: mean loss 8.0827
+best code k=6: mean loss 7.8191
+best code k=8: mean loss 7.7673
+best code k=12: mean loss 7.5297
+best code k=16: mean loss 7.2699
+best code k=24: mean loss 6.8868
+best code k=32: mean loss 6.5929
+best code k=48: mean loss 6.1086
+best code k=64: mean loss 5.7125
+best code k=96: mean loss 5.1438
+best code k=128: mean loss 4.7117
+best code k=192: mean loss 4.1021
+best code k=256: mean loss 3.6762
+best code k=384: mean loss 3.1120
+best code k=512: mean loss 2.7564
+best code k=768: mean loss 2.3480
+best code k=1024: mean loss 2.1743
+{"mean_abs_temp1_vs_ref": 0.00021589465904980898, "mean_abs_fullrank_vs_ref": 0.00021587171067949384, "mean_ref": 2.174349308013916, "mean_temp1": 2.174349308013916, "mean_fullrank": 2.174349308013916}
+15:41:40 done bestcode (23.4 min)
+15:41:40 start main
+pythia-14m {"learned_first": 0.744, "equal_shares": 0.119, "hedging": 0.013, "best_code": -0.3, "water_filling": 0.033, "largest_first": -0.983, "frequent_first": -1.27} ratio 6.23 F2 10 F5 10 thirds [0.911 0.86  0.593]
+pythia-31m {"learned_first": 0.657, "equal_shares": 0.079, "hedging": -0.031, "best_code": -0.371, "water_filling": 0.022, "largest_first": -0.928, "frequent_first": -1.346} ratio 8.37 F2 10 F5 10 thirds [0.94  0.905 0.701]
+pythia-70m {"learned_first": 0.596, "equal_shares": 0.058, "hedging": -0.053, "best_code": -0.4, "water_filling": 0.019, "largest_first": -0.872, "frequent_first": -0.996} ratio 10.35 F2 10 F5 10 thirds [0.953 0.928 0.776]
+pythia-160m {"learned_first": 0.277, "equal_shares": 0.022, "hedging": -0.062, "best_code": -0.231, "water_filling": 0.008, "largest_first": -0.441, "frequent_first": -0.297} ratio 12.54 F2 10 F5 10 thirds [0.976 0.965 0.885]
+wrote pythia_rules
+wrote pythia_curve
+15:42:11 checks: {"F1_highest_all": true, "F1_ratio_1.5": {"pythia-14m": 6.232102877612138, "pythia-31m": 8.366313000471992, "pythia-70m": 10.353267636649791}, "F1": true, "F2": {"pythia-14m": 10, "pythia-31m": 10, "pythia-70m": 10, "pythia-160m": 10}, "F2_pass": true, "F4": {"pythia-14m": -1.1870353725978862, "pythia-31m": -0.5350261300695411, "pythia-70m": 0.14054307890112172}, "F4_pass": false, "F5": {"pythia-14m": 10, "pythia-31m": 10, "pythia-70m": 10, "pythia-160m": 10}, "F5_pass": true, "F6": [0.9108797535686458, 0.859968048564859, 0.5931563447587447], "F6_pass": false}
+15:42:11 done main (0.5 min)
+15:42:11 start independent
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 5397.71it/s]
+pythia-14m-seed1 test step143000 [fp32]: mean loss 3.6565 (30s)
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-31m-seed1/resolve/step143000/config.json
+Rate limited. Waiting 47.0s before retry [Retry 1/5].
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 3281.32it/s]
+pythia-31m-seed1 test step143000 [fp32]: mean loss 3.2151 (45s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1164.60it/s]
+pythia-70m-seed1 test step143000 [fp32]: mean loss 2.8238 (75s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 86/148 [00:00<00:00, 845.89it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1030.69it/s]
+pythia-160m-seed1 test step143000 [fp32]: mean loss 2.5023 (178s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<00:31,  9.15it/s]Loading weights:  21%|██        | 62/292 [00:00<00:00, 337.00it/s]Loading weights:  33%|███▎      | 97/292 [00:00<00:00, 331.51it/s]Loading weights:  46%|████▌     | 134/292 [00:00<00:00, 337.50it/s]Loading weights:  73%|███████▎  | 212/292 [00:00<00:00, 482.93it/s]Loading weights:  97%|█████████▋| 284/292 [00:00<00:00, 557.97it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 449.88it/s]
+pythia-410m-seed1 test step512 [lin16]: mean loss 5.3019 (216s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   7%|▋         | 20/292 [00:00<00:01, 192.67it/s]Loading weights:  25%|██▍       | 72/292 [00:00<00:00, 381.14it/s]Loading weights:  42%|████▏     | 122/292 [00:00<00:00, 418.02it/s]Loading weights:  58%|█████▊    | 170/292 [00:00<00:00, 435.42it/s]Loading weights:  75%|███████▍  | 218/292 [00:00<00:00, 434.54it/s]Loading weights:  93%|█████████▎| 272/292 [00:00<00:00, 449.72it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 429.86it/s]
+pythia-410m-seed1 test step1000 [lin16]: mean loss 3.8127 (202s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   7%|▋         | 20/292 [00:00<00:01, 184.23it/s]Loading weights:  27%|██▋       | 80/292 [00:00<00:00, 398.17it/s]Loading weights:  48%|████▊     | 140/292 [00:00<00:00, 466.57it/s]Loading weights:  66%|██████▌   | 192/292 [00:00<00:00, 480.14it/s]Loading weights:  85%|████████▍ | 248/292 [00:00<00:00, 505.18it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 478.45it/s]
+pythia-410m-seed1 test step2000 [lin16]: mean loss 3.0827 (203s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 44/292 [00:00<00:00, 410.34it/s]Loading weights:  35%|███▍      | 102/292 [00:00<00:00, 501.28it/s]Loading weights:  52%|█████▏    | 153/292 [00:00<00:00, 475.00it/s]Loading weights:  70%|██████▉   | 204/292 [00:00<00:00, 471.00it/s]Loading weights:  86%|████████▋ | 252/292 [00:00<00:00, 460.77it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 462.71it/s]
+pythia-410m-seed1 test step4000 [lin16]: mean loss 2.7099 (205s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   9%|▉         | 26/292 [00:00<00:01, 250.83it/s]Loading weights:  27%|██▋       | 80/292 [00:00<00:00, 401.94it/s]Loading weights:  45%|████▌     | 132/292 [00:00<00:00, 429.41it/s]Loading weights:  60%|██████    | 176/292 [00:00<00:00, 428.43it/s]Loading weights:  77%|███████▋  | 224/292 [00:00<00:00, 445.28it/s]Loading weights:  93%|█████████▎| 272/292 [00:00<00:00, 450.13it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 433.26it/s]
+pythia-410m-seed1 test step8000 [lin16]: mean loss 2.5129 (194s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   5%|▍         | 14/292 [00:00<00:02, 120.08it/s]Loading weights:  27%|██▋       | 80/292 [00:00<00:00, 394.34it/s]Loading weights:  50%|█████     | 146/292 [00:00<00:00, 496.16it/s]Loading weights:  70%|██████▉   | 204/292 [00:00<00:00, 521.57it/s]Loading weights:  88%|████████▊ | 257/292 [00:00<00:00, 515.17it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 479.40it/s]
+pythia-410m-seed1 test step16000 [lin16]: mean loss 2.4004 (187s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 44/292 [00:00<00:00, 419.07it/s]Loading weights:  36%|███▌      | 104/292 [00:00<00:00, 498.92it/s]Loading weights:  53%|█████▎    | 156/292 [00:00<00:00, 489.32it/s]Loading weights:  70%|███████   | 205/292 [00:00<00:00, 482.04it/s]Loading weights:  89%|████████▉ | 260/292 [00:00<00:00, 503.95it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 490.44it/s]
+pythia-410m-seed1 test step32000 [lin16]: mean loss 2.3212 (197s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  11%|█         | 31/292 [00:00<00:00, 302.57it/s]Loading weights:  29%|██▉       | 84/292 [00:00<00:00, 432.01it/s]Loading weights:  47%|████▋     | 138/292 [00:00<00:00, 477.65it/s]Loading weights:  64%|██████▎   | 186/292 [00:00<00:00, 476.76it/s]Loading weights:  80%|████████  | 234/292 [00:00<00:00, 472.56it/s]Loading weights:  97%|█████████▋| 284/292 [00:00<00:00, 467.42it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 462.56it/s]
+pythia-410m-seed1 test step64000 [lin16]: mean loss 2.2459 (226s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   5%|▍         | 14/292 [00:00<00:02, 138.39it/s]Loading weights:  23%|██▎       | 68/292 [00:00<00:00, 369.80it/s]Loading weights:  45%|████▌     | 132/292 [00:00<00:00, 470.02it/s]Loading weights:  66%|██████▌   | 192/292 [00:00<00:00, 515.72it/s]Loading weights:  87%|████████▋ | 254/292 [00:00<00:00, 527.86it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 493.17it/s]
+pythia-410m-seed1 test step143000 [lin16]: mean loss 2.1788 (239s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   1%|          | 2/292 [00:00<00:18, 15.43it/s]Loading weights:  27%|██▋       | 78/292 [00:00<00:00, 381.68it/s]Loading weights:  42%|████▏     | 122/292 [00:00<00:00, 382.55it/s]Loading weights:  64%|██████▎   | 186/292 [00:00<00:00, 458.71it/s]Loading weights:  83%|████████▎ | 242/292 [00:00<00:00, 490.01it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 452.76it/s]
+pythia-410m-seed1 test step3000 [lin16]: mean loss 2.8331 (226s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   8%|▊         | 24/292 [00:00<00:01, 235.07it/s]Loading weights:  29%|██▉       | 86/292 [00:00<00:00, 442.66it/s]Loading weights:  52%|█████▏    | 152/292 [00:00<00:00, 509.28it/s]Loading weights:  74%|███████▍  | 216/292 [00:00<00:00, 554.23it/s]Loading weights:  93%|█████████▎| 272/292 [00:00<00:00, 551.28it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 522.24it/s]
+pythia-410m-seed1 test step6000 [lin16]: mean loss 2.5706 (199s)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   9%|▉         | 26/292 [00:00<00:01, 258.26it/s]Loading weights:  34%|███▎      | 98/292 [00:00<00:00, 513.30it/s]Loading weights:  66%|██████▌   | 192/292 [00:00<00:00, 696.10it/s]Loading weights:  97%|█████████▋| 284/292 [00:00<00:00, 768.11it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 699.69it/s]
+pythia-410m-seed1 test step7000 [lin16]: mean loss 2.5394 (198s)
+16:31:50 independent runs scored
+16:31:50 done independent (49.6 min)
+16:31:50 start own
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 7717.58it/s]
+pythia-14m test step128 [fp32]: mean loss 9.6399 (74s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 24630.44it/s]
+pythia-14m test step512 [fp32]: mean loss 6.4182 (77s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 7691.14it/s]
+pythia-14m test step1000 [fp32]: mean loss 5.3109 (27s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 7948.31it/s]
+pythia-14m test step2000 [fp32]: mean loss 4.2725 (23s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 10156.67it/s]
+pythia-14m test step4000 [fp32]: mean loss 3.9336 (23s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 9789.24it/s]
+pythia-14m test step8000 [fp32]: mean loss 3.7899 (24s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 10702.27it/s]
+pythia-14m test step16000 [fp32]: mean loss 3.7005 (24s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 19113.03it/s]
+pythia-14m test step32000 [fp32]: mean loss 3.6371 (25s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 8325.73it/s]
+pythia-14m test step64000 [fp32]: mean loss 3.6020 (23s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 7946.13it/s]
+pythia-14m test step100000 [fp32]: mean loss 3.5468 (23s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 5829.36it/s]
+pythia-31m test step128 [fp32]: mean loss 8.6499 (32s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 3808.13it/s]
+pythia-31m test step512 [fp32]: mean loss 5.7700 (34s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 4753.18it/s]
+pythia-31m test step1000 [fp32]: mean loss 4.7197 (33s)
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-31m/resolve/step4000/pytorch_model.bin
+Rate limited. Waiting 153.0s before retry [Retry 1/5].
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 4800.93it/s]
+pythia-31m test step2000 [fp32]: mean loss 3.7841 (33s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 2600.02it/s]
+pythia-31m test step4000 [fp32]: mean loss 3.5116 (33s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 4557.33it/s]
+pythia-31m test step8000 [fp32]: mean loss 3.3846 (32s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 2193.36it/s]
+pythia-31m test step16000 [fp32]: mean loss 3.2954 (32s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 5400.82it/s]
+pythia-31m test step32000 [fp32]: mean loss 3.2321 (31s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 3237.33it/s]
+pythia-31m test step64000 [fp32]: mean loss 3.2059 (32s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 3981.65it/s]
+pythia-31m test step100000 [fp32]: mean loss 3.1792 (32s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1547.13it/s]
+pythia-70m test step128 [fp32]: mean loss 7.4911 (50s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1196.71it/s]
+pythia-70m test step512 [fp32]: mean loss 4.9667 (53s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1464.97it/s]
+pythia-70m test step1000 [fp32]: mean loss 3.8282 (54s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1557.67it/s]
+pythia-70m test step2000 [fp32]: mean loss 3.3720 (62s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1188.97it/s]
+pythia-70m test step4000 [fp32]: mean loss 3.1351 (51s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1063.07it/s]
+pythia-70m test step8000 [fp32]: mean loss 3.0012 (53s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1156.25it/s]
+pythia-70m test step16000 [fp32]: mean loss 2.9290 (51s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1550.77it/s]
+pythia-70m test step32000 [fp32]: mean loss 2.8846 (53s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1111.09it/s]
+pythia-70m test step64000 [fp32]: mean loss 2.8653 (51s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1176.06it/s]
+pythia-70m test step100000 [fp32]: mean loss 2.9010 (58s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  66%|██████▌   | 98/148 [00:00<00:00, 975.35it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1142.86it/s]
+pythia-160m test step128 [fp32]: mean loss 7.3834 (126s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   9%|▉         | 14/148 [00:00<00:00, 138.32it/s]Loading weights:  74%|███████▍  | 110/148 [00:00<00:00, 616.63it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 622.56it/s]
+pythia-160m test step512 [fp32]: mean loss 4.9583 (124s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  41%|████      | 60/148 [00:00<00:00, 595.44it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 855.70it/s]
+pythia-160m test step1000 [fp32]: mean loss 3.7577 (221s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  30%|██▉       | 44/148 [00:00<00:00, 427.13it/s]Loading weights:  95%|█████████▍| 140/148 [00:00<00:00, 729.27it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 690.90it/s]
+pythia-160m test step2000 [fp32]: mean loss 3.1645 (128s)
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-160m/resolve/step8000/pytorch_model.bin
+Rate limited. Waiting 53.0s before retry [Retry 1/5].
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 32/148 [00:00<00:00, 319.29it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 750.02it/s]
+pythia-160m test step4000 [fp32]: mean loss 2.8646 (126s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 36/148 [00:00<00:00, 347.19it/s]Loading weights:  88%|████████▊ | 130/148 [00:00<00:00, 690.54it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 652.03it/s]
+pythia-160m test step8000 [fp32]: mean loss 2.6974 (125s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  41%|████      | 61/148 [00:00<00:00, 609.93it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 776.82it/s]
+pythia-160m test step16000 [fp32]: mean loss 2.6012 (125s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  30%|██▉       | 44/148 [00:00<00:00, 428.98it/s]Loading weights:  97%|█████████▋| 144/148 [00:00<00:00, 751.44it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 711.12it/s]
+pythia-160m test step32000 [fp32]: mean loss 2.5462 (127s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:16,  8.83it/s]Loading weights:  65%|██████▍   | 96/148 [00:00<00:00, 505.42it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 560.44it/s]
+pythia-160m test step64000 [fp32]: mean loss 2.5026 (137s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 56/148 [00:00<00:00, 542.37it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 856.70it/s]
+pythia-160m test step100000 [fp32]: mean loss 2.5020 (139s)
+17:18:53 own trajectories scored
+17:18:53 done own (47.1 min)
+17:18:53 start final
+pythia-14m {"learned_first": 0.744, "equal_shares": 0.119, "hedging": 0.013, "best_code": -0.3, "water_filling": 0.033, "largest_first": -0.983, "frequent_first": -1.27, "ceiling": 0.743, "learned_first_indep": 0.748} ratio 6.23 F2 10 F5 10 thirds [0.903 0.858 0.601]
+pythia-31m {"learned_first": 0.657, "equal_shares": 0.079, "hedging": -0.031, "best_code": -0.371, "water_filling": 0.022, "largest_first": -0.928, "frequent_first": -1.346, "ceiling": 0.703, "learned_first_indep": 0.65} ratio 8.37 F2 10 F5 10 thirds [0.931 0.904 0.71 ]
+pythia-70m {"learned_first": 0.596, "equal_shares": 0.058, "hedging": -0.053, "best_code": -0.4, "water_filling": 0.019, "largest_first": -0.872, "frequent_first": -0.996, "ceiling": 0.648, "learned_first_indep": 0.577} ratio 10.35 F2 10 F5 10 thirds [0.945 0.927 0.786]
+pythia-160m {"learned_first": 0.277, "equal_shares": 0.022, "hedging": -0.062, "best_code": -0.231, "water_filling": 0.008, "largest_first": -0.441, "frequent_first": -0.297, "ceiling": 0.398, "learned_first_indep": 0.281} ratio 12.54 F2 10 F5 10 thirds [0.969 0.964 0.896]
+wrote pythia_rules
+wrote pythia_curve
+17:20:54 checks: {"F1_highest_all": true, "F1_ratio_1.5": {"pythia-14m": 6.232102877612138, "pythia-31m": 8.366313000471992, "pythia-70m": 10.353267636649791}, "F1": true, "F2": {"pythia-14m": 10, "pythia-31m": 10, "pythia-70m": 10, "pythia-160m": 10}, "F2_pass": true, "F3": {"pythia-14m": 0.004752207714860512, "pythia-31m": -0.007240426264628175, "pythia-70m": -0.01930891585732164, "pythia-160m": 0.0036786788633140777}, "F3_pass": true, "F4": {"pythia-14m": -1.1870353725978862, "pythia-31m": -0.5350261300695411, "pythia-70m": 0.14054307890112172}, "F4_pass": false, "F5": {"pythia-14m": 10, "pythia-31m": 10, "pythia-70m": 10, "pythia-160m": 10}, "F5_pass": true, "F6": [0.9029997317891217, 0.8583111553324572, 0.600967890914192], "F6_pass": false}
+17:20:54 done final (2.0 min)
