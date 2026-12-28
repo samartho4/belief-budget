@@ -46,6 +46,9 @@ def rules(O):
         sc, ci = M[n]["scores"], M[n]["ci"]
         for yi, k in zip(y, order):
             v = sc.get(k, np.nan)
+            if not np.isfinite(v):
+                ax.text(.03, yi, "no match", va="center", fontsize=7.8, color=INK2)
+                continue
             ax.barh(yi, max(v, lo_x), height=.58, color=BLUE if k == "learned_first" else GRAY, zorder=2)
             lo, hi = ci[k]
             ax.plot([max(lo, lo_x), max(hi, lo_x)], [yi, yi], color=INK, lw=1.0, zorder=3, solid_capstyle="butt")
