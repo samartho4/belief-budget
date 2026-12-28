@@ -451,3 +451,13 @@ Format: what was open, what I chose, what else I considered, why.
 - Considered: model size (the toy cannot get near Pythia's), data richness (no clean knob), perturbing part-way
   through training (a second step once the first shows whether the rate matters); widths 3 and 13 (13 took ten
   times as long as 3; 8 is enough to hold all seven read-out dimensions).
+
+## D63. Reading the learning-rate grid (29 Dec, 05:40)
+- Q1 and Q3 passed; Q2 met its mark exactly (0.90) though the frozen code, by rounding, printed a fail. Reported
+  with that note rather than silently recoded.
+- Chose: the reading "the toy turns sensitive as the learning rate rises (one bit: from 0.04 to 0.38 of unrelated
+  runs' disagreement at d = 8), but even at 8 times the default it stays well short of Pythia's 0.9-0.96 for runs
+  that share start and data"; language models sit further into the sensitive regime, for reasons the toy cannot
+  settle (longer training, continual numerical noise, size).
+- Considered: claiming the learning rate as the explanation of Pythia's instability (the toy shows only that the
+  rate is one switch).

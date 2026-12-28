@@ -326,3 +326,24 @@ Also reported:
 After seeing the results (exploratory): the starting embedding's contrasts alone do not predict the winner (best
 threshold 0.79-0.85 correct, against a base rate of 0.67-0.79), so the decision involves more of the starting
 weights than the embedding.
+
+# What makes toy training sensitive to a one-bit change? (Addendum Q)
+
+Numbers from `experiments/chaos.py` (`results/chaos.json`). Ratio = disagreement with the base run over that of
+two base runs with neighbouring seeds; six seeds per cell; no run diverged.
+
+| Prediction | Outcome | Numbers |
+| --- | --- | --- |
+| Q1 one-bit ratio below 0.05 at the default rate, both widths | pass | d = 3: 0.0003; d = 8: 0.042 |
+| Q2 one-bit ratio rises with the rate (rank correlation at least 0.9), both widths | pass, see note | d = 8: 1.0; d = 3: 0.90 |
+| Q3 one-bit ratio above 0.3 at the highest rate, at least one width | pass | d = 3: 0.31; d = 8: 0.38 |
+
+Note on Q2: for d = 3 the rank correlation is exactly 0.9 (one swap, between the two lowest values, 0.00035 and
+0.00029). The frozen code computed 0.8999999999999998 and printed a fail; the prediction as written ("at least
+0.9") is met.
+
+Also reported (one-bit ratio / other-data ratio by peak rate 0.5, 1, 2, 4, 8 times the default):
+- d = 3: 0.0003 / 0.04, 0.0003 / 0.13, 0.005 / 0.43, 0.006 / 0.28, 0.31 / 0.44
+- d = 8: 0.010 / 0.44, 0.042 / 0.65, 0.14 / 0.66, 0.37 / 0.81, 0.38 / 0.83
+- Disagreement of two unrelated runs: about 0.19 nats² at d = 3 (seeds keep different beliefs) and 0.003-0.008 at
+  d = 8 (every seed ends near the same predictor).
