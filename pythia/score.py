@@ -188,6 +188,7 @@ def run(name, split, steps, feat=False, mode="fp32"):
         p.parent.mkdir(parents=True, exist_ok=True)
         np.save(p, loss)
         if want:
+            feat_path(name, split, step).parent.mkdir(parents=True, exist_ok=True)
             np.save(feat_path(name, split, step), feats)
             if not unembed_path(name, step).exists():
                 np.save(unembed_path(name, step), W)
