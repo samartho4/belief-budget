@@ -130,3 +130,27 @@ After a second adversarial review (all checks recomputed by me):
   repeats (+0.051), frequency (14m +0.087, 160m -0.072).
 - The late-training (drift) results move a lot without the JSON page (70m knowledge minus skills +0.052
   [+0.008, +0.101]); they are not used for any claim.
+
+# Do training runs remember what they learned early? (Addendum J)
+
+Numbers from `pythia/phase5.py` (`results/pythia/outcomes_j.json`). Persistence = correlation over tokens between
+the run-to-run difference at a step and at the end; 95% intervals from resampling documents.
+
+| Prediction | Outcome | Numbers |
+| --- | --- | --- |
+| J1 persistence at step 4,000 above 0.3 (all four small models) | **fail** | 14m 0.050 [0.033, 0.065]; 31m 0.060 [0.040, 0.072]; 70m 0.064 [0.051, 0.075]; 160m 0.039 [0.026, 0.057] |
+| J2 persistence at step 4,000 falls with size | **fail** | 14m minus 160m +0.009 [-0.017, +0.032]; 14m minus 410m +0.029 [+0.005, +0.046]; 3 pairs out of order |
+| J3 persistence at 4,000 at least half that at 64,000 (14m, 31m) | **fail** | 14m 0.050 vs 0.441; 31m 0.060 vs 0.349 |
+
+Also reported:
+- The difference forms steadily through training: persistence at steps 16,000 / 32,000 / 64,000 / 100,000 is
+  0.17 / 0.27 / 0.44 / 0.70 for 14m and 0.14 / 0.23 / 0.35 / 0.64 for 31m; 410m 0.12 / 0.23 / 0.45 at the first
+  three.
+- Removing each run's position on the path, or the part linear in token difficulty, changes these by at most 0.02.
+
+After seeing the results (exploratory):
+- The size of the disagreement (half the variance of the difference) stays roughly constant through training:
+  about 0.54 for 14m and 0.47 for 31m from step 2,000 to the end; 0.38 falling to 0.25 for 410m.
+- It is carried by content tokens: per token, names 0.94 / 0.89 / 0.48 (14m / 31m / 410m), word pieces
+  1.19 / 0.90 / 0.33, other words 0.73 / 0.63 / 0.38, against function words 0.28 / 0.24 / 0.12 and copies
+  0.33 / 0.24 / 0.08. All kinds turn over at about the same rate.
