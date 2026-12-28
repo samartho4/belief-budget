@@ -80,6 +80,8 @@ def curve(O):
     for c, n in zip(RAMP, have):
         rows = np.array(O["models"][n]["curve"], float)
         ax.plot(rows[:, 0], rows[:, 2], color=c, lw=2, marker="o", ms=4.2, mec="white", mew=.8, zorder=3, label=label(n))
+        if rows.shape[1] > 3:
+            ax.plot(rows[:, 0], rows[:, 3], color=c, lw=1.3, dashes=(3, 2.5), zorder=2)
         ends.append([rows[-1, 0], rows[-1, 2], n, c])
         ax.plot([O["models"][n]["matched_step"]], [-0.065], marker="v", ms=6.5, color=c, mec="white", mew=.6,
                 clip_on=False, zorder=4)
@@ -98,7 +100,7 @@ def curve(O):
     ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
     ax.set_xlabel("Step at which Pythia-410m first had half of its final gain on the token (log scale)")
     ax.set_ylabel("Share of the gain the small model keeps")
-    ax.legend(loc="lower left", fontsize=8, labelcolor=INK2, handlelength=1.6, title="Small model (triangle: step at equal loss)",
+    ax.legend(loc="lower left", fontsize=8, labelcolor=INK2, handlelength=1.6, title="Small model (dashed: 410m at the step of equal loss)",
               title_fontsize=7.8)
     ax.get_legend().get_title().set_color(INK2)
     save(fig, "pythia_curve")

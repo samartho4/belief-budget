@@ -239,7 +239,8 @@ def main(n_boot):
             matched_k=k_match, code_loss_at_width=(float(code_means[kpos]) if kpos is not None else None),
             matched_tau=matched(temp_means, D["tau"], y.mean(), increasing=True),
             bands=bands,
-            domains=domain_retention(D, y), curve=retention_curve(D, y, idx50),
+            domains=domain_retention(D, y), curve=retention_curve(D, y, idx50, pred=lf),
+            review=review_checks(D, y, idx50, lf, sc.get("ceiling")),
             freq_controlled=freq_controlled(D, y, idx50, np.random.default_rng(2)),
             neighbours={m2: R.score(y, R.shifted(load_loss(m2, FINAL), y.mean(), w1), R.null(D["ref_final"], y.mean(), w1), w1)
                         for m2 in TEST_MODELS if m2 != name and loss_path(m2, "test", FINAL).exists()},
@@ -247,12 +248,14 @@ def main(n_boot):
         print(name, json.dumps({k: round(v, 3) for k, v in sc.items()}), "ratio", round(out["models"][name]["ratio"], 2),
               "F2", bands["f2_deciles"], "F5", bands["f5_deciles"], "thirds", np.round(bands["thirds"], 3), flush=True)
     out["own"] = own_trajectories(D, idx50)
+    out["other_model_at_matched_loss"] = other_model_at_matched_loss(D)
     out["checks"] = checks(out)
     (RES / "outcomes.json").write_text(json.dumps(out, indent=1))
 
 
-def retention_curve(D, y, idx50, min_tokens=300):
-    """Share of gain kept, by the reference checkpoint at which each token reached half of its final gain."""
+def retention_curve(D, y, idx50, min_tokens=300, pred=None):
+    """Share of gain kept, by the reference checkpoint at which each token reached half of its final gain.
+    With `pred`, a fourth column gives the same share for the learned-first prediction (added after review)."""
     ref2 = D.get("ref2_final")
     if ref2 is None:
         ref2 = D["ref_final"]
@@ -261,8 +264,61 @@ def retention_curve(D, y, idx50, min_tokens=300):
     for k, step in enumerate(D["steps"]):
         mk = m & (idx50 == k)
         if mk.sum() >= min_tokens:
-            rows.append([int(step), int(mk.sum()), retention(D, y, ref2, mk)])
+            row = [int(step), int(mk.sum()), retention(D, y, ref2, mk)]
+            if pred is not None:
+                row.append(retention(D, pred, ref2, mk))
+            rows.append(row)
     return rows
+
+
+def review_checks(D, y, idx50, lf, ceiling):
+    """Added after the adversarial review (not planned in advance)."""
+    w = np.ones_like(y)
+    base = R.null(D["ref_final"], y.mean(), w)
+    means = D["traj"].mean(1)
+    k = int(np.argmin(np.abs(means - y.mean())))
+    out = {"single_checkpoint": {"step": int(D["steps"][k]),
+                                 "score": R.score(y, R.shifted(D["traj"][k], y.mean(), w), base, w)}}
+    if ceiling is not None:
+        out["noise_ceiling"] = (1 + ceiling) / 2   # seed noise independent, equal variance in both runs
+    ref2 = D.get("ref2_final")
+    if ref2 is None:
+        ref2 = D["ref_final"]
+    m = (D["g"] > 1) & ((D["u"] - ref2) > 1)
+    ii = np.flatnonzero(m)
+    o = ii[np.lexsort((np.random.default_rng(1).random(len(ii)), idx50[ii]))]
+    n3 = len(o) // 3
+    late = np.zeros(len(y), bool)
+    late[o[-n3:]] = True
+    out["latest_third"] = {"small": retention(D, y, ref2, late), "learned_first_pred": retention(D, lf, ref2, late),
+                           "share_half_learned_by_1000": float((D["steps"][idx50[o[-n3:]]] <= 1000).mean())}
+    # finer frequency control: deciles of word-pair count within each gain decile
+    g2 = D["u"] - ref2
+    dec = np.digitize(g2[ii], np.quantile(g2[ii], np.linspace(0, 1, 11)[1:-1]))
+    rng = np.random.default_rng(3)
+    cells = wins = 0
+    for kk in range(10):
+        sel = ii[dec == kk]
+        f = D["bigram"][sel].astype(float) + rng.random(len(sel)) * 1e-3
+        fd = np.digitize(f, np.quantile(f, np.linspace(0, 1, 11)[1:-1]))
+        for t in range(10):
+            c = sel[fd == t]
+            if len(c) < 90:
+                continue
+            oc = c[np.lexsort((rng.random(len(c)), idx50[c]))]
+            n3c = len(oc) // 3
+            me, ml = np.zeros(len(y), bool), np.zeros(len(y), bool)
+            me[oc[:n3c]] = True
+            ml[oc[-n3c:]] = True
+            cells += 1
+            wins += retention(D, y, ref2, me) > retention(D, y, ref2, ml)
+    out["freq_controlled_10x10"] = {"cells": cells, "early_wins": wins}
+    # copying for word pairs never seen in the counts
+    unseen = m & (D["bigram"] == 0)
+    cp, nc = unseen & D["copyable"], unseen & ~D["copyable"]
+    out["copy_unseen_pairs"] = {"n_copy": int(cp.sum()), "copy": retention(D, y, ref2, cp) if cp.sum() else None,
+                                "n_other": int(nc.sum()), "other": retention(D, y, ref2, nc) if nc.sum() else None}
+    return out
 
 
 def domain_retention(D, y):
@@ -301,6 +357,26 @@ def own_trajectories(D, idx50):
                           equal_shares=R.score(y, eq, base, w),
                           by_tercile=[float(y[m & (terc == k)].mean()) for k in range(3)])
         res[name] = row
+    return res
+
+
+def other_model_at_matched_loss(D):
+    """Added after review: a smaller Pythia model's own checkpoint at the target's mean loss, as the predictor."""
+    res = {}
+    for name in TEST_MODELS:
+        y = load_loss(name, FINAL)
+        w = np.ones_like(y)
+        base = R.null(D["ref_final"], y.mean(), w)
+        for other in TEST_MODELS:
+            if other == name:
+                continue
+            steps = [s for s in scored_steps(other, "test") if s < FINAL]
+            if len(steps) < 2:
+                continue
+            traj = np.stack([load_loss(other, s) for s in steps])
+            pred = R.learned_first(traj, y.mean(), w)[0]
+            if pred is not None:
+                res[f"{other} -> {name}"] = R.score(y, pred, base, w)
     return res
 
 
