@@ -225,3 +225,22 @@ After seeing the results:
   late slump three times the original's.
 - With every pair that involves it left out: lasting share 0.014 [-0.025, +0.046] (same-start 0.315 over 3 pairs,
   other-start 0.320 over 7). Runs that share a start end up disagreeing as much as runs that do not.
+
+# Runs with the same start and the same data order (Addendum N)
+
+Numbers from `pythia/phase7.py` (`results/pythia/outcomes_n.json`). Change = per-token loss at the later step
+minus the earlier one; correlations over tokens with clear gains, document 37 left out.
+
+| Prediction | Outcome | Numbers |
+| --- | --- | --- |
+| N1 weight-seed 2 changes with the original (late: at least 0.3 and 0.15 above seed 1; mid: 0.08 above) | **fail** (mid part passes) | late 0.086 vs 0.019; mid 0.182 vs 0.013 |
+| N2 weight-seed 2 changes with weight-seed 1, late, at least 0.3 | **fail** | 0.072 |
+| N3 at step 100,000 same-start, same-order pairs disagree at least 0.75 times as much as original vs seed 1 | pass | 0.265 and 0.257 against 0.304 (0.87, 0.85) |
+
+Also reported:
+- Between steps 64,000 and 100,000 the three runs that share start and data order change together: original,
+  weight-seed 1 and weight-seed 2 correlate 0.16-0.19 pairwise; each correlates 0.01-0.03 with seed 1.
+- The late window is dominated by a slump that the original and weight-seed 1 share (0.51) and weight-seed 2 does
+  not have (its mean loss on all tokens: 2.464 at step 100,000, 2.470 at the end).
+- Disagreement relative to original vs seed 1, at step 64,000: same start and order 0.79-0.82; same start, other
+  order (original vs data-seed 1) 0.93.
