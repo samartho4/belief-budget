@@ -232,3 +232,26 @@ when does it appear, is it shared across sizes, and is it driven by a shortage o
   and 160m.
 - **I5 (replication of an effect already seen in Addendum H, so not a fresh test).** Frequent tokens depart
   downwards relative to rare ones (interval below 0) for 31m, 70m and 160m.
+
+## Addendum J — 28 Dec, 19:24, do training runs remember what they learned early? Written before computing any of it
+Question: the largest part of a small model's per-token departure from the universal path is specific to its
+training run (Addendum I). In the toy processes, a narrow model locked in what it learned first, and a wide one
+could catch up. Is a run's own behaviour likewise a memory of its early training, and does that memory fade
+with size?
+
+**Set-up (fixed now; code in `pythia/phase5.py`, committed with this addendum).**
+- For each size (14m, 31m, 70m, 160m, 410m), the per-token difference between its two training runs (original
+  and seed 1) at every step both have scored, means removed. Persistence at step t = correlation over tokens
+  between the difference at step t and the difference at the end of training.
+- Tokens with gains above 1 nat in both 410m runs; 95% intervals resample the 76 documents (same draws for
+  all sizes).
+- Also reported: the same with each run's position on the 410m path removed (small models), and with the part
+  of the difference that is linear in token difficulty removed (one run being more confident overall).
+
+**Predictions.**
+- **J1 (lock-in).** For each small model, persistence at its step 4,000 is above 0.3 (interval above 0).
+- **J2 (it fades with size).** Persistence at step 4,000 is higher for 14m than for 160m and than for 410m
+  (intervals of the differences above 0), and across the five sizes it falls with size with at most one pair
+  out of order.
+- **J3 (it is early history, not late data).** For 14m and 31m, persistence at step 4,000 is at least half of
+  persistence at step 64,000.
