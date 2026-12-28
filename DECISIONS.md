@@ -256,3 +256,12 @@ Format: what was open, what I chose, what else I considered, why.
   a separate document (splits one argument in two).
 - Two extra checks were added after seeing the main result and are labelled as such: other small models as
   predictors, and a frequency control for the order test.
+
+## D38. Responding to the second adversarial review (28 Dec, 17:00)
+- The reviewer found three overclaims in the first draft of the Pythia section: the second training run called
+  a ceiling, small models keeping late tokens "beyond" the rule, and the 410m model as the best guide.
+- Chose: verify each number myself, add the checks to the analysis code, redraw Figure 7 with the learned-first
+  prediction dashed beside each model, and rewrite the summary, the section and Checks. The frozen outcomes
+  (F1-F6) stay as they were scored.
+- Considered: keeping the draft and adding caveats at the end (the headline would still overclaim); dropping the
+  ceiling comparison (it is informative once called what it is).

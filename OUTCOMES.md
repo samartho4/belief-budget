@@ -59,3 +59,21 @@ Not planned in advance:
 - Learning order within gain deciles and word-pair-frequency terciles: early third keeps more in 30 of 30 cells,
   every model.
 - Another small model shifted to the same mean, best of the three: 0.68, 0.64, 0.52, -0.005.
+
+After an adversarial review (a separate agent, working only from the saved results; added to `pythia/analyse.py`
+as `review` and `other_model_at_matched_loss`):
+- The second training run is not a noise ceiling: learned first blends two checkpoints, which averages out
+  noise. Nearest single checkpoint instead: 0.61, 0.64, 0.55, 0.25. Noise ceiling assuming independent, equal
+  seed noise, (1 + run-to-run score) / 2: 0.87, 0.85, 0.82, 0.70; learned first reaches 0.85, 0.77, 0.72, 0.40 of
+  it. The two 160m runs disagree as much as either does with the 410m, so its ceiling means little.
+- Partial retention of late tokens is what learned first predicts: on the latest-learned third, small model vs
+  410m at the matched step 0.60/0.59, 0.71/0.70, 0.79/0.78, 0.90/0.90. 42% of that third is half-learned by
+  step 1,000, before any matched step, so F6's threshold was mis-set.
+- The 410m is not special: a smaller model's own checkpoint at the target's mean loss predicts as well or better
+  (31m -> 14m 0.76, 70m -> 14m 0.78, 70m -> 31m 0.67).
+- Learning order within 10 x 10 cells (gain decile x word-pair-count decile): early third keeps more in 100, 99,
+  98, 98 of 100.
+- Copying for word pairs never seen in the 31 M counted tokens: 0.93 vs 0.55 (14m), 0.95 vs 0.66, 0.96 vs 0.74,
+  0.98 vs 0.87.
+- Checked and held: every number in the text, no code bug that changes a conclusion, no regression to the mean,
+  no advantage from sharing a data order (all four pairings of the two 410m runs with the two small runs).
