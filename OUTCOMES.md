@@ -380,3 +380,15 @@ After seeing the results (exploratory, `/home/claude/scratch/forecast_explore.py
   with what the 410m gains beyond it. The step from 70m to 160m correlates 0.08. Shrinking either forecast does not
   make the skill positive.
 - For reference, the 410m's own step-64,000 state predicts its end with skill 0.65.
+
+# Is the checkpoint-specific part a PolyPythias property? (Addendum S)
+
+Numbers from `pythia/phase8.py` (`results/pythia/outcomes_s.json`).
+
+| Prediction | Outcome | Numbers |
+| --- | --- | --- |
+| S1 seed 1 vs seed 2 at least 1.3 times original vs seed 1 | pass | 0.208 vs 0.139 (original vs seed 2: 0.130) |
+| S2 14m seed 2 worse at the end than at step 32,000 | pass | 3.642 vs 3.626 nats (3.716 at step 64,000) |
+
+Also reported: variance of each run's own change between steps 142,000 and 143,000: original 0.079, seed 1 0.241,
+seed 2 0.264.
