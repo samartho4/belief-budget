@@ -58,7 +58,7 @@ static float gauss(uint64_t *s) { /* Marsaglia polar, one value per call */
 
 /* ------------------------------------------------------------------ config and layout */
 typedef struct {
-  int V, d, L, H, dh, m, T, abspos, ln, channel, decm, rk; /* rk>0: read-out of rank rk on a stream of width d */
+  int V, d, L, H, dh, m, T, abspos, ln, channel, decm, rk, noqk; /* rk>0: read-out of rank rk on a stream of width d; noqk: attention by position only */
 } Cfg;
 typedef struct {
   int E, P, U, bU, gf, of, D1, e1, D2, A;
@@ -144,7 +144,7 @@ static void ln_bwd(const vf *y, const vf *sd, const vf *dy, vf *dx, const float 
 /* token arrays are (T,W) */
 static void encode_fwd(const Cfg *c, const Lay *o, const float *p, const int32_t *tin, Act *A) {
   int T = c->T, d = c->d, H = c->H, dh = c->dh, m = c->m;
-  float sc = 1.0f / sqrtf((float)dh);
+  float sc = c->noqk ? 0.0f : 1.0f / sqrtf((float)dh);
   vf *r = A->res;
   for (int t = 0; t < T; t++) for (int i = 0; i < d; i++) {
     float *x = (float *)&r[t * d + i];
@@ -278,7 +278,7 @@ static void readout_bwd(const Cfg *c, const Lay *o, const float *p, Act *A, vf *
 /* dxf: gradient wrt xf (final, after LN). */
 static void encode_bwd(const Cfg *c, const Lay *o, const float *p, const int32_t *tin, Act *A, vf *g, float *gE, vf *dxf, vf *wk) {
   int T = c->T, d = c->d, H = c->H, dh = c->dh, m = c->m;
-  float sc = 1.0f / sqrtf((float)dh);
+  float sc = c->noqk ? 0.0f : 1.0f / sqrtf((float)dh);
   vf *dr = wk, *dx = wk + T * d, *dq = dx + T * d, *dk = dq + T * dh, *dv = dk + T * dh;
   if (c->ln) { memset(dr, 0, T * d * sizeof(vf)); ln_bwd(A->xf, A->sdf, dxf, dr, p + o->gf, p + o->of, g + o->gf, g + o->of, T, d); }
   else memcpy(dr, dxf, T * d * sizeof(vf));

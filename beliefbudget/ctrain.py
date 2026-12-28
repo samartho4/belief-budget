@@ -47,10 +47,11 @@ class Model:
     channel: bool = False
     decm: int = 128
     rk: int = 0                 # if > 0, the read-out sees only rk linear combinations of the stream
+    noqk: bool = False          # attention weights depend on position only
 
     def ints(self):
         return np.array([self.V, self.d, self.L, self.H, self.dh, self.m, self.T, self.abspos, self.ln,
-                         self.channel, self.decm, self.rk], np.int32)
+                         self.channel, self.decm, self.rk, self.noqk], np.int32)
 
     def shapes(self):
         c = self; out = [("E", (c.V + 1, c.d))]

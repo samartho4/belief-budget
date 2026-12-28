@@ -104,6 +104,18 @@ def experiments():
     X["slack"] = ([job("slack", "hard", spec.two_easy_one_hard(True), 700 + s, dict(d=d, L=L), dict(steps=7000), d=d, L=L)
                    for d in (1, 2, 3, 4, 6, 8) for L in (2, 3) for s in range(8)] +
                   [job("slack", "plain", spec.two_easy_one_hard(False), 700 + s, dict(d=d, L=2), dict(steps=7000), d=d, L=2) for d in (1, 2, 3, 4) for s in range(8)])
+    # Addendum C: experiments asked for by the adversarial review
+    X["share_headstart"] = []
+    for i in (0, 2, 7):
+        q = pr[i]
+        for nm, ph in (("A_first", Process((q.factors[0], silent(q.factors[1])))), ("B_first", Process((silent(q.factors[0]), q.factors[1])))):
+            X["share_headstart"] += [job("share_headstart", nm, q, 520 + s, dict(d=1), dict(steps=7000), phases=[(2000, ph)], pair=i) for s in range(8)]
+    X["contest_wide_headstart"] = []
+    for r in (2.0, 3.0):
+        q = spec.contest(r, True)
+        X["contest_wide_headstart"] += [job("contest_wide_headstart", "fast_first", q, 600 + s, dict(d=8), dict(steps=7000), phases=[(2000, Process((q.factors[0], silent(q.factors[1]))))], r=r) for s in range(6)]
+    X["layers_more"] = [job("layers_more", f"share{i}", pr[i], 900 + s, dict(d=1, L=L, noqk=nq), dict(steps=6000), save=True, pair=i, L=L, position_only=nq)
+                        for nq in (False, True) for i in (4, 6) for L in (1, 2, 3) for s in range(12)]
     # follow-ups decided after seeing the main runs (exploratory)
     X["staircase_long"] = [job("staircase_long", v, st, 100 + s, dict(d=d, **m), dict(steps=n), variant=v, d=d)
                            for d in (6, 8) for v, m, n in (("24000 steps", {}, 24000), ("8 heads", dict(H=8), 6000)) for s in range(2)]
@@ -113,11 +125,11 @@ def experiments():
                     long=({}, dict(steps=20000)), batch256=({}, dict(B=256)), lr_low=({}, dict(lr=2e-3)))
     for i in (0, 2, 3, 4):          # first four plain processes with at most seven dimensions
         p = plain[i]
-        for v, (m, o) in variants.items():
+        for v, (m, o) in (variants.items() if i in (0, 2) else ()):
             R += [job("robust", f"plain{i}", p, 800, dict(d=d, **m), dict(dict(steps=5000), **o), variant=v, d=d)
                   for d in range(1, min(p.D - 1, 5) + 1)]
-        R += [job("robust", f"plain{i}", p, 800 + s, dict(d=d, ln=True, abspos=True), dict(steps=8000), variant="gpt2_style", d=d)
-              for d in range(2, p.D + 5) for s in range(2)]
+        R += [job("robust", f"plain{i}", p, 800, dict(d=d, ln=True, abspos=True), dict(steps=8000), variant="gpt2_style", d=d)
+              for d in range(2, p.D + 5)]
     X["robust"] = R
     return X
 

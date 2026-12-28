@@ -90,3 +90,18 @@ def test_exact_model_scores_one():
     assert abs(s["frac"] - 1) < 1e-9 and np.allclose(s["retention"], 1)
     s = ev.score(np.full_like(ev.joint, 1 / proc.V))
     assert abs(s["frac"]) < 1e-9 and np.allclose(s["retention"], 0, atol=1e-9)
+
+
+def test_position_only_attention():
+    """noqk must equal the ordinary model with its query projections set to zero, and never move Q or K."""
+    kw = dict(V=12, d=3, L=2, H=3, dh=4, m=24, T=10); a, b = CT.Model(**kw), CT.Model(**kw, noqk=True)
+    flat = a.init(3); rng = np.random.default_rng(1); tok = rng.integers(0, 12, (32, 10)).astype(np.int32)
+    tin = np.concatenate([np.full((32, 1), 12, np.int32), tok[:, :-1]], 1)
+    zero = flat.copy(); parts = a.split(zero)
+    for l in range(2): parts[f"Q{l}"][:] = 0
+    la, ga = CT.loss_grad(a, zero, tin, tok); lb, gb = CT.loss_grad(b, flat, tin, tok)
+    assert abs(la - lb) < 1e-6
+    A, B = a.split(ga), b.split(gb)
+    for k in A:
+        if k[0] in "QK": assert np.abs(B[k]).max() == 0
+        else: np.testing.assert_allclose(A[k], B[k], atol=1e-6)

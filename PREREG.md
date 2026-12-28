@@ -72,3 +72,18 @@ averaged over processes, widths and seeds.
   most of it. Reading: a few heads leave a few mixtures of old bits behind, whatever the register length.
 - **Prediction:** with a register of 48 bits, the mean R² for older bits falls below 0.1 while ≥ 98% of
   queries are still answered correctly.
+
+## Addendum C — 28 Dec, 06:25, after an adversarial review of the draft, before running these
+The reviewer (a separate agent) pointed out that "the belief learned first locks the stream" could explain why
+unequal pairs do not share, that a head start could teach *any* model to ignore a symbol, and that the evidence for
+"each layer adds a filter" rests on 3-4 of 8 seeds.
+- **C1 (filter or first come?).** Train one belief alone for 2,000 steps, then both. If first-come lock-in explains
+  the dropping, equal-memory pairs will also stay with the first belief. The filter account predicts that
+  equal-memory pairs still end up sharing (index > 0.5) in ≥ 75% of 16 runs, and pairs with a 12-fold
+  difference in ≤ 25%.
+- **C2 (is lock-in about width?).** Same head start as in H5 for the fast belief, but in a stream of 8 numbers.
+  Prediction: the hard belief is then learned (retention > 0.9) in all 12 runs. If not, the head-start result says
+  nothing about capacity.
+- **C3 (layers as filters).** 12 new seeds, 1-3 layers, memory ratios 3.4 and 6.8, with ordinary attention and with
+  attention that depends on position only. If extra layers act as extra filters, deeper models beat the
+  one-filter limit in both versions; if only content-dependent attention does it, they do so only in the first.
