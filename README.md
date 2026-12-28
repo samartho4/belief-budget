@@ -46,3 +46,6 @@ before which runs.
 `pythia/` scores Pythia checkpoints on held-out Pile text and compares rules for what a small language model
 keeps (Addenda F and G in `PREREG.md`, results in `OUTCOMES.md`). `python pythia/run_all.py` runs everything
 (about four hours on two CPU cores, needs access to huggingface.co); `pythia/README.md` has the details.
+Per-token losses, the best-code and temperature grids and the n-gram counts (`results/pythia/loss/`,
+`grids.npz`, `counts.npz`, about 70 MB) are not in the git history; they come with the archive and let
+`python pythia/analyse.py` and `python pythia/figures.py` run without downloading anything.
