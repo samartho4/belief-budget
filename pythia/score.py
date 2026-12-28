@@ -61,10 +61,12 @@ def fetch(name, step):
         return d
     rev = f"step{step}"
     _get(name, rev, "config.json", d)
+    # The original float16 release files exist for every run; the later safetensors conversions are float32 in
+    # some repos and missing in others, so the originals are used throughout (Addendum G).
     try:
-        _get(name, rev, "model.safetensors", d)
-    except _missing():
         _get(name, rev, "pytorch_model.bin", d)
+    except _missing():
+        _get(name, rev, "model.safetensors", d)
     (d / "done").touch()
     return d
 
@@ -79,7 +81,7 @@ def raw_tensor(path, key):
                 if key in fh.keys():
                     return fh.get_tensor(key).float()
     for f in sorted(path.glob("*.bin")):
-        sd = torch.load(str(f), map_location="cpu", weights_only=True)
+        sd = torch.load(str(f), map_location="cpu", weights_only=True, mmap=True)
         if key in sd:
             return sd[key].float()
     raise KeyError(key)
