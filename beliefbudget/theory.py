@@ -340,7 +340,8 @@ def one_filter_optimum(proc: Process, tok, ps, seed=0, n_random=4, hidden=24, ma
     for k in range(K):
         al = np.full(K, 0.02); al[k] = 1; mk(al, decays[k], f"keep {k}")
     for th in (min(decays), float(np.sqrt(np.prod(decays))) if K == 2 else np.mean(decays), max(decays)):
-        mk(np.array([1.0, 0.9, 0.8, 0.7][:K]), th, "share"); mk(np.array([0.7, 1.0, 0.8, 0.9][:K]), th, "share")
+        # sum and difference codes are equivalent in law but not on a finite sample, so try both
+        mk(np.array([1.0, 0.9, 0.8, 0.7][:K]), th, "share"); mk(np.array([0.7, -1.0, 0.8, -0.9][:K]), th, "share")
     for _ in range(n_random):
         mk(rng.standard_normal(K), rng.uniform(0.1, 0.95), "random")
     sols = []

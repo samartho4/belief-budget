@@ -107,11 +107,11 @@ def experiments():
     R = []
     variants = dict(heads8=(dict(H=8), {}), layers1=(dict(L=1), {}), layers3=(dict(L=3), {}), mlp256=(dict(m=256), {}),
                     long=({}, dict(steps=20000)), batch256=({}, dict(B=256)), lr_low=({}, dict(lr=2e-3)))
-    for i in range(4):
+    for i in (0, 2, 3, 4):          # first four plain processes with at most seven dimensions
         p = plain[i]
         for v, (m, o) in variants.items():
-            R += [job("robust", f"plain{i}", p, 800 + s, dict(d=d, **m), dict(dict(steps=5000), **o), variant=v, d=d)
-                  for d in range(1, min(p.D - 1, 5) + 1) for s in range(2)]
+            R += [job("robust", f"plain{i}", p, 800, dict(d=d, **m), dict(dict(steps=5000), **o), variant=v, d=d)
+                  for d in range(1, min(p.D - 1, 5) + 1)]
         R += [job("robust", f"plain{i}", p, 800 + s, dict(d=d, ln=True, abspos=True), dict(steps=8000), variant="gpt2_style", d=d)
               for d in range(2, p.D + 5) for s in range(2)]
     X["robust"] = R

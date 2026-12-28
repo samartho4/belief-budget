@@ -76,3 +76,38 @@ Format: what was open, what I chose, what else I considered, why.
 - Saw: a minority of seeds share even when memories differ a lot. All-layer probes recover both beliefs
   there, i.e. the model uses the two layers as two storage slots.
 - Chose: add a follow-up with 1, 2 and 3 layers (not pre-registered, reported as exploratory).
+
+## D11. How to make bits scarce
+- Open: rate-distortion needs a bit limit, and a narrow noiseless stream does not have one.
+- Chose: a wide stream (16) with Gaussian noise at fixed power after the last block, then an MLP decoder.
+- Considered: vector quantisation / a discrete code; low-precision weights; an explicit information
+  penalty (would build the theory into the loss); noise in every layer (attention could average it out).
+- Why: differentiable, has a known capacity, and sits after the last attention layer, so no route
+  around it. The decoder is there because rate-distortion assumes an arbitrary one.
+
+## D12. At what budget to compare rate-distortion with a narrow model
+- Chose: at the same total retained information, and compare only how it is split between beliefs.
+- Considered: estimating bits in the narrow stream (ill-defined without noise); fitting a trade-off parameter.
+- Why: it gives the theory its best chance and leaves no free parameter.
+
+## D13. Train on sampled tokens, score on exact probabilities
+- Considered: training on the exact posterior (same expected gradient, much less noise).
+- Why: sampled tokens are what language models see; exact scoring removes evaluation noise anyway.
+
+## D14. Third theory added when the first ideal fell short
+- Saw in pilots: the ideal d-number code often *shares* one dimension between two beliefs; transformers
+  mostly do not.
+- Chose: treat that as the main mechanistic question (one filter per direction) and test it by widening
+  the stream while keeping the output just as narrow.
+- Considered: reporting it as optimisation error; longer training only (tried: 40k steps changes nothing).
+
+## D15. Extra idealised control for the noisy channel
+- Saw: at very low signal-to-noise, transformers favour the 2-way belief, which rate-distortion does not.
+- Chose: also compute the best one-position code for the same channel with beliefs given for free.
+- Considered: only reporting the mismatch.
+- Why: it separates "transformer is sub-optimal" from "rate-distortion assumes long block codes".
+
+## D16. Grouping test (Addendum A)
+- Chose: four equal beliefs, two dimensions, ask who shares with whom.
+- Considered: larger random sets; a formal proof of the one-filter rule for one layer.
+- Why: it is the most direct way for the rule to be wrong in a setting I had not looked at.
