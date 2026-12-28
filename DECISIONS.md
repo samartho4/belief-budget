@@ -428,3 +428,11 @@ Format: what was open, what I chose, what else I considered, why.
   predictions (N3, O1, O3), and it matches a known result for image classifiers (Summers and Dinneen 2021).
 - Considered: "quirks turn over on a learning-rate clock" (not supported); "a shared start is forgotten" (true
   only up to about 4-8%).
+
+## D60. Testing the recipe's grip in the toy processes (Addendum P)
+- Chose: the E5 contest with a one-dimensional stream, where a run must keep one of two beliefs, at the value
+  ratios where seeds disagree; per seed, four variants that each change one thing (one bit of one starting
+  weight, the data stream, the starting weights), plus replays to show training is deterministic.
+- Considered: wider models (the choice is no longer discrete); comparing seeds only (cannot separate start from
+  data); perturbing part-way through training as in arXiv 2611.28830 (left for later: the first question is
+  whether the start or the data decides at all).
