@@ -51,7 +51,8 @@ Also reported (fixed in advance, no pass mark):
 - Mean absolute error instead of squared error: learned first 0.56, 0.50, 0.44, 0.29; best rival 0.05 or less.
 - Each rule's parameter chosen for least squared error instead of by the mean: same order, learned first 0.75,
   0.67, 0.60, 0.30.
-- Retention by Pile domain: within 0.07 across domains for every model, highest for DM Mathematics.
+- Share of gain kept, by Pile domain: 0.74-0.80 (14m), 0.81-0.86 (31m), 0.85-0.89 (70m), 0.92-0.95 (160m) across
+  nine domains, and higher for DM Mathematics (0.93, 0.96, 0.97, 0.98).
 
 Not planned in advance:
 - Resampling the 76 documents instead of the 96 sequences: ratio intervals 5.1-7.4, 6.7-9.9, 8.0-12.9, 8.4-18.4.
