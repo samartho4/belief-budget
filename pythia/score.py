@@ -163,6 +163,56 @@ def score_dir(path, tokens, mode="fp32", want_feat=False, batch=4):
     return out, feats, W.numpy()
 
 
+@torch.no_grad()
+def score_window_dir(path, tokens, mode="fp32", window=128, stride=64, batch=32):
+    """Per-token losses with the context cut to the previous `stride`..`window`-1 tokens (Addendum H).
+    Chunks of `window` tokens start every `stride` tokens; each target is scored once, in the chunk where it has
+    at least `stride` tokens of context (targets in the first chunk keep their full, shorter context)."""
+    from transformers import GPTNeoXForCausalLM
+    model, info = GPTNeoXForCausalLM.from_pretrained(str(path), dtype=torch.float32, output_loading_info=True)
+    model.eval()
+    W = model.get_output_embeddings().weight.detach().float()
+    check_weights(path, model, info)
+    if mode == "lin16":
+        lin16(model)
+    S, L = tokens.shape
+    starts = list(range(0, L - window + 1, stride))
+    assert starts[-1] + window == L, "window and stride must tile the sequence"
+    out = np.full((S, L - 1), np.nan, np.float32)
+    chunks = [(s, c) for s in range(S) for c in starts]
+    for b in range(0, len(chunks), batch):
+        part = chunks[b:b + batch]
+        ids = torch.from_numpy(np.stack([tokens[s, c:c + window] for s, c in part]).astype(np.int64))
+        h = model.gpt_neox(input_ids=ids).last_hidden_state.float()[:, :-1].reshape(-1, W.shape[1])
+        tgt = ids[:, 1:].reshape(-1)
+        res = []
+        for r0 in range(0, h.shape[0], 1024):
+            z = h[r0:r0 + 1024] @ W.T
+            res.append(torch.logsumexp(z, -1) - z.gather(1, tgt[r0:r0 + 1024, None])[:, 0])
+        loss = torch.cat(res).reshape(len(part), window - 1).numpy()
+        for (s, c), row in zip(part, loss):
+            keep = np.arange(window - 1) + 1 >= (0 if c == 0 else stride)
+            out[s, c + np.flatnonzero(keep)] = row[keep]
+    assert not np.isnan(out).any()
+    return out
+
+
+def window_path(name, split, step):
+    return RES / "loss_window" / name / split / f"step{step}.npy"
+
+
+def run_window(name, split, step, mode="fp32"):
+    """Short-context losses for one checkpoint, scored in a fresh process."""
+    if window_path(name, split, step).exists():
+        return
+    path = fetch(name, step)
+    r = subprocess.run([sys.executable, str(Path(__file__).resolve()), "_window", name, split, str(step),
+                        "--mode", mode, "--path", str(path)])
+    shutil.rmtree(path, ignore_errors=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"window scoring {name} {split} step{step} failed ({r.returncode})")
+
+
 def run(name, split, steps, feat=False, mode="fp32"):
     """Score several checkpoints of one model, downloading the next while scoring the current."""
     toks = text(split)
@@ -300,7 +350,7 @@ def discover():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["discover", "run", "refine", "_one"])
+    ap.add_argument("cmd", choices=["discover", "run", "refine", "_one", "_window", "window"])
     ap.add_argument("model", nargs="?")
     ap.add_argument("split", nargs="?")
     ap.add_argument("steps", nargs="*", type=int)
@@ -313,6 +363,17 @@ if __name__ == "__main__":
         discover()
     elif a.cmd == "_one":
         one(a.model, a.split, a.steps[0], a.mode, a.path, a.feat)
+    elif a.cmd == "_window":
+        t0 = time.time()
+        loss = score_window_dir(a.path, text(a.split), mode=a.mode)
+        p = window_path(a.model, a.split, a.steps[0])
+        p.parent.mkdir(parents=True, exist_ok=True)
+        np.save(p, loss)
+        print(f"{a.model} {a.split} step{a.steps[0]} [{a.mode}, short context]: mean loss {loss.mean():.4f} "
+              f"({time.time() - t0:.0f}s)", flush=True)
+    elif a.cmd == "window":
+        for st in a.steps:
+            run_window(a.model, a.split, st, mode=a.mode)
     elif a.cmd == "run":
         run(a.model, a.split, a.steps, feat=a.feat, mode=a.mode)
     else:

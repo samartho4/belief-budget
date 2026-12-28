@@ -271,3 +271,33 @@ Format: what was open, what I chose, what else I considered, why.
 - Added: resample the 76 documents instead, because long documents span many sequences and their tokens are
   not independent. Intervals widen (up to 2.6 times for the weakest rules) but no comparison changes.
 - Considered: per-token resampling (far too narrow); resampling domains (only 10, too few).
+
+# Third phase: what small language models give up (28 Dec, from 18:06)
+
+## D40. Which question to take next
+- Chose: what the small models give up, and where they depart from learned first, using the losses already
+  scored plus one short-context pass.
+- Considered: training the best narrow read-out (settles F4, about an hour of compute, a narrower question);
+  sparse-autoencoder features (needs features first); new benchmarks of facts (new data, new scoring).
+
+## D41. How to sort tokens into kinds
+- Chose: seven kinds from the token's own text and its neighbour (copy, number, word piece, name, function word,
+  other word, symbol), grouped into knowledge (names, numbers) and skills (copying, word pieces, function words).
+- Considered: a part-of-speech tagger or entity recogniser (heavier, and its errors are harder to see); clustering
+  tokens by their loss curves (would be circular); fact benchmarks such as LAMA (a different text distribution).
+- Names and numbers stand in for knowledge only roughly; copying is taken out first, so a name repeated from
+  earlier in the text counts as copying.
+
+## D42. Comparing kinds fairly
+- Chose: regress each small model's residual from learned first on kind, with fixed effects for gain decile,
+  learning time, domain and target frequency, so a kind is compared with others of the same size of gain, the
+  same learning time and the same frequency. Added the frequency control before freezing, after a dry run made
+  clear that "knowledge" would otherwise partly mean "rare".
+- Considered: raw retention by kind (confounded by when each kind is learned); a model of the residual per kind
+  without controls.
+
+## D43. Measuring long-range context
+- Chose: score the 410m model (and the 14m) with context cut to 64-127 tokens, using overlapping windows so that
+  every token is scored once; long-range = not copying and more than 0.5 nats worse.
+- Considered: position in the sequence (confounded with document structure); attention patterns (indirect); a
+  much shorter window (mixes long range with ordinary syntax).

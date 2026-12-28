@@ -174,3 +174,35 @@ that the timing adds little beyond "small models are less confident", whatever F
   checkpoints): 14m 3.525, 31m 3.141, 70m 2.897, 160m 2.531 nats per token. No rule has been scored.
 - Independent runs found: the second seed of every size (pythia-14m-seed1 ... pythia-410m-seed1).
 - Downloads use plain file requests instead of the Hub's API, which is rate-limited from this network.
+
+## Addendum H — 28 Dec, 18:13, what small language models give up; written before any token-level analysis
+Question: which tokens does Pythia-410m learn late, and where do small models fall short of what learned first
+predicts? Seen so far (Addenda F, G and the review): retention by learning step, copying, domains, two frequency
+controls, and rule scores along the small models' own training. Not seen: anything by kind of token, any
+per-token residual from learned first, or any loss with shortened context.
+
+**Set-up (fixed now; code in `pythia/tokens.py` and `pythia/phase3.py`, committed with this addendum).**
+- Every predicted token gets one kind: copy, number, word piece, name, function word, other word, or symbol
+  (definitions and order of priority in `pythia/tokens.py`). Knowledge = names and numbers; skills = copying,
+  word pieces and function words.
+- Long-range tokens: not copying, and the 410m model's final loss rises by more than 0.5 nats when its context is
+  cut to the previous 64-127 tokens.
+- Tokens: gains above 1 nat in both 410m runs (91,809). Early = half-learned by step 1,000; late = after 2,000.
+- Residual of a small model = its final loss minus the learned-first prediction. Drift = its change from its own
+  step 4,000 to the end, minus the change along the 410m path between the same two mean losses.
+- Both are regressed on kind (or group) with fixed effects for gain decile, learning-time bin (by 1,000 / 2,000 /
+  later), Pile domain and target-frequency tercile. 95% intervals resample the 76 documents 500 times.
+
+**Predictions.**
+- **H1 (what is learned late).** Late tokens have at least 1.5 times the share of names, numbers and long-range
+  tokens that early tokens have, and at most 2/3 of the share of function words and word pieces.
+- **H2 (small models lack knowledge).** Knowledge tokens have a higher residual than skill tokens (interval above
+  0) for 31m, 70m and 160m.
+- **H3 (long-range context is lost).** Long-range tokens have a positive residual (interval above 0) for all four.
+- **H4 (late training adds no knowledge).** From step 4,000 to the end, knowledge tokens drift up relative to
+  skill tokens (interval above 0) for 31m, 70m and 160m.
+- **H5 (late training favours frequent tokens).** In the same drift, the most frequent third of target tokens
+  drifts down relative to the rarest third (interval below 0) for 70m and 160m.
+
+Also reported, without a pass mark: retention by kind for each model and for its learned-first prediction, and
+how much the 14m model uses context beyond 64 tokens compared with the 410m.

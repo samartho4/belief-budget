@@ -113,3 +113,48 @@ def test_full_rank_code_reproduces_the_logits():
         kl = (torch.softmax(H @ W.T, -1) * (torch.log_softmax(H @ W.T, -1) - torch.log_softmax(zk, -1))).sum(-1).mean()
         errs.append(float(kl))
     assert all(a > b for a, b in zip(errs, errs[1:])) and errs[-1] < 1e-6
+
+
+def test_token_kinds_on_handmade_cases():
+    import tokens as TK
+    c = TK.classify
+    assert c(" the", " cat", False) == "word"
+    assert c(" the", " of", False) == "function"
+    assert c(" President", " Obama", False) == "name"
+    assert c(".", " The", False) == "function"          # sentence start: capital letter is not a name
+    assert c("\n", "Paris", False) == "word"            # sentence start after a newline
+    assert c(" Ob", "ama", False) == "piece"
+    assert c(" in", " 1999", False) == "number"
+    assert c(" (", ")", False) == "symbol"
+    assert c(" said", " I", False) == "function"
+    assert c(" the", " cat", True) == "copy"            # copy has priority over everything
+    assert c(None, "Hello", False) == "word"            # document start
+    assert set(TK.GROUP) == set(TK.KINDS)
+
+
+def test_short_context_scorer_covers_every_token_once(tmp_path):
+    torch = pytest.importorskip("torch")
+    from safetensors.torch import load_file, save_file
+    from transformers import GPTNeoXConfig, GPTNeoXForCausalLM
+    import score as S
+    cfg = GPTNeoXConfig(vocab_size=96, hidden_size=32, num_hidden_layers=2, num_attention_heads=4, intermediate_size=128,
+                        rotary_pct=0.25, use_parallel_residual=True, tie_word_embeddings=False, max_position_embeddings=512)
+    torch.manual_seed(1)
+    m = GPTNeoXForCausalLM(cfg).eval()
+    with torch.no_grad():
+        m.lm_head.weight.normal_(0, 0.5)
+    m.save_pretrained(tmp_path)
+    sd = load_file(str(tmp_path / "model.safetensors"))
+    sd = {("embed_out.weight" if k == "lm_head.weight" else k): v.contiguous() for k, v in sd.items()}
+    save_file(sd, str(tmp_path / "model.safetensors"), metadata={"format": "pt"})
+    toks = np.random.default_rng(1).integers(0, 96, (2, 256)).astype(np.int32)
+    full, _, _ = S.score_dir(tmp_path, toks, mode="fp32", batch=2)
+    short = S.score_window_dir(tmp_path, toks, mode="fp32", window=128, stride=64, batch=4)
+    assert short.shape == full.shape and not np.isnan(short).any()
+    assert np.allclose(short[:, :127], full[:, :127], atol=1e-4)      # first chunk: same context as the full pass
+    # a later token scored with exactly its previous 64..127 tokens equals a direct pass over that window
+    with torch.no_grad():
+        ids = torch.from_numpy(toks[:1, 128:256].astype(np.int64))
+        lg = m(ids).logits[0, :-1]
+        direct = torch.nn.functional.cross_entropy(lg, ids[0, 1:], reduction="none").numpy()
+    assert np.allclose(short[0, 128 + 63:255], direct[63:], atol=1e-4)
