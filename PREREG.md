@@ -57,7 +57,7 @@ averaged over processes, widths and seeds.
   concatenated, at the last write position, get mean R² < 0.1 for register bits older than the last
   two tokens.
 
-## Addendum A — 28 Dec, 04:05, after seeing H4's runs, before running these
+## Addendum A — 28 Dec, 04:03, after seeing H4's runs, before running these
 - **H4b (who shares with whom).** Four equally valuable binary beliefs, two with long memory and two with
   short, in a width-2 stream. The read-out alone does not care which beliefs pair up, so if pairing
   were indifferent the two long-memory beliefs would share a direction in 1/3 of the seeds. Prediction: they
@@ -66,14 +66,14 @@ averaged over processes, widths and seeds.
 - **Layers (exploratory, no criterion).** If the minority of seeds that share despite different memories
   does so by using the two layers as two filters, 1-layer models should show no such minority.
 
-## Addendum B — 28 Dec, 05:45, after the first register run (n = 16), before running this
+## Addendum B — 28 Dec, 05:44, after the first register run (n = 16), before running this
 - H8 failed on the first seed: prediction is near-optimal (99.99% of queries) but older bits are readable with
   mean R² 0.18, not < 0.1, and one old bit with 0.98. The *untrained* network gives 0.72, so training removes
   most of it. Reading: a few heads leave a few mixtures of old bits behind, whatever the register length.
 - **Prediction:** with a register of 48 bits, the mean R² for older bits falls below 0.1 while ≥ 98% of
   queries are still answered correctly.
 
-## Addendum C — 28 Dec, 06:25, after an adversarial review of the draft, before running these
+## Addendum C — 28 Dec, 06:19, after an adversarial review of the draft, before running these
 The reviewer (a separate agent) pointed out that "the belief learned first locks the stream" could explain why
 unequal pairs do not share, that a head start could teach *any* model to ignore a symbol, and that the evidence for
 "each layer adds a filter" rests on 3-4 of 8 seeds.
@@ -88,7 +88,7 @@ unequal pairs do not share, that a head start could teach *any* model to ignore 
   attention that depends on position only. If extra layers act as extra filters, deeper models beat the
   one-filter limit in both versions; if only content-dependent attention does it, they do so only in the first.
 
-## Addendum D — 28 Dec, 06:35, after the first head-start runs of Addendum C, before running these
+## Addendum D — 28 Dec, 06:28, after the first head-start runs of Addendum C, before running these
 - **C1 has failed:** with a 2,000-step head start, equal-memory pairs do not share either (0 of the first 16 runs;
   I had predicted at least 75%). A belief that is learned first locks the stream whatever its memory. So the
   dependence on memory in H4 could be a side effect of one belief being learned earlier than the other.
