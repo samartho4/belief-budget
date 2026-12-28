@@ -224,3 +224,13 @@ Format: what was open, what I chose, what else I considered, why.
   only for the expensive 410m runs, each checked against float32 with the same limit.
 - Considered: float16 (no faster than float32 on this CPU); fewer reference checkpoints or fewer sequences
   (changes frozen choices); bfloat16 everywhere with a looser limit (moving the goalposts after a failed check).
+
+## D34. Getting 40 GB of checkpoints through a rate-limited network (28 Dec, 13:20-14:30)
+- The Hub's API (file listings, Xet tokens) answered 429 from this network within minutes, and file lookups
+  began to as well. Chose: plain file requests only, the original float16 release files (45% smaller than the
+  later float32 conversions, and the only format the seed runs have), one config download per run, and the
+  next checkpoint downloading while the current one is scored.
+- Considered: asking for a Hugging Face token (a credential the user would have to hand over); mirrors that
+  re-serve the Hub (a way round the network policy); fewer checkpoints (changes frozen choices).
+- Checked: both file formats give the same weights (14m bit-identical; 14m-160m final losses equal to four
+  decimals), and the two seed runs really differ (410m: 0.36 nats mean per-token difference, correlation 0.96).
