@@ -41,7 +41,12 @@ def targets():
 
 
 def stage_text():
-    if not ((RES / "text.npz").exists() and (RES / "counts.npz").exists()):
+    import numpy as np
+    try:
+        ok = all(len(np.load(RES / f).files) > 0 for f in ("text.npz", "counts.npz")) and (RES / "text_meta.json").exists()
+    except Exception:  # noqa: BLE001
+        ok = False
+    if not ok:
         import data
         data.main()
 

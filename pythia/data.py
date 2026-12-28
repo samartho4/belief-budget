@@ -136,6 +136,12 @@ def counts(it, tok, n_tokens):
     return uni, k, c.astype(np.int32), total, ndocs
 
 
+def save_npz(path, **arrays):
+    tmp = path.with_name(path.name + ".tmp.npz")
+    np.savez_compressed(tmp, **arrays)
+    tmp.rename(path)
+
+
 def main():
     RES.mkdir(parents=True, exist_ok=True)
     ds, files = locate()
@@ -155,9 +161,12 @@ def main():
     out["test_tokens"], out["test_domain"], out["test_doc"] = t, dm, dc
     meta["test_docs"] = nd
     meta["domains"] = domains
-    np.savez_compressed(RES / "text.npz", **out)
-    np.savez_compressed(RES / "counts.npz", unigram=uni, bigram_keys=bk, bigram_counts=bc)
-    (RES / "text_meta.json").write_text(json.dumps(meta, indent=1))
+    # Written to temporary names first, so an interrupted run never leaves a partial file under the real name.
+    save_npz(RES / "text.npz", **out)
+    save_npz(RES / "counts.npz", unigram=uni, bigram_keys=bk, bigram_counts=bc)
+    tmp = RES / "text_meta.json.tmp"
+    tmp.write_text(json.dumps(meta, indent=1))
+    tmp.rename(RES / "text_meta.json")
     print(json.dumps(meta, indent=1))
 
 
