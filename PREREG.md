@@ -337,3 +337,18 @@ the later step minus the earlier one; correlations over tokens with gains above 
 - **N2.** Between 100,000 and 143,000, weight-seed 2's change correlates with weight-seed 1's at 0.3 or more.
 - **N3 (sharing both still leaves most of the disagreement).** At step 100,000, original vs weight-seed 2 and
   weight-seed 1 vs weight-seed 2 each disagree at least 0.75 times as much as original vs seed 1.
+
+## Addendum O — 28 Dec, 21:26, how fast do runs with the same start and data drift apart? Written before scoring
+Addendum N suggests the weight-seed runs share both the original's start and its data order, and still end up
+disagreeing 0.79-0.90 times as much as unrelated runs. Scoring weight-seed 2 early gives the course of that drift.
+For comparison, the same-start, other-order pair (original vs data-seed 1) disagrees 0.11, 0.54, 0.76, 0.89 and 0.94
+times as much as original vs seed 1 at steps 128, 512, 2,000, 8,000 and 32,000 (Addendum K).
+
+**Set-up.** Score weight-seed 2 at steps 128, 512, 2,000, 8,000 and 32,000. Ratio = disagreement of original vs
+weight-seed 2 over that of original vs seed 1 at the same step (tokens as in Addendum K; `pythia/phase7.py`).
+
+**Predictions.**
+- **O1.** At every one of those steps the ratio is below the same-start, other-order pair's.
+- **O2.** At step 128 the ratio is below 0.05: with the same start and data, runs are nearly the same early on.
+- **O3.** By step 8,000 the ratio is at least 0.6: most of the eventual disagreement exists without any
+  difference in data.

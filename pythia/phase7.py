@@ -59,6 +59,22 @@ def main():
     if get(O, W2) is not None and get(W1, W2) is not None:
         ref = get(O, S1)
         chk["N3"] = get(O, W2) >= 0.75 * ref and get(W1, W2) >= 0.75 * ref
+    # Addendum O: drift of the same-start, same-order pair against the same-start, other-order pair
+    course = {}
+    for st in [128, 512, 2000, 8000, 32000]:
+        have = all(st in scored_steps(r, "test") for r in [O, W2, S1, "pythia-160m-data-seed1"])
+        if not have:
+            continue
+        a, b, c, d = (load_loss(r, st)[D["m"]] for r in [O, W2, S1, "pythia-160m-data-seed1"])
+        base = np.var(a - c)
+        course[str(st)] = {"same_order": float(np.var(a - b) / base), "other_order": float(np.var(a - d) / base)}
+    out["drift"] = course
+    if course:
+        chk["O1"] = all(v["same_order"] < v["other_order"] for v in course.values())
+        if "128" in course:
+            chk["O2"] = course["128"]["same_order"] < 0.05
+        if "8000" in course:
+            chk["O3"] = course["8000"]["same_order"] >= 0.6
     out["checks"] = chk
     (RES / "outcomes_n.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
