@@ -95,3 +95,21 @@ def test_scorer_loads_old_checkpoint_names(tmp_path):
     assert np.allclose(loss, ref, atol=1e-4)
     loss16, _, _ = S.score_dir(tmp_path, toks, mode="lin16", batch=2)
     assert np.abs(loss16 - ref).max() < 0.1
+
+
+def test_full_rank_code_reproduces_the_logits():
+    torch = pytest.importorskip("torch")
+    import bestcode
+    g = torch.Generator().manual_seed(0)
+    W = torch.randn(300, 16, generator=g)
+    H = torch.randn(2000, 16, generator=g) * 2 + 1
+    mu, A, B = bestcode.fisher_basis(H, W, chunk=512)
+    z = mu @ W.T + ((H - mu) @ A) @ (B.T @ W.T)
+    assert torch.allclose(z, H @ W.T, atol=1e-3)
+    # truncation keeps the directions that matter most: rank-k error falls with k
+    errs = []
+    for k in [1, 4, 8, 16]:
+        zk = mu @ W.T + ((H - mu) @ A[:, :k]) @ (B[:, :k].T @ W.T)
+        kl = (torch.softmax(H @ W.T, -1) * (torch.log_softmax(H @ W.T, -1) - torch.log_softmax(zk, -1))).sum(-1).mean()
+        errs.append(float(kl))
+    assert all(a > b for a, b in zip(errs, errs[1:])) and errs[-1] < 1e-6

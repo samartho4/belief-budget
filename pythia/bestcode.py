@@ -8,6 +8,7 @@ read-out W. The map minimises the second-order (Fisher) approximation of KL(refe
 eigenvectors of G^1/2 C G^1/2 (the weak-signal version of the best d-number code in the toy study).
 hedging: the reference's final predictions at softmax temperature tau.
 """
+import json
 import sys
 from pathlib import Path
 
@@ -15,7 +16,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import FINAL, REF, RES, feat_path, unembed_path  # noqa: E402
+from common import FINAL, REF, RES, feat_path, loss_path, unembed_path  # noqa: E402
 
 torch.set_num_threads(2)
 K_GRID = [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512, 768, 1024]
@@ -52,30 +53,33 @@ def main():
     Hf = torch.from_numpy(np.load(feat_path(REF, "fit", FINAL)).astype(np.float32)).reshape(-1, W.shape[1])
     mu, A, B = fisher_basis(Hf, W)
     del Hf
-    Ht = torch.from_numpy(np.load(feat_path(REF, "test", FINAL)).astype(np.float32))
+    Ht = torch.from_numpy(np.load(feat_path(REF, "test", FINAL)).astype(np.float32)).reshape(-1, W.shape[1])
     tgt = torch.from_numpy(np.load(RES / "text.npz")["test_tokens"][:, 1:].astype(np.int64)).reshape(-1)
-    Ht = Ht.reshape(-1, W.shape[1])
-    N = Ht.shape[0]
-    code = np.empty((len(K_GRID), N), np.float32)
-    temp = np.empty((len(T_GRID), N), np.float32)
+    N, R = Ht.shape[0], 2048
+    X = Ht - mu
     z0 = mu @ W.T
-    for r in range(0, N, 2048):
-        h = Ht[r:r + 2048]
-        t = tgt[r:r + 2048, None]
-        x = h - mu
-        for i, k in enumerate(K_GRID):
-            z = z0 + (x @ A[:, :k]) @ (B[:, :k].T @ W.T)
-            code[i, r:r + len(h)] = (torch.logsumexp(z, -1) - z.gather(1, t)[:, 0]).numpy()
-        z = h @ W.T
-        zt = z.gather(1, t)[:, 0]
+    code = np.empty((len(K_GRID), N), np.float32)
+    for i, k in enumerate(K_GRID):
+        M = B[:, :k].T @ W.T
+        C = X @ A[:, :k]
+        for r in range(0, N, R):
+            z = z0 + C[r:r + R] @ M
+            code[i, r:r + R] = (torch.logsumexp(z, -1) - z.gather(1, tgt[r:r + R, None])[:, 0]).numpy()
+        print(f"best code k={k}: mean loss {code[i].mean():.4f}", flush=True)
+    temp = np.empty((len(T_GRID), N), np.float32)
+    for r in range(0, N, R):
+        z = Ht[r:r + R] @ W.T
+        zt = z.gather(1, tgt[r:r + R, None])[:, 0]
         for i, tau in enumerate(T_GRID):
-            temp[i, r:r + len(h)] = (torch.logsumexp(z / float(tau), -1) - zt / float(tau)).numpy()
-        if r % (2048 * 8) == 0:
-            print(r, "/", N, flush=True)
+            temp[i, r:r + R] = (torch.logsumexp(z / float(tau), -1) - zt / float(tau)).numpy()
     np.savez(RES / "grids.npz", code=code, temp=temp, k=np.array(K_GRID), tau=T_GRID)
-    print("best code mean loss by k:", dict(zip(K_GRID, np.round(code.mean(1), 3))))
-    print("hedging mean loss at tau=1, 2, 4:", temp[0].mean(), temp[np.argmin(abs(T_GRID - 2))].mean(),
-          temp[np.argmin(abs(T_GRID - 4))].mean())
+    # Consistency: features were stored in float16, the reference's own losses were computed from float32 features.
+    ref = np.load(loss_path(REF, "test", FINAL)).reshape(-1)
+    chk = {"mean_abs_temp1_vs_ref": float(np.abs(temp[0] - ref).mean()),
+           "mean_abs_fullrank_vs_ref": float(np.abs(code[-1] - ref).mean()),
+           "mean_ref": float(ref.mean()), "mean_temp1": float(temp[0].mean()), "mean_fullrank": float(code[-1].mean())}
+    (RES / "grids_check.json").write_text(json.dumps(chk, indent=1))
+    print(json.dumps(chk), flush=True)
 
 
 if __name__ == "__main__":
