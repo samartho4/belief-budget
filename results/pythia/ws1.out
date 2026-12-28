@@ -1,0 +1,4 @@
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 92/148 [00:00<00:00, 900.76it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1117.29it/s]
+pythia-160m-weight-seed1 test step100000 [fp32]: mean loss 2.4854 (142s)
+ALLDONE

@@ -1,0 +1,47 @@
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 21772.22it/s]
+pythia-14m test step142000 [fp32]: mean loss 3.5197 (76s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 8219.25it/s]
+pythia-14m test step141000 [fp32]: mean loss 3.5230 (83s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 18099.43it/s]
+pythia-14m test step138000 [fp32]: mean loss 3.5246 (82s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 7288.77it/s]
+pythia-14m test step133000 [fp32]: mean loss 3.5302 (76s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 4157.76it/s]
+pythia-14m test step120000 [fp32]: mean loss 3.5280 (56s)
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 19691.57it/s]
+pythia-14m-seed1 test step142000 [fp32]: mean loss 3.6656 (63s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 10021.92it/s]
+pythia-14m-seed1 test step141000 [fp32]: mean loss 3.6451 (85s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 21372.25it/s]
+pythia-14m-seed1 test step138000 [fp32]: mean loss 3.6540 (73s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 6090.43it/s]
+pythia-14m-seed1 test step133000 [fp32]: mean loss 3.6449 (64s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 8899.63it/s]
+pythia-14m-seed1 test step120000 [fp32]: mean loss 3.6676 (75s)
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 4322.97it/s]
+pythia-31m test step142000 [fp32]: mean loss 3.1341 (97s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 3685.00it/s]
+pythia-31m test step141000 [fp32]: mean loss 3.1360 (85s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 4409.87it/s]
+pythia-31m test step138000 [fp32]: mean loss 3.1391 (92s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 3749.72it/s]
+pythia-31m test step133000 [fp32]: mean loss 3.1500 (139s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 3265.29it/s]
+pythia-31m test step120000 [fp32]: mean loss 3.1517 (151s)
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 9961.16it/s]
+pythia-31m-seed1 test step142000 [fp32]: mean loss 3.2233 (137s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 3152.96it/s]
+pythia-31m-seed1 test step141000 [fp32]: mean loss 3.2316 (134s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 3102.63it/s]
+pythia-31m-seed1 test step138000 [fp32]: mean loss 3.2260 (139s)
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-31m-seed1/resolve/step120000/pytorch_model.bin
+Rate limited. Waiting 48.0s before retry [Retry 1/5].
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 4566.99it/s]
+pythia-31m-seed1 test step133000 [fp32]: mean loss 3.2289 (154s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 3151.83it/s]
+pythia-31m-seed1 test step120000 [fp32]: mean loss 3.2389 (147s)
+ALLDONE

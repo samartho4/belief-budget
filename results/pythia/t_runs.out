@@ -1,0 +1,26 @@
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 50/148 [00:00<00:00, 496.47it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 932.68it/s]
+pythia-160m-weight-seed1 test step2000 [fp32]: mean loss 3.1501 (182s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 24/148 [00:00<00:00, 233.54it/s]Loading weights:  95%|█████████▍| 140/148 [00:00<00:00, 758.47it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 699.96it/s]
+pythia-160m-weight-seed1 test step8000 [fp32]: mean loss 2.6922 (141s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  30%|██▉       | 44/148 [00:00<00:00, 433.78it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 809.95it/s]
+pythia-160m-weight-seed1 test step32000 [fp32]: mean loss 2.5527 (130s)
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/EleutherAI/pythia-160m-data-seed2/resolve/step8000/pytorch_model.bin
+Rate limited. Waiting 37.0s before retry [Retry 1/5].
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  86%|████████▋ | 128/148 [00:00<00:00, 1244.23it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1329.60it/s]
+pythia-160m-data-seed2 test step2000 [fp32]: mean loss 3.1508 (131s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  20%|██        | 30/148 [00:00<00:00, 293.69it/s]Loading weights:  85%|████████▌ | 126/148 [00:00<00:00, 680.82it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 654.84it/s]
+pythia-160m-data-seed2 test step8000 [fp32]: mean loss 2.6976 (286s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 19/148 [00:00<00:00, 182.99it/s]Loading weights:  66%|██████▌   | 98/148 [00:00<00:00, 494.47it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 546.15it/s]
+pythia-160m-data-seed2 test step32000 [fp32]: mean loss 2.5521 (358s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 48/148 [00:00<00:00, 445.47it/s]Loading weights:  91%|█████████ | 134/148 [00:00<00:00, 679.26it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 660.66it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:01<03:33,  1.45s/it]Loading weights:  32%|███▏      | 48/148 [00:01<00:02, 42.33it/s]Loading weights:  49%|████▉     | 73/148 [00:01<00:01, 58.38it/s]Loading weights:  62%|██████▏   | 92/148 [00:02<00:00, 60.86it/s]Loading weights:  73%|███████▎  | 108/148 [00:02<00:00, 72.09it/s]Loading weights:  83%|████████▎ | 123/148 [00:02<00:00, 78.96it/s]Loading weights:  92%|█████████▏| 136/148 [00:02<00:00, 85.35it/s]Loading weights: 100%|██████████| 148/148 [00:02<00:00, 58.12it/s]
+pythia-160m-seed2 test step2000 [fp32]: mean loss 3.1542 (150s)
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:01<03:38,  1.49s/it]Loading weights:  18%|█▊        | 26/148 [00:01<00:05, 22.25it/s]Loading weights:  30%|██▉       | 44/148 [00:01<00:02, 38.87it/s]Loading weights:  41%|████      | 60/148 [00:01<00:01, 49.50it/s]Loading weights:  50%|█████     | 74/148 [00:02<00:01, 61.29it/s]Loading weights:  62%|██████▏   | 92/148 [00:02<00:00, 74.18it/s]Loading weights:  73%|███████▎  | 108/148 [00:02<00:00, 87.89it/s]Loading weights:  82%|████████▏ | 121/148 [00:02<00:00, 87.00it/s]Loading weights:  91%|█████████ | 134/148 [00:02<00:00, 91.79it/s]Loading weights: 100%|██████████| 148/148 [00:02<00:00, 55.99it/s]
+pythia-160m-seed2 test step8000 [fp32]: mean loss 2.6928 (137s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  80%|████████  | 119/148 [00:00<00:00, 1189.83it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1281.62it/s]
+pythia-160m-seed2 test step32000 [fp32]: mean loss 2.5556 (133s)

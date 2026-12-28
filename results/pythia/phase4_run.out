@@ -1,0 +1,30 @@
+pythia-14m: path 0.745, systematic 0.075 [0.059, 0.089], noise 0.180; runs agree r=0.29; demand -0.002 [-0.007, +0.006]
+pythia-31m: path 0.669, systematic 0.098 [0.059, 0.148], noise 0.233; runs agree r=0.30; demand +0.008 [-0.009, +0.022]
+pythia-70m: path 0.553, systematic 0.134 [0.067, 0.226], noise 0.313; runs agree r=0.30; demand +0.019 [-0.009, +0.044]
+pythia-160m: path 0.375, systematic 0.098 [0.067, 0.143], noise 0.526; runs agree r=0.16; demand +0.033 [+0.016, +0.063]
+{
+ "I1": {
+  "pythia-31m": true,
+  "pythia-70m": true
+ },
+ "I2": {
+  "pythia-31m x pythia-70m": true,
+  "pythia-70m x pythia-160m": false
+ },
+ "I3": {
+  "pythia-31m": false,
+  "pythia-70m": true,
+  "pythia-160m": true
+ },
+ "I4": {
+  "pythia-31m": false,
+  "pythia-70m": false,
+  "pythia-160m": true
+ },
+ "I5_replication": {
+  "pythia-31m": false,
+  "pythia-70m": false,
+  "pythia-160m": false
+ }
+}
+wrote pythia_departure

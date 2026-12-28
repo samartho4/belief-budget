@@ -1,0 +1,8 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  50%|█████     | 74/148 [00:00<00:00, 725.53it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1007.62it/s]
+pythia-160m-weight-seed2 test step100000 [fp32]: mean loss 2.4639 (128s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 50/148 [00:00<00:00, 489.80it/s]Loading weights:  98%|█████████▊| 145/148 [00:00<00:00, 758.02it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 727.51it/s]
+pythia-160m-weight-seed2 test step143000 [fp32]: mean loss 2.4699 (160s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 32/148 [00:00<00:00, 316.62it/s]Loading weights:  95%|█████████▍| 140/148 [00:00<00:00, 753.60it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 711.33it/s]
+pythia-160m-weight-seed2 test step64000 [fp32]: mean loss 2.5007 (147s)

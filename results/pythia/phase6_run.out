@@ -1,0 +1,23 @@
+{
+ "checks": {
+  "K1": true,
+  "K2": false,
+  "K3": true
+ },
+ "means": {
+  "pythia-160m": 2.2197549304077757,
+  "pythia-160m-data-seed1": 2.1987399864215473,
+  "pythia-160m-data-seed2": 2.196373639801005,
+  "pythia-160m-weight-seed1": 2.2724757514093272,
+  "pythia-160m-seed1": 2.186037117967283,
+  "pythia-160m-seed2": 2.1466752408196377
+ }
+}
+lasting share -0.142 [-0.3670487078347, 0.05083415458252646]  same 0.484 diff 0.424
+  step 128: same/diff disagreement 0.11  persistence same 0.01 diff -0.00
+  step 512: same/diff disagreement 0.54  persistence same -0.00 diff 0.00
+  step 2000: same/diff disagreement 0.76  persistence same 0.01 diff 0.02
+  step 8000: same/diff disagreement 0.89  persistence same 0.04 diff 0.06
+  step 32000: same/diff disagreement 0.94  persistence same 0.15 diff 0.18
+  step 64000: same/diff disagreement 0.93  persistence same 0.33 diff 0.33
+wrote pythia_start

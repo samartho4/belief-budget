@@ -1,0 +1,94 @@
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 6757.26it/s]
+pythia-14m-seed1 test step4000 [fp32]: mean loss 3.8997 (25s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 4063.21it/s]
+pythia-31m-seed1 test step4000 [fp32]: mean loss 3.4890 (44s)
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1381.74it/s]
+pythia-70m-seed1 test step4000 [fp32]: mean loss 3.1521 (114s)
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  66%|██████▌   | 98/148 [00:00<00:00, 973.87it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1088.01it/s]
+pythia-160m-seed1 test step4000 [fp32]: mean loss 2.8689 (129s)
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 11496.63it/s]
+pythia-14m-seed1 test step128 [fp32]: mean loss 9.5979 (24s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 11176.58it/s]
+pythia-14m-seed1 test step512 [fp32]: mean loss 6.2808 (24s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 12881.56it/s]
+pythia-14m-seed1 test step1000 [fp32]: mean loss 5.2285 (25s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 7205.40it/s]
+pythia-14m-seed1 test step2000 [fp32]: mean loss 4.2180 (29s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 32978.18it/s]
+pythia-14m-seed1 test step8000 [fp32]: mean loss 3.7567 (24s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 10807.86it/s]
+pythia-14m-seed1 test step16000 [fp32]: mean loss 3.6733 (29s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 3570.94it/s]
+pythia-14m-seed1 test step32000 [fp32]: mean loss 3.6164 (24s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 12869.60it/s]
+pythia-14m-seed1 test step64000 [fp32]: mean loss 3.6192 (25s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 8867.70it/s]
+pythia-14m-seed1 test step100000 [fp32]: mean loss 3.7549 (26s)
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 2258.82it/s]
+pythia-31m-seed1 test step128 [fp32]: mean loss 8.6248 (33s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 4290.10it/s]
+pythia-31m-seed1 test step512 [fp32]: mean loss 5.6329 (33s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 3493.45it/s]
+pythia-31m-seed1 test step1000 [fp32]: mean loss 4.5142 (34s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 5738.28it/s]
+pythia-31m-seed1 test step2000 [fp32]: mean loss 3.7309 (33s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 2078.31it/s]
+pythia-31m-seed1 test step8000 [fp32]: mean loss 3.3392 (33s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 4109.84it/s]
+pythia-31m-seed1 test step16000 [fp32]: mean loss 3.2621 (33s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1641.03it/s]
+pythia-31m-seed1 test step32000 [fp32]: mean loss 3.2083 (37s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 3291.96it/s]
+pythia-31m-seed1 test step64000 [fp32]: mean loss 3.2253 (35s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 3700.53it/s]
+pythia-31m-seed1 test step100000 [fp32]: mean loss 3.2792 (41s)
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1584.24it/s]
+pythia-70m-seed1 test step128 [fp32]: mean loss 7.4897 (57s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1097.51it/s]
+pythia-70m-seed1 test step512 [fp32]: mean loss 4.9789 (56s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 925.66it/s]
+pythia-70m-seed1 test step1000 [fp32]: mean loss 3.8663 (55s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 863.00it/s]
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 773.81it/s]
+pythia-70m-seed1 test step2000 [fp32]: mean loss 3.3688 (134s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 800.31it/s]
+pythia-70m-seed1 test step8000 [fp32]: mean loss 3.0031 (131s)
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 766.27it/s]
+pythia-70m-seed1 test step16000 [fp32]: mean loss 2.9382 (130s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights:  66%|██████▌   | 50/76 [00:00<00:00, 498.97it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 692.21it/s]
+pythia-70m-seed1 test step32000 [fp32]: mean loss 2.8912 (141s)
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 78/148 [00:00<00:00, 751.73it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 942.89it/s]
+pythia-160m-seed1 test step128 [fp32]: mean loss 7.3805 (299s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 36/148 [00:00<00:00, 334.38it/s]Loading weights:  73%|███████▎  | 108/148 [00:00<00:00, 548.99it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 522.40it/s]
+pythia-160m-seed1 test step512 [fp32]: mean loss 4.9695 (352s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 36/148 [00:00<00:00, 334.79it/s]Loading weights:  82%|████████▏ | 122/148 [00:00<00:00, 600.93it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 611.01it/s]
+pythia-160m-seed1 test step1000 [fp32]: mean loss 3.7780 (443s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:22,  6.61it/s]Loading weights:  32%|███▏      | 48/148 [00:00<00:00, 230.68it/s]Loading weights:  65%|██████▍   | 96/148 [00:00<00:00, 329.03it/s]Loading weights:  97%|█████████▋| 144/148 [00:00<00:00, 383.22it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 322.39it/s]
+pythia-160m-seed1 test step2000 [fp32]: mean loss 3.1489 (608s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:21,  6.72it/s]Loading weights:  30%|██▉       | 44/148 [00:00<00:00, 211.53it/s]Loading weights:  58%|█████▊    | 86/148 [00:00<00:00, 280.40it/s]Loading weights:  81%|████████  | 120/148 [00:00<00:00, 295.34it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 275.73it/s]
+pythia-160m-seed1 test step8000 [fp32]: mean loss 2.6942 (541s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:15,  9.20it/s]Loading weights:  41%|████      | 60/148 [00:00<00:00, 336.14it/s]Loading weights:  74%|███████▍  | 110/148 [00:00<00:00, 404.65it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 391.91it/s]
+pythia-160m-seed1 test step16000 [fp32]: mean loss 2.6007 (444s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:18,  8.11it/s]Loading weights:  34%|███▍      | 50/148 [00:00<00:00, 266.02it/s]Loading weights:  70%|███████   | 104/148 [00:00<00:00, 375.93it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 362.37it/s]
+pythia-160m-seed1 test step32000 [fp32]: mean loss 2.5498 (380s)
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  14%|█▎        | 20/148 [00:00<00:00, 190.33it/s]Loading weights:  78%|███████▊  | 116/148 [00:00<00:00, 632.60it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 634.22it/s]
+pythia-160m-seed1 test step64000 [fp32]: mean loss 2.4987 (317s)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:17,  8.44it/s]Loading weights:  54%|█████▍    | 80/148 [00:00<00:00, 432.33it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 481.64it/s]
+pythia-160m-seed1 test step100000 [fp32]: mean loss 2.4735 (300s)
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1678.23it/s]
+pythia-70m-seed1 test step64000 [fp32]: mean loss 2.8755 (75s)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1062.21it/s]
+pythia-70m-seed1 test step100000 [fp32]: mean loss 2.8362 (62s)
+ALLDONE
