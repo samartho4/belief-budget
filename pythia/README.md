@@ -29,3 +29,14 @@ Progress goes to `results/pythia/log.txt`; the scored outcome of every predictio
 - `analyse.py`: scores, bootstrap intervals, the binned tests (F2, F5, F6) and pass/fail for F1-F6.
 - `figures.py`: the two figures.
 - `run_all.py`: everything above, in order.
+
+## What small models give up (Addendum H)
+
+    python pythia/score.py window pythia-410m test 143000 --mode lin16   # context cut to 64-127 tokens
+    python pythia/score.py window pythia-14m test 143000 --mode fp32
+    python pythia/phase3.py                                               # -> results/pythia/outcomes_h.json
+
+- `tokens.py`: the seven kinds of token (copy, number, word piece, name, function word, other word, symbol).
+- `phase3.py`: composition of late-learned tokens, residuals from learned first and late-training drift by
+  kind, with document resampling; Figure 8 (`figures/pythia_kinds.png`). Checks added after the frozen run
+  (independent 410m reference) are labelled in the code.
