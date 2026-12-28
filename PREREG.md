@@ -285,3 +285,19 @@ batches differ. So weight-seed 1 is used as a same-start run with its own data o
   vs seed 1.
 - **K3 (same turnover).** At step 32,000, persistence of the same-start difference (correlation with its value
   at the end) is within 0.15 of the persistence of the other-start difference.
+
+## Addendum L — 28 Dec, 19:58, one turnover clock for all sizes? Written before scoring the values it predicts
+Seen so far (exploratory, after Addendum J): persistence curves for 14m, 31m and 410m, the 70m up to step 32,000,
+and the 160m at steps 128 and 4,000. They look alike across sizes although the peak learning rates differ 3.3×
+(1e-3 for 14m-70m, 3e-4 for 410m). Fitted on those 29 values (steps ≥ 2,000; `pythia/clock_fit.py`):
+persistence = 0.870 · exp(−3.29e-5 · x), where x = learning-rate-weighted steps still to come (each step counts
+its learning rate as a fraction of the peak; Pythia's warm-up and cosine decay to 10%); rms error 0.041. The same
+form in plain steps fits a little worse (rms 0.058).
+
+**Predictions** (each value within 0.10 of the curve):
+- **L1.** 160m: 0.083 at step 8,000, 0.108 at 16,000, 0.177 at 32,000, 0.401 at 64,000, 0.689 at 100,000;
+  70m: 0.401 at 64,000, 0.689 at 100,000.
+- **L2.** The same-start 160m pair of Addendum K (original vs data-seed 1): 0.083 at 8,000, 0.177 at 32,000,
+  0.401 at 64,000.
+- Not a prediction: whether plain steps or learning-rate-weighted steps predict the new values better is
+  reported, but the two curves differ by at most 0.07 here, so this test cannot settle it.
