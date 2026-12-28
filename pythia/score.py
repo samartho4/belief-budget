@@ -25,7 +25,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (CACHE, FINAL, RES, available_steps, feat_path, loss_path, repo, scored_steps,  # noqa: E402
-                    unembed_path)
+                    unembed_path, window_path)
 
 torch.set_num_threads(2)
 
@@ -195,10 +195,6 @@ def score_window_dir(path, tokens, mode="fp32", window=128, stride=64, batch=32)
             out[s, c + np.flatnonzero(keep)] = row[keep]
     assert not np.isnan(out).any()
     return out
-
-
-def window_path(name, split, step):
-    return RES / "loss_window" / name / split / f"step{step}.npy"
 
 
 def run_window(name, split, step, mode="fp32"):

@@ -24,7 +24,7 @@ import rules as R  # noqa: E402
 import tokens as TK  # noqa: E402
 from analyse import build, load_loss, retention, t50  # noqa: E402
 from common import FIG, FINAL, REF, RES, TEST_MODELS  # noqa: E402
-from score import window_path  # noqa: E402
+from common import window_path  # noqa: E402  (not from score: keeps torch out of the analyses)
 
 E_STEP = 4000
 GROUPS = ["knowledge", "skill", "other"]

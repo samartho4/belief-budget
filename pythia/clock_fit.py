@@ -1,8 +1,12 @@
 """Turnover clock (PREREG.md, Addendum L): fits persistence = A exp(-k x), x = steps or learning-rate-weighted
 steps still to come, on the values in outcomes_j.json, and prints predictions for values not yet seen."""
 # Fit both clocks on the persistence values seen so far, predict the unseen ones (for Addendum L).
-import json, numpy as np
-d = json.load(open("/home/claude/belief-budget/results/pythia/outcomes_j.json"))["persistence"]
+import json
+from pathlib import Path
+
+import numpy as np
+
+d = json.load(open(Path(__file__).resolve().parents[1] / "results" / "pythia" / "outcomes_j.json"))["persistence"]
 T, W = 143000, 1430
 s = np.arange(T + 1)
 lr = np.where(s < W, s / W, 0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * (s - W) / (T - W))))

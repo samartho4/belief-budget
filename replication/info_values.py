@@ -1,4 +1,5 @@
 """mean KL(p_k || uniform) in nats over 32 positions, by Monte Carlo over 400k sequences."""
+import os
 import json
 
 import jax
@@ -33,7 +34,7 @@ def main():
         m, se = per_seq.mean(), per_seq.std() / np.sqrt(len(per_seq))
         out[name] = {"mean": m, "se": se, "last_position": per_pos[-1], "per_position": per_pos.tolist()}
         print(f"{name:32s} mean={m:.5f} +- {se:.5f}   last position={per_pos[-1]:.5f}   log n={np.log(f.n):.4f}", flush=True)
-    json.dump(out, open("/home/claude/replication/info_values.json", "w"), indent=1)
+    json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "info_values.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

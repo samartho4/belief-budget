@@ -34,7 +34,8 @@ here there now very too also just only even still already ever never always ofte
 
 def tokenizer():
     from tokenizers import Tokenizer
-    paths = glob.glob("/home/claude/hf_cache/tok/**/tokenizer.json", recursive=True)
+    from common import CACHE
+    paths = glob.glob(str(CACHE / "tok" / "**" / "tokenizer.json"), recursive=True)
     if paths:
         return Tokenizer.from_file(paths[0])
     import data

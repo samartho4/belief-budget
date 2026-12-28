@@ -16,7 +16,7 @@ from huggingface_hub import hf_hub_download, hf_hub_url
 from tokenizers import Tokenizer
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
-from common import CACHE, COUNT_TOKENS, EOS, RES, SEQ_LEN, SETS, VOCAB, repo  # noqa: E402
+from common import ROOT, CACHE, COUNT_TOKENS, EOS, RES, SEQ_LEN, SETS, VOCAB, repo  # noqa: E402
 
 # Candidate copies of the Pile's held-out splits on Hugging Face, in order of preference.
 CANDIDATES = [
@@ -168,6 +168,19 @@ def main():
     tmp.write_text(json.dumps(meta, indent=1))
     tmp.rename(RES / "text_meta.json")
     print(json.dumps(meta, indent=1))
+    check_text(out)
+
+
+def check_text(out):
+    """Compare the rebuilt text with the study's (results/pythia/text.npz is not in the repository; see README)."""
+    import hashlib
+    ref = ROOT / "results" / "pythia" / "text_sha256.json"
+    if not ref.exists():
+        return
+    want = json.loads(ref.read_text())
+    got = {k: hashlib.sha256(np.ascontiguousarray(v).tobytes()).hexdigest() for k, v in out.items()}
+    bad = sorted(k for k in want if got.get(k) != want[k])
+    print("evaluation text identical to the study's" if not bad else f"WARNING: rebuilt text differs from the study's in {bad}")
 
 
 if __name__ == "__main__":

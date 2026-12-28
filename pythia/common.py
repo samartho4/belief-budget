@@ -10,7 +10,8 @@ os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 ROOT = Path(__file__).resolve().parents[1]
 RES = Path(os.environ.get("PYTHIA_RES", ROOT / "results" / "pythia"))
 FIG = Path(os.environ.get("PYTHIA_FIG", ROOT / "figures"))
-CACHE = Path(os.environ.get("PYTHIA_CACHE", "/home/claude/hf_cache"))
+# Downloads (checkpoints, tokenizer, the Pile prefix) go here; set PYTHIA_CACHE to use another folder.
+CACHE = Path(os.environ.get("PYTHIA_CACHE", Path.home() / ".cache" / "belief-budget"))
 
 ORG = "EleutherAI"
 SEQ_LEN = 1024                       # tokens per packed sequence (1,023 predictions each)
@@ -64,3 +65,8 @@ def runs():
     """Independent training runs, written by `python pythia/score.py discover`."""
     p = RES / "runs.json"
     return json.loads(p.read_text()) if p.exists() else {}
+
+
+def window_path(name, split, step):
+    """Short-context losses of one checkpoint (score.py --window)."""
+    return RES / "loss_window" / name / split / f"step{step}.npy"

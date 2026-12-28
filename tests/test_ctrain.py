@@ -1,6 +1,24 @@
 """The C trainer must agree with JAX: same loss, same gradient, same probabilities; same sampler law."""
+import os
+
 import numpy as np
 import pytest
+
+
+def _has_avx512():
+    """The C trainer is written with AVX-512 intrinsics (beliefbudget/ctrain.c)."""
+    if os.environ.get("BELIEFBUDGET_SKIP_C"):
+        return False
+    try:
+        with open("/proc/cpuinfo") as f:
+            return "avx512f" in f.read()
+    except OSError:
+        return False
+
+
+if not _has_avx512():
+    pytest.skip("the C trainer needs an x86-64 CPU with AVX-512; see the README", allow_module_level=True)
+
 import jax
 import jax.numpy as jnp
 import optax

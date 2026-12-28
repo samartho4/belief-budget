@@ -10,3 +10,6 @@ results/pythia/grids.npz
 results/pythia/counts.npz
 results/pythia/kinds.npy
 results/chaos_loss/
+
+# The evaluation text is rebuilt by `python pythia/data.py` (checked against results/pythia/text_sha256.json)
+results/pythia/text.npz
