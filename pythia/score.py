@@ -14,6 +14,7 @@ layers only) where a check against float32 on separate text passes (Addendum G).
 import argparse
 import json
 import shutil
+import subprocess
 import sys
 import threading
 import time
@@ -188,19 +189,32 @@ def run(name, split, steps, feat=False, mode="fp32"):
         if isinstance(path, Exception):
             print(f"FAILED {name} step{step}: {path}", flush=True)
             continue
-        t0 = time.time()
         want = feat and step == FINAL
-        loss, feats, W = score_dir(path, toks, mode=mode, want_feat=want)
-        p = loss_path(name, split, step)
-        p.parent.mkdir(parents=True, exist_ok=True)
-        np.save(p, loss)
-        if want:
-            feat_path(name, split, step).parent.mkdir(parents=True, exist_ok=True)
-            np.save(feat_path(name, split, step), feats)
-            if not unembed_path(name, step).exists():
-                np.save(unembed_path(name, step), W)
+        # Each checkpoint is scored in a fresh process: memory freed by a model is not always returned
+        # to the system, and a long run in one process was killed for lack of memory.
+        cmd = [sys.executable, str(Path(__file__).resolve()), "_one", name, split, str(step), "--mode", mode,
+               "--path", str(path)] + (["--feat"] if want else [])
+        r = subprocess.run(cmd)
         shutil.rmtree(path, ignore_errors=True)
-        print(f"{name} {split} step{step} [{mode}]: mean loss {loss.mean():.4f} ({time.time() - t0:.0f}s)", flush=True)
+        if r.returncode != 0:
+            raise RuntimeError(f"scoring {name} {split} step{step} failed ({r.returncode})")
+
+
+def one(name, split, step, mode, path, feat):
+    """Score one downloaded checkpoint and save its losses (and features at the final step if asked)."""
+    t0 = time.time()
+    loss, feats, W = score_dir(path, text(split), mode=mode, want_feat=feat)
+    p = loss_path(name, split, step)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_name(p.stem + ".tmp.npy")
+    np.save(tmp, loss)
+    tmp.rename(p)
+    if feat:
+        feat_path(name, split, step).parent.mkdir(parents=True, exist_ok=True)
+        np.save(feat_path(name, split, step), feats)
+        if not unembed_path(name, step).exists():
+            np.save(unembed_path(name, step), W)
+    print(f"{name} {split} step{step} [{mode}]: mean loss {loss.mean():.4f} ({time.time() - t0:.0f}s)", flush=True)
 
 
 def precision(name, step=FINAL, split="check"):
@@ -286,16 +300,19 @@ def discover():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["discover", "run", "refine"])
+    ap.add_argument("cmd", choices=["discover", "run", "refine", "_one"])
     ap.add_argument("model", nargs="?")
     ap.add_argument("split", nargs="?")
     ap.add_argument("steps", nargs="*", type=int)
     ap.add_argument("--targets", nargs="*", type=float)
     ap.add_argument("--feat", action="store_true")
     ap.add_argument("--mode", default="fp32", choices=["fp32", "lin16"])
+    ap.add_argument("--path")
     a = ap.parse_args()
     if a.cmd == "discover":
         discover()
+    elif a.cmd == "_one":
+        one(a.model, a.split, a.steps[0], a.mode, a.path, a.feat)
     elif a.cmd == "run":
         run(a.model, a.split, a.steps, feat=a.feat, mode=a.mode)
     else:

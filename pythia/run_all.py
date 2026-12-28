@@ -93,8 +93,7 @@ def stage_reference():
 
 def stage_bestcode():
     if not (RES / "grids.npz").exists():
-        import bestcode
-        bestcode.main()
+        subprocess.run([sys.executable, str(HERE / "bestcode.py")], check=True)
 
 
 def analyse(boot):
