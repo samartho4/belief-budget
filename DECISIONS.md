@@ -471,7 +471,7 @@ Format: what was open, what I chose, what else I considered, why.
 - Reading (29 Dec, 03:58): all three predictions failed. Learned first runs backwards, not forwards: a small model
   is a larger one's past, but its own trends do not show what the larger model learns next.
 
-## D65. Answering the review of Addenda P-R (29 Dec, 04:45)
+## D65. Answering the review of Addenda P-R (29 Dec, 04:37)
 - Chose: keep the frozen outcomes; withdraw the exploratory "-0.07, the wrong way" (a shared-checkpoint artefact,
   confirmed here); rewrite the report's forecasting, toy and bottom-line paragraphs with the review's scope limits;
   drop "95-96% shared"; give the bottom line with its anchor dependence.
