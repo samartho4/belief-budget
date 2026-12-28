@@ -161,3 +161,58 @@ Format: what was open, what I chose, what else I considered, why.
 ## D24. Form of the hand-over
 - Chose: an editable report with five figures, a code archive with its commit history, and this log.
 - Considered: a LaTeX paper; a notebook; a dashboard of runs.
+
+# Second phase: Pythia (28 Dec, from 12:31)
+
+## D25. How to test the rule outside toy processes
+- Chose: the Pythia suite, because every size sees the same data in the same order and keeps 154
+  checkpoints, so "learned first" can be read off a larger model directly.
+- Considered: OPT checkpoints (Xia et al. 2023 already did the matched-perplexity comparison there, and
+  there are few small sizes); training my own suite here on public-domain text (on two CPU cores it would
+  be too small to count as a language model); sparse-autoencoder features (needs labelled features first).
+- Needs Hugging Face, which this workspace blocks; asked the user to allow it rather than look for mirrors.
+
+## D26. Unit of analysis
+- Chose: the loss on each token of held-out text, scored against the reference's per-token losses.
+- Considered: clustering tokens into "quanta" first (Michaud et al.); benchmark tasks such as BLiMP; ratios
+  per token (unstable when the gain is near zero, so ratios are only used over bins).
+
+## D27. What "learned first" means for a language model
+- Chose: the reference at the step where its mean loss equals the small model's (one parameter, the same
+  form as every rival), plus a per-token learning time (half of the final gain) for the binned tests.
+- Considered: an all-or-nothing cut-off on learning time (the toy's form; too sharp for tokens, which are
+  learned gradually); matching on training compute instead of loss (would favour no rule).
+
+## D28. Which rivals, and how to make them comparable
+- Chose: six rivals translated from the toy study (equal shares, rate–distortion as water-filling over
+  tokens, largest gains first, the best k-number code), plus two that only make sense here: hedging
+  (temperature) and frequent first (the quantization model's ordering, with bigram counts as a proxy).
+  Every rule is matched to the small model's mean loss, so only the *split* of the loss is compared.
+- Considered: letting each rule pick its parameter for least error (kept as a robustness check); a free
+  additive constant per rule (makes the null too strong to beat).
+- Hedging was added because a less-trained model and a smaller model are both less confident; without it,
+  learned first could win for that reason alone.
+
+## D29. Which models
+- Chose: 14m, 31m, 70m (six layers each, widths 128/256/512: a pure width series, like the toy) and 160m;
+  reference 410m, the largest model whose 30-odd checkpoints can be scored on two CPU cores in about an hour.
+- Considered: 1b or 1.4b as reference (several times slower; kept as an optional check); the deduplicated runs
+  as main models (used only as independent runs if seeds are missing).
+
+## D30. Blind predictions instead of a pilot
+- Chose: freeze predictions and pass marks before downloading anything; record purely technical checks in a
+  later addendum if needed.
+- Considered: a pilot on validation text first, as in the first phase. Seeing rule scores on any Pythia data
+  would have informed the pass marks, and the user can judge blind predictions more easily.
+
+## D31. Numerical precision
+- Chose: bfloat16 matrix multiplies inside the network (the CPU has bfloat16 matrix units, about 8× faster)
+  with the read-out and log-softmax in float32; to be checked against float32 on real checkpoints.
+- Considered: float32 throughout (about 5 hours for the reference trajectory); bfloat16 everywhere
+  (read-out rounding errors would add noise to every token).
+
+## D32. Which text
+- Chose: the Pile test split, packed with document separators as in training, from the uncopyrighted copy
+  (the original is no longer distributed).
+- Considered: only long documents (biases the domain mix); text written after 2020 (a different distribution
+  from training).

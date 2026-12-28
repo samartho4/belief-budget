@@ -108,3 +108,56 @@ unequal pairs do not share, that a head start could teach *any* model to ignore 
   kept, its retention exceeds 0.8 while the 12-way belief stays below 0.2.
 - **E2.** On four processes with hard beliefs, "learned first" (order taken from wide GPT-2-style models) has less than half
   the error of the best d-number code.
+
+## Addendum F — 28 Dec, 12:52, Pythia; written before any Pythia checkpoint or Pile text was downloaded
+Question: does a capacity-limited *language model* keep what a larger model learns first? The Pythia suite
+trains every size on the same data in the same order and keeps checkpoints, so "learned first" can be read off
+directly. Code: `pythia/`. No pilot: these predictions are made blind.
+
+**Set-up (fixed now).**
+- Text: the start of the Pile *test* file, documents joined by `<|endoftext|>` as in training, cut into 96
+  sequences of 1,024 tokens (98,208 predicted tokens). Unigram and bigram counts: 30 M tokens from the Pile
+  validation file (separate documents). Unigram loss of a token: −log((count + ½)/(total + ½·50,304)).
+- Test models (final checkpoint, step 143,000): Pythia 14m, 31m, 70m (all 6 layers; widths 128, 256, 512) and
+  160m (12 layers, width 768). Reference: Pythia 410m (24 layers, width 1,024), 24 checkpoints from step 64
+  to 143,000, plus extra checkpoints until each test model's matched point lies between checkpoints at most
+  1,000 steps apart. Independent runs (second seed if one exists, otherwise the deduplicated-data run) give a
+  noise ceiling for each test model and a second reference trajectory.
+- Gain of a token = unigram loss − reference's final loss. Each rule predicts the test model's per-token loss
+  from the reference and has one parameter, set so that its mean equals the test model's mean loss:
+  1. **learned first:** the reference at the training step where its mean loss equals the test model's
+     (interpolated between the two neighbouring checkpoints);
+  2. **equal shares:** every token keeps the same fraction of its gain;
+  3. **hedging:** the reference's final predictions at a higher softmax temperature;
+  4. **best code:** the reference's final read-out features through the rank-k map that best preserves its
+     predictions (second-order KL, closed form), k matched — the analogue of the best d-number code;
+  5. **water-filling** (rate–distortion): every token gives up min(gain, θ);
+  6. **largest gains first:** the tokens with the smallest gains give up all of it;
+  7. **frequent first:** tokens whose (previous token, token) pair is rarest in the counts give up all of
+     their gain (ties share evenly).
+- Score: share of the null's squared error removed, where the null is the reference's final loss plus a
+  constant. Ceiling: the same score for the test model's independent run. 95% intervals by resampling the 96
+  sequences (1,000 times, refitting every parameter).
+- Learning time of a token: first reference checkpoint with at least half of its final gain.
+
+**Predictions.**
+- **F1 (main).** Learned first has the highest score for all four test models, and at least 1.5× the best
+  rival's score for 14m, 31m and 70m.
+- **F2 (order, not size of gain).** Tokens with gain above 1 nat in both reference runs, in ten bins of the
+  independent run's gain: within a bin, the third that the reference learned earliest keeps a larger share of
+  its gain than the third it learned latest (share = Σ(unigram − test loss)/Σ(unigram − independent reference
+  loss)), in at least 9 of 10 bins for every test model.
+- **F3 (not one run's quirk).** Learned first computed from the independent 410m trajectory scores within
+  0.05 of the main one for every test model.
+- **F4 (read-out width is not the limit).** At k equal to the test model's width, the best code has a mean
+  loss at least 0.2 nats/token below the test model's, for 14m, 31m and 70m.
+- **F5 (copying is learned early, so it is kept).** Within the same gain bins, tokens whose (previous token,
+  token) pair already occurred earlier in the sequence keep a larger share than other tokens, in at least 8
+  of 10 bins for every test model (a bin with fewer than 30 such tokens counts as a miss).
+- **F6 (nearly all or nothing).** In 14m, the latest-learned third of those tokens keeps less than 30% of its
+  gain and the earliest-learned third more than 70%.
+
+Reported whatever happens: scores with mean absolute error instead of squared error, scores with each rule's
+parameter chosen for least squared error instead of by the mean, retention by Pile domain, and each small
+model's own trajectory (exploratory). If hedging or equal shares comes within 10% of learned first, I will say
+that the timing adds little beyond "small models are less confident", whatever F1 says.
