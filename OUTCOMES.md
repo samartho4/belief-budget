@@ -112,3 +112,21 @@ After seeing the results:
 - The frequency tilt in late training that H5 predicted for 70m and 160m is clear for 14m (-0.177 [-0.217, -0.091]) and
   31m (-0.331 [-0.414, -0.237]), the two smallest models. For 14m the comparison falls on a fast-changing early stretch of the
   410m path.
+
+After a second adversarial review (all checks recomputed by me):
+- One test document is a machine-generated JSON page: 10,647 tokens (11% of the text), 1,497 of the 7,058
+  late tokens, 420 of the 7,401 long-range tokens. Without it, numbers are 1.08x as common among late tokens
+  (not 1.71x); names 3.57x and long-range 3.81x are unchanged.
+- Long-range residual without that page, learned first from the independent 410m run: 14m -0.004 [-0.033,
+  +0.030], 31m +0.036 [+0.006, +0.074], 70m +0.078 [+0.036, +0.122], 160m +0.051 [+0.030, +0.074]
+  (main run: +0.055, +0.085, +0.097, +0.067, all intervals above 0).
+- The shortfall is larger on long-range tokens that appeared earlier in the sequence without the same
+  neighbour (raw residual against other non-copy tokens, independent reference: 31m +0.13, 70m +0.20,
+  160m +0.15) than on new ones (+0.06, +0.10, +0.01).
+- Cost of cutting the context to 64-127 tokens, all tokens with clear gains (no selection): exact repeats
+  14m 0.81 / 410m 0.45; tokens seen earlier with another neighbour 0.09 / 0.19; new tokens 0.03 / 0.10.
+- Knowledge minus skills upper bounds: +0.003, +0.013, +0.021. Largest retention gap by kind: 0.032 (14m,
+  function words), not under 0.03. Other departures from learned first with intervals clear of 0: 160m on exact
+  repeats (+0.051), frequency (14m +0.087, 160m -0.072).
+- The late-training (drift) results move a lot without the JSON page (70m knowledge minus skills +0.052
+  [+0.008, +0.101]); they are not used for any claim.

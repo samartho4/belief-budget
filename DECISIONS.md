@@ -311,3 +311,14 @@ Format: what was open, what I chose, what else I considered, why.
   410m run (it holds for 31m-160m, not for 14m), and the frequency tilt in 14m and 31m.
 - Considered: reporting the 14m long-range result without the independent check (it passed as frozen, but the
   check shows it may be a selection effect).
+
+## D45. Responding to the third-phase review (28 Dec, 19:15)
+- The reviewer found that one machine-generated JSON page (11% of the text) drives the numbers result and half
+  of the long-range result for 31m and 70m, that "exactly as much" overstated a null result, that the copying
+  comparison was not like for like, and that the comparison with the toy processes was unsupported.
+- Chose: verify each point, report the frozen outcomes unchanged, state the long-range result at its size
+  without that page and with the independent reference, replace the copying comparison with one over all
+  tokens, and drop the toy comparison and the drift results from the text.
+- Considered: re-running the frozen analysis without the page as the main result (that would be choosing the
+  analysis after seeing the data); dropping the page from the test set altogether (same problem).
+- Lesson for later tests: pick test text by documents of similar length, or cap each document's share.
