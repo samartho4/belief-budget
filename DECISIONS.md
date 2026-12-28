@@ -216,3 +216,11 @@ Format: what was open, what I chose, what else I considered, why.
   (the original is no longer distributed).
 - Considered: only long documents (biases the domain mix); text written after 2020 (a different distribution
   from training).
+
+## D33. Numerical precision, after the check failed (28 Dec, 13:40)
+- The bfloat16 check I fixed in advance failed badly (0.11-0.35 nats per token), so float32 became the rule.
+  Float32 makes each 410m checkpoint take about 6 minutes, which would stretch the run to about 6 hours.
+- Chose: find where the error comes from (attention in bfloat16) and allow bfloat16 only in the linear layers,
+  only for the expensive 410m runs, each checked against float32 with the same limit.
+- Considered: float16 (no faster than float32 on this CPU); fewer reference checkpoints or fewer sequences
+  (changes frozen choices); bfloat16 everywhere with a looser limit (moving the goalposts after a failed check).

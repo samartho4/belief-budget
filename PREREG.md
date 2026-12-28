@@ -161,3 +161,16 @@ Reported whatever happens: scores with mean absolute error instead of squared er
 parameter chosen for least squared error instead of by the mean, retention by Pile domain, and each small
 model's own trajectory (exploratory). If hedging or equal shares comes within 10% of learned first, I will say
 that the timing adds little beyond "small models are less confident", whatever F1 says.
+
+## Addendum G — 28 Dec, 13:30, technical only, before any reference checkpoint was scored on the test text
+- Plain bfloat16 autocast failed the precision check fixed in `pythia/run_all.py` before any scoring (mean
+  |bfloat16 − float32| per token on 8 separate validation sequences: 0.11 nats for 410m and 0.35 for 14m;
+  limit 0.02). Most of the error comes from attention in bfloat16: with bfloat16 only in the four linear layers
+  of each block ("lin16"; attention, layer norms, residual stream and read-out in float32) the error is 0.012
+  for 410m and 0.020 for 14m (4 sequences).
+- So: the four test models and their independent runs are scored in float32. Each 410m reference run uses lin16
+  if it passes the same check (limit 0.02) on its own final checkpoint, otherwise float32.
+- Seen so far: only the small models' mean losses on the test text (needed to place the extra reference
+  checkpoints): 14m 3.525, 31m 3.141, 70m 2.897, 160m 2.531 nats per token. No rule has been scored.
+- Independent runs found: the second seed of every size (pythia-14m-seed1 ... pythia-410m-seed1).
+- Downloads use plain file requests instead of the Hub's API, which is rate-limited from this network.

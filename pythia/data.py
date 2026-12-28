@@ -9,10 +9,10 @@ import io
 import json
 import sys
 
-import httpx
+import requests
 import numpy as np
 import zstandard
-from huggingface_hub import HfApi, hf_hub_download, hf_hub_url
+from huggingface_hub import hf_hub_download, hf_hub_url
 from tokenizers import Tokenizer
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
@@ -30,37 +30,40 @@ def tokenizer():
 
 
 def locate():
-    api = HfApi()
-    for ds, files in CANDIDATES:
-        try:
-            have = set(api.list_repo_files(ds, repo_type="dataset"))
-        except Exception as e:  # noqa: BLE001
-            print("not available:", ds, type(e).__name__)
-            continue
-        ok = {k: (v if v in have else next((f for f in have if f.endswith(v)), None)) for k, v in files.items()}
-        if all(ok.values()):
+    """Find the held-out files by plain file requests (no Hub API call)."""
+    names = {"val": ["val.jsonl.zst", "val/val.jsonl.zst"], "test": ["test.jsonl.zst", "test/test.jsonl.zst"]}
+    for ds, _ in CANDIDATES:
+        ok = {}
+        for k, cands in names.items():
+            for f in cands:
+                r = requests.head(hf_hub_url(ds, f, repo_type="dataset"), allow_redirects=False, timeout=60)
+                print("  probe", ds, f, r.status_code, flush=True)
+                if r.status_code in (200, 302, 307):
+                    ok[k] = f
+                    break
+        if len(ok) == len(names):
             return ds, ok
-        print("files missing in", ds, ok)
     raise SystemExit("no copy of the Pile validation/test split found")
 
 
 def download_prefix(ds, fname, nbytes):
     """First `nbytes` of a .jsonl.zst file (the rest is never needed)."""
     out = CACHE / "pile" / fname.replace("/", "_")
-    if out.exists() and out.stat().st_size >= min(nbytes, 1):
+    if out.exists():
         return out
     out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_suffix(".part")
     url = hf_hub_url(ds, fname, repo_type="dataset")
-    with httpx.stream("GET", url, headers={"Range": f"bytes=0-{nbytes - 1}"}, follow_redirects=True,
-                      timeout=httpx.Timeout(60.0, read=300.0)) as r:
+    with requests.get(url, headers={"Range": f"bytes=0-{nbytes - 1}"}, stream=True, timeout=(60, 300)) as r:
         r.raise_for_status()
-        with open(out, "wb") as f:
+        with open(tmp, "wb") as f:
             got = 0
-            for chunk in r.iter_raw(1 << 20):
+            for chunk in r.raw.stream(1 << 20, decode_content=False):
                 f.write(chunk)
                 got += len(chunk)
                 if got >= nbytes:
                     break
+    tmp.rename(out)
     return out
 
 

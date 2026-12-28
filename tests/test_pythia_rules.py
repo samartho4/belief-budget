@@ -87,11 +87,11 @@ def test_scorer_loads_old_checkpoint_names(tmp_path):
     sd = {("embed_out.weight" if k == "lm_head.weight" else k): v.contiguous() for k, v in sd.items()}
     save_file(sd, str(tmp_path / "model.safetensors"), metadata={"format": "pt"})
     toks = np.random.default_rng(0).integers(0, 96, (3, 20)).astype(np.int32)
-    loss, feats, W = S.score_dir(tmp_path, toks, bf16=False, want_feat=True, batch=2)
+    loss, feats, W = S.score_dir(tmp_path, toks, mode="fp32", want_feat=True, batch=2)
     with torch.no_grad():
         logits = m(torch.from_numpy(toks.astype(np.int64))).logits[:, :-1]
         ref = torch.nn.functional.cross_entropy(logits.reshape(-1, 96), torch.from_numpy(toks[:, 1:].astype(np.int64)).reshape(-1),
                                                 reduction="none").reshape(3, 19).numpy()
     assert np.allclose(loss, ref, atol=1e-4)
-    loss16, _, _ = S.score_dir(tmp_path, toks, bf16=True, batch=2)
+    loss16, _, _ = S.score_dir(tmp_path, toks, mode="lin16", batch=2)
     assert np.abs(loss16 - ref).max() < 0.1

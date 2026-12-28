@@ -8,8 +8,8 @@ Each checkpoint is downloaded into its own folder, scored, and deleted; the next
 current one is scored. Results: results/pythia/loss/MODEL/SPLIT/stepN.npy, float32, shape (sequences, 1023):
 loss in nats of token t+1 given tokens 0..t.
 
-Matrix multiplies inside the network run in bfloat16 (fp32 accumulation); the final read-out and the
-log-softmax run in float32 (Addendum G records the check of this choice).
+Everything runs in float32, except that the 410m reference runs use mode 'lin16' (bfloat16 in the linear
+layers only) where a check against float32 on separate text passes (Addendum G).
 """
 import argparse
 import json
@@ -33,25 +33,38 @@ def text(split):
     return np.load(RES / "text.npz")[f"{split}_tokens"]
 
 
+def _missing():
+    from huggingface_hub.errors import (EntryNotFoundError, RemoteEntryNotFoundError, RepositoryNotFoundError,
+                                        RevisionNotFoundError)
+    return (EntryNotFoundError, RemoteEntryNotFoundError, RepositoryNotFoundError, RevisionNotFoundError)
+
+
+def _get(name, rev, fname, d, tries=6):
+    """One file from a repo revision, by plain file request (no Hub API call), with retries."""
+    from huggingface_hub import hf_hub_download
+    for attempt in range(tries):
+        try:
+            return hf_hub_download(repo(name), fname, revision=rev, local_dir=str(d))
+        except _missing():
+            raise
+        except Exception as e:  # noqa: BLE001
+            if attempt == tries - 1:
+                raise
+            wait = 30 * (attempt + 1)
+            print(f"  retry {name} {rev} {fname} in {wait}s: {type(e).__name__} {str(e)[:160]}", flush=True)
+            time.sleep(wait)
+
+
 def fetch(name, step):
-    from huggingface_hub import HfApi, snapshot_download
     d = CACHE / "ckpt" / f"{name}_step{step}"
     if (d / "done").exists():
         return d
-    files = HfApi().list_repo_files(repo(name), revision=f"step{step}")
-    weights = [f for f in files if f.endswith(".safetensors")] or [f for f in files if f.endswith(".bin")]
-    if not weights:
-        raise RuntimeError(f"no weights for {name} step{step}: {files}")
-    for attempt in range(4):
-        try:
-            snapshot_download(repo(name), revision=f"step{step}", local_dir=str(d),
-                              allow_patterns=["config.json"] + weights)
-            break
-        except Exception as e:  # noqa: BLE001
-            if attempt == 3:
-                raise
-            print(f"  download retry {name} step{step}: {type(e).__name__} {e}", flush=True)
-            time.sleep(20 * (attempt + 1))
+    rev = f"step{step}"
+    _get(name, rev, "config.json", d)
+    try:
+        _get(name, rev, "model.safetensors", d)
+    except _missing():
+        _get(name, rev, "pytorch_model.bin", d)
     (d / "done").touch()
     return d
 
@@ -85,21 +98,48 @@ def check_weights(path, model, info):
         raise RuntimeError("read-out tied to the input embedding")
 
 
+class Bf16Linear(torch.nn.Module):
+    """A linear layer whose matrix multiply runs in bfloat16; bias, input and output stay float32."""
+
+    def __init__(self, lin):
+        super().__init__()
+        self.w = lin.weight.detach().bfloat16()
+        self.b = None if lin.bias is None else lin.bias.detach().float()
+
+    def forward(self, x):
+        y = torch.nn.functional.linear(x.bfloat16(), self.w).float()
+        return y if self.b is None else y + self.b
+
+
+def lin16(model):
+    """Mode 'lin16': bfloat16 only in the four linear layers of each block. Attention scores, softmax, rotary
+    embeddings, layer norms, the residual stream and the read-out stay float32 (Addendum G)."""
+    for L in model.gpt_neox.layers:
+        L.mlp.dense_h_to_4h = Bf16Linear(L.mlp.dense_h_to_4h)
+        L.mlp.dense_4h_to_h = Bf16Linear(L.mlp.dense_4h_to_h)
+        L.attention.query_key_value = Bf16Linear(L.attention.query_key_value)
+        L.attention.dense = Bf16Linear(L.attention.dense)
+    return model
+
+
 @torch.no_grad()
-def score_dir(path, tokens, bf16=True, want_feat=False, batch=4):
+def score_dir(path, tokens, mode="fp32", want_feat=False, batch=4):
     from transformers import GPTNeoXForCausalLM
     model, info = GPTNeoXForCausalLM.from_pretrained(str(path), dtype=torch.float32, output_loading_info=True)
     model.eval()
     W = model.get_output_embeddings().weight.detach().float()
     check_weights(path, model, info)
+    if mode == "lin16":
+        lin16(model)
+    elif mode != "fp32":
+        raise ValueError(mode)
     S, L = tokens.shape
     d = W.shape[1]
     out = np.empty((S, L - 1), np.float32)
     feats = np.empty((S, L - 1, d), np.float16) if want_feat else None
     for s0 in range(0, S, batch):
         ids = torch.from_numpy(tokens[s0:s0 + batch].astype(np.int64))
-        with torch.autocast("cpu", dtype=torch.bfloat16, enabled=bf16):
-            h = model.gpt_neox(input_ids=ids).last_hidden_state
+        h = model.gpt_neox(input_ids=ids).last_hidden_state
         h = h.float()[:, :-1].reshape(-1, d)
         tgt = ids[:, 1:].reshape(-1)
         res = []
@@ -113,7 +153,7 @@ def score_dir(path, tokens, bf16=True, want_feat=False, batch=4):
     return out, feats, W.numpy()
 
 
-def run(name, split, steps, feat=False, bf16=True):
+def run(name, split, steps, feat=False, mode="fp32"):
     """Score several checkpoints of one model, downloading the next while scoring the current."""
     toks = text(split)
     todo = [s for s in steps if not loss_path(name, split, s).exists()
@@ -141,7 +181,7 @@ def run(name, split, steps, feat=False, bf16=True):
             continue
         t0 = time.time()
         want = feat and step == FINAL
-        loss, feats, W = score_dir(path, toks, bf16=bf16, want_feat=want)
+        loss, feats, W = score_dir(path, toks, mode=mode, want_feat=want)
         p = loss_path(name, split, step)
         p.parent.mkdir(parents=True, exist_ok=True)
         np.save(p, loss)
@@ -150,26 +190,27 @@ def run(name, split, steps, feat=False, bf16=True):
             if not unembed_path(name, step).exists():
                 np.save(unembed_path(name, step), W)
         shutil.rmtree(path, ignore_errors=True)
-        print(f"{name} {split} step{step}: mean loss {loss.mean():.4f} ({time.time() - t0:.0f}s)", flush=True)
+        print(f"{name} {split} step{step} [{mode}]: mean loss {loss.mean():.4f} ({time.time() - t0:.0f}s)", flush=True)
 
 
 def precision(name, step=FINAL, split="check"):
-    """Technical check (Addendum G): the same checkpoint scored in float32 and in bfloat16."""
+    """Technical check (Addendum G): the same checkpoint scored in float32 and in mode 'lin16'."""
     toks = text(split)
     path = fetch(name, step)
     t0 = time.time()
-    a, _, _ = score_dir(path, toks, bf16=False)
+    a, _, _ = score_dir(path, toks, mode="fp32")
     t1 = time.time()
-    b, _, _ = score_dir(path, toks, bf16=True)
+    b, _, _ = score_dir(path, toks, mode="lin16")
     t2 = time.time()
     shutil.rmtree(path, ignore_errors=True)
     d = np.abs(b.astype(np.float64) - a)
-    res = dict(model=name, step=step, tokens=int(d.size), mean_fp32=float(a.mean()), mean_bf16=float(b.mean()),
-               mean_abs_diff=float(d.mean()), p99_abs_diff=float(np.percentile(d, 99)), max_abs_diff=float(d.max()),
-               sd_loss=float(a.std()), seconds_fp32=round(t1 - t0, 1), seconds_bf16=round(t2 - t1, 1))
+    res = dict(model=name, step=step, mode="lin16", tokens=int(d.size), mean_fp32=float(a.mean()),
+               mean_lin16=float(b.mean()), mean_abs_diff=float(d.mean()), p99_abs_diff=float(np.percentile(d, 99)),
+               max_abs_diff=float(d.max()), sd_loss=float(a.std()), seconds_fp32=round(t1 - t0, 1),
+               seconds_lin16=round(t2 - t1, 1))
     out = RES / "precision.json"
     old = json.loads(out.read_text()) if out.exists() else {}
-    old[f"{name}_step{step}"] = res
+    old[f"{name}_step{step}_lin16"] = res
     out.write_text(json.dumps(old, indent=1))
     print(json.dumps(res), flush=True)
     return res
@@ -189,7 +230,7 @@ def bracket(m, target):
     return None
 
 
-def refine(name, split, targets, max_gap=1000, bf16=True):
+def refine(name, split, targets, max_gap=1000, mode="fp32"):
     """Score extra checkpoints until every target mean is bracketed by neighbouring available steps."""
     avail = available_steps()
     while True:
@@ -206,34 +247,31 @@ def refine(name, split, targets, max_gap=1000, bf16=True):
                 extra.add(inside[len(inside) // 2])
         if not extra:
             return m
-        run(name, split, sorted(extra), bf16=bf16)
+        run(name, split, sorted(extra), mode=mode)
 
 
 def discover():
-    from huggingface_hub import HfApi
-    api = HfApi()
-    names = sorted(m.id.split("/")[1] for m in api.list_models(author="EleutherAI", search="pythia", limit=2000))
-    sizes = ["14m", "31m", "70m", "160m", "410m", "1b"]
-    info = {"models": names, "indep": {}, "steps": {}}
+    """Which independent training runs exist (with checkpoints), using plain file requests only."""
+    sizes = ["14m", "31m", "70m", "160m", "410m"]
+    info = {"indep": {}, "checked": {}}
     for s in sizes:
         base = f"pythia-{s}"
         for cand in [f"{base}-seed1", f"{base}-data-seed1", f"{base}-weight-seed1", f"{base}-deduped"]:
-            if cand in names:
+            ok = True
+            for rev in ["step143000", "step1000"]:
+                try:
+                    _get(cand, rev, "config.json", CACHE / "probe" / cand / rev)
+                    info["checked"][f"{cand}@{rev}"] = "ok"
+                except _missing() as e:
+                    info["checked"][f"{cand}@{rev}"] = type(e).__name__
+                    ok = False
+                    break
+            if ok:
                 info["indep"][base] = cand
                 break
-    for nm in [f"pythia-{s}" for s in sizes] + sorted(set(info["indep"].values())):
-        if nm not in names:
-            continue
-        try:
-            refs = api.list_repo_refs(repo(nm))
-            steps = sorted(int(b.name[4:]) for b in refs.branches if b.name.startswith("step") and b.name[4:].isdigit())
-            info["steps"][nm] = [len(steps), steps[:3], steps[-3:]]
-        except Exception as e:  # noqa: BLE001
-            info["steps"][nm] = str(e)
     RES.mkdir(parents=True, exist_ok=True)
     (RES / "runs.json").write_text(json.dumps(info, indent=1))
-    print(json.dumps({k: v for k, v in info.items() if k != "models"}, indent=1))
-    print(len(names), "pythia repos;", [n for n in names if "seed" in n][:40])
+    print(json.dumps(info, indent=1))
 
 
 if __name__ == "__main__":
@@ -244,11 +282,11 @@ if __name__ == "__main__":
     ap.add_argument("steps", nargs="*", type=int)
     ap.add_argument("--targets", nargs="*", type=float)
     ap.add_argument("--feat", action="store_true")
-    ap.add_argument("--fp32", action="store_true")
+    ap.add_argument("--mode", default="fp32", choices=["fp32", "lin16"])
     a = ap.parse_args()
     if a.cmd == "discover":
         discover()
     elif a.cmd == "run":
-        run(a.model, a.split, a.steps, feat=a.feat, bf16=not a.fp32)
+        run(a.model, a.split, a.steps, feat=a.feat, mode=a.mode)
     else:
         print(json.dumps(refine(a.model, a.split, a.targets), indent=1))

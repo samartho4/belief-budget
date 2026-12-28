@@ -21,8 +21,10 @@ import score as S  # noqa: E402
 from common import (COARSE_GRID, FINAL, OWN_GRID, REF, REF_GRID, RES, TEST_MODELS, loss_path, runs)  # noqa: E402
 
 LOG = RES / "log.txt"
-# Fixed before any checkpoint was scored: if bfloat16 changes per-token losses by more than this on average,
-# everything is scored in float32 instead.
+# Fixed before any checkpoint was scored: a reduced-precision mode is used only if it changes per-token losses by
+# at most this much on average (on separate text). Plain bfloat16 autocast failed this check (0.11-0.35 nats),
+# so only mode 'lin16' (bfloat16 in the linear layers, all else float32) is tried, and only for the 410m runs,
+# where it saves the most time. Everything else is scored in float32.
 MAX_MEAN_ABS_DIFF = 0.02
 
 
@@ -52,33 +54,35 @@ def stage_discover():
 
 def stage_precision():
     p = RES / "precision.json"
-    have = json.loads(p.read_text()) if p.exists() else {}
-    for name in [REF, TEST_MODELS[0]]:
-        if f"{name}_step{FINAL}" not in have:
+    names = [REF] + ([runs()["indep"][REF]] if REF in runs().get("indep", {}) else [])
+    modes = {}
+    for name in names:
+        have = json.loads(p.read_text()) if p.exists() else {}
+        key = f"{name}_step{FINAL}_lin16"
+        if key not in have:
             S.precision(name, FINAL)
-    have = json.loads(p.read_text())
-    worst = max(v["mean_abs_diff"] for v in have.values())
-    bf16 = worst <= MAX_MEAN_ABS_DIFF
-    log(f"precision check: worst mean |bf16 - fp32| = {worst:.4f} nats -> {'bfloat16' if bf16 else 'float32'}")
-    (RES / "precision_choice.json").write_text(json.dumps({"bf16": bf16, "worst_mean_abs_diff": worst}))
-    return bf16
+            have = json.loads(p.read_text())
+        diff = have[key]["mean_abs_diff"]
+        modes[name] = "lin16" if diff <= MAX_MEAN_ABS_DIFF else "fp32"
+        log(f"precision check {name}: mean |lin16 - fp32| = {diff:.4f} nats -> {modes[name]}")
+    (RES / "precision_choice.json").write_text(json.dumps({"modes": modes, "threshold": MAX_MEAN_ABS_DIFF}))
 
 
-def bf16():
+def mode(name):
     p = RES / "precision_choice.json"
-    return json.loads(p.read_text())["bf16"] if p.exists() else True
+    return json.loads(p.read_text()).get("modes", {}).get(name, "fp32") if p.exists() else "fp32"
 
 
 def stage_small_finals():
     for m in TEST_MODELS:
-        S.run(m, "test", [FINAL], bf16=bf16())
+        S.run(m, "test", [FINAL], mode=mode(m))
     log("small models' final losses: " + json.dumps({m: round(S.means(m, "test", [FINAL])[FINAL], 4) for m in TEST_MODELS}))
 
 
 def stage_reference():
-    S.run(REF, "fit", [FINAL], feat=True, bf16=bf16())
-    S.run(REF, "test", REF_GRID, feat=True, bf16=bf16())
-    S.refine(REF, "test", targets(), bf16=bf16())
+    S.run(REF, "fit", [FINAL], feat=True, mode=mode(REF))
+    S.run(REF, "test", REF_GRID, feat=True, mode=mode(REF))
+    S.refine(REF, "test", targets(), mode=mode(REF))
     log(f"reference trajectory: {len(S.scored_steps(REF, 'test'))} checkpoints")
 
 
@@ -99,16 +103,16 @@ def stage_independent():
     ind = runs().get("indep", {})
     for m in TEST_MODELS:
         if m in ind:
-            S.run(ind[m], "test", [FINAL], bf16=bf16())
+            S.run(ind[m], "test", [FINAL], mode=mode(ind[m]))
     if REF in ind:
-        S.run(ind[REF], "test", COARSE_GRID, bf16=bf16())
-        S.refine(ind[REF], "test", targets(), bf16=bf16())
+        S.run(ind[REF], "test", COARSE_GRID, mode=mode(ind[REF]))
+        S.refine(ind[REF], "test", targets(), mode=mode(ind[REF]))
     log("independent runs scored")
 
 
 def stage_own():
     for m in TEST_MODELS:
-        S.run(m, "test", OWN_GRID, bf16=bf16())
+        S.run(m, "test", OWN_GRID, mode=mode(m))
     log("own trajectories scored")
 
 
