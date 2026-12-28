@@ -376,3 +376,20 @@ Format: what was open, what I chose, what else I considered, why.
 - Hugging Face now warns that anonymous downloads from this machine are near a quota, after which they are
   throttled or blocked. Chose: score full and short context from one download, check weights with range
   requests, prefer the 14m and 31m where they answer the question, and not work around the quota.
+
+## D54. The weight-seed 1 run (after seeing Addendum K's results)
+- It ends far worse than the other 160m runs because of a late slump (in line at step 100,000, 0.10 nats worse at
+  the end), and it is over-represented among same-start pairs, so the frozen estimate came out negative.
+- Chose: report the frozen K1 as it came out, label it as passing for a poor reason, and add the comparison with
+  that run left out (written into `phase6.py`, marked as added afterwards), scoring one extra checkpoint of it
+  (step 100,000) to see when it went wrong.
+- Considered: weighting pairs so each run counts equally (still lets one bad run move everything); replacing it
+  with weight-seed 2 (a fresh choice made after seeing the data); dropping it silently.
+
+## D55. Reading the start and clock tests (28 Dec, 21:15)
+- K2 failed narrowly: a shared start is still visible at step 2,000 (0.76, not 0.8) and fades by about step
+  8,000. L1 failed on one of seven values, at the 160m's late slump. Everything else held: no lasting mark of the
+  start, one clock for all sizes and for same-start runs, a fast part made in the last 1,000 steps.
+- Chose: report the pattern as "runs forget where they started within a few thousand steps, and their quirks are
+  rewritten on a learning-rate clock", with the two misses stated where they occur.
+- Considered: re-fitting the clock without the slumping 160m points (would hide the one miss).

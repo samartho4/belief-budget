@@ -199,3 +199,29 @@ After seeing the results:
 - The one miss, the 160m at step 100,000, falls where both 160m runs get worse (mean loss 2.502 to 2.531 and
   2.474 to 2.502 between step 100,000 and the end): that late slump rewrites more of the difference than the
   clock allows, and is also when the 160m's systematic departure grows most (Addendum I).
+
+# Does the starting point leave a lasting mark? (Addendum K)
+
+Numbers from `pythia/phase6.py` (`results/pythia/outcomes_k.json`). Disagreement = half the variance over tokens
+of the difference of two runs' per-token losses; 95% intervals from resampling documents.
+
+| Prediction | Outcome | Numbers |
+| --- | --- | --- |
+| K1 lasting share of the start below 0.10, upper end below 0.20 | pass | -0.142 [-0.367, +0.051]; same-start pairs 0.484, other-start pairs 0.424 |
+| K2 at step 2,000, same-start pair disagrees at least 0.8 times as much as other-start pair | **fail** | 0.758 [0.743, 0.773] |
+| K3 persistence at step 32,000 within 0.15 between the two pairs | pass | same start 0.149, other start 0.185 |
+| L2 (Addendum L) same-start pair on the frozen curve within 0.10 | pass | 0.040 / 0.083, 0.149 / 0.177, 0.328 / 0.401 at steps 8k, 32k, 64k |
+
+Also reported:
+- The shared start fades over the first few thousand steps: the same-start pair disagrees 0.11, 0.54, 0.76, 0.89,
+  0.94 and 0.93 times as much as the other-start pair at steps 128, 512, 2,000, 8,000, 32,000 and 64,000.
+- Without document 37: -0.163. Over all tokens: -0.009.
+
+After seeing the results:
+- K1 passes for a poor reason. Weight-seed 1 ends 0.07 nats per token worse than the other five runs (on the
+  scored tokens), disagrees with each of them about twice as much (0.52-0.84 against 0.30-0.37), and sits in 3 of
+  the 6 same-start pairs but only 2 of the 9 other-start pairs, which makes the estimate negative. At step 100,000
+  it is in line with the others (2.485 nats on all tokens, original 2.502); by the end it is 0.10 worse (2.585), a
+  late slump three times the original's.
+- With every pair that involves it left out: lasting share 0.014 [-0.025, +0.046] (same-start 0.315 over 3 pairs,
+  other-start 0.320 over 7). Runs that share a start end up disagreeing as much as runs that do not.

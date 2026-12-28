@@ -1,0 +1,108 @@
+{
+ "L1": {
+  "pythia-160m@8000": {
+   "observed": 0.059557440026079767,
+   "predicted": 0.08331079269818914,
+   "pass": true
+  },
+  "pythia-160m@16000": {
+   "observed": 0.11054989578315946,
+   "predicted": 0.10802729444096215,
+   "pass": true
+  },
+  "pythia-160m@32000": {
+   "observed": 0.18453232878627612,
+   "predicted": 0.1774342780224898,
+   "pass": true
+  },
+  "pythia-160m@64000": {
+   "observed": 0.32725168636186436,
+   "predicted": 0.40145034486908243,
+   "pass": true
+  },
+  "pythia-160m@100000": {
+   "observed": 0.5177283452359507,
+   "predicted": 0.6886373092683313,
+   "pass": false
+  },
+  "pythia-70m@64000": {
+   "observed": 0.3548404900897065,
+   "predicted": 0.40145034486908243,
+   "pass": true
+  },
+  "pythia-70m@100000": {
+   "observed": 0.6072812455554432,
+   "predicted": 0.6886373092683313,
+   "pass": true
+  }
+ },
+ "L2": {
+  "same-start@8000": {
+   "observed": 0.03960116934899806,
+   "predicted": 0.08331079269818914,
+   "pass": true
+  },
+  "same-start@32000": {
+   "observed": 0.14914452964461244,
+   "predicted": 0.1774342780224898,
+   "pass": true
+  },
+  "same-start@64000": {
+   "observed": 0.32775447512445116,
+   "predicted": 0.40145034486908243,
+   "pass": true
+  }
+ },
+ "M1": {
+  "pythia-14m": {
+   "observed": 0.8606457164687715,
+   "pass": true
+  },
+  "pythia-31m": {
+   "observed": 0.8083715495659399,
+   "pass": true
+  }
+ },
+ "M2": {
+  "pythia-14m@120000": {
+   "observed": 0.8220438212179949,
+   "predicted": 0.7949104291408463,
+   "pass": true
+  },
+  "pythia-14m@133000": {
+   "observed": 0.8506841915005993,
+   "predicted": 0.8408227793820022,
+   "pass": true
+  },
+  "pythia-31m@120000": {
+   "observed": 0.7397195262873247,
+   "predicted": 0.7949104291408463,
+   "pass": true
+  },
+  "pythia-31m@133000": {
+   "observed": 0.7645070180721898,
+   "predicted": 0.8408227793820022,
+   "pass": true
+  }
+ },
+ "checks": {
+  "L1": false,
+  "L2": true,
+  "M1": true,
+  "M2": true
+ },
+ "refit": {
+  "lr_weighted": {
+   "rms": 0.04492921684009185,
+   "A": 0.8300000000000001,
+   "k": 3.2919799498746864e-05,
+   "n": 47
+  },
+  "steps": {
+   "rms": 0.08453754276515298,
+   "A": 0.9299999999999999,
+   "k": 1.4466165413533834e-05,
+   "n": 47
+  }
+ }
+}

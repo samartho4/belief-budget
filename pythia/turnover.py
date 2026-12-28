@@ -123,21 +123,33 @@ def figure(P, K):
     top.set_xlabel("training step", fontsize=9)
     top.tick_params(labelsize=8)
     a1.legend(frameon=False, fontsize=8, loc="upper left", ncol=2)
+    a1.scatter([1.0], [1.0], s=26, color="#3a3a3a", zorder=5)
+    a1.annotate("the end", (1.0, 1.0), xytext=(-8, -2), textcoords="offset points", ha="right", va="center",
+                fontsize=8, color="#3a3a3a")
     if K is not None:
         a2 = axes[1]
-        e = K["estimate"]
-        from phase6 import PAIR_SAME
-        same = [v for k, v in e["pairs"].items() if tuple(k.split("|")) in PAIR_SAME]
-        diff = [v for k, v in e["pairs"].items() if tuple(k.split("|")) not in PAIR_SAME]
-        for x, vals, col in [(0, same, "#f47230"), (1, diff, "#257de0")]:
-            a2.scatter(x + np.linspace(-0.13, 0.13, len(vals)), vals, s=34, color=col, edgecolor="white",
-                       linewidth=1, zorder=3)
-            a2.hlines(np.mean(vals), x - 0.27, x + 0.27, color=col, linewidth=2, zorder=4)
-        a2.set_xticks([0, 1], ["same start,\nother data order", "other start,\nother data order"])
-        a2.set_xlim(-0.6, 1.6)
-        a2.set_ylim(0, max(same + diff) * 1.18)
-        a2.set_ylabel("disagreement at the end (nats²)")
-        a2.set_title("160m pairs: does sharing a start help?", loc="left", fontsize=10)
+        e, c = K["estimate"], K["ci"]
+        st = sorted(int(s) for s in e["ratio"])
+        r = [e["ratio"][str(s)] for s in st]
+        lo = [c["ratio"][str(s)][0] for s in st]
+        hi = [c["ratio"][str(s)][1] for s in st]
+        a2.fill_between(st, lo, hi, color="#f7d9ca", linewidth=0, zorder=1)
+        a2.plot(st, r, color="#f47230", linewidth=1.8, marker="s", markersize=4.5, zorder=3,
+                label="original vs data-seed 1,\nover original vs seed 1")
+        w = K["robustness"].get("without_weight_seed1")
+        if w:
+            v = 1 - w["lasting_share"]
+            a2.errorbar([FINAL], [v], yerr=[[v - (1 - w["ci"][1])], [(1 - w["ci"][0]) - v]], fmt="o", color="#3a3a3a",
+                        markersize=5, capsize=3, zorder=4, label="all 160m pairs at the end\n(weight-seed 1 left out)")
+        a2.axhline(1, color="#9a9a9a", linewidth=1, linestyle=(0, (4, 3)), zorder=0)
+        a2.set_xscale("log")
+        a2.set_ylim(0, 1.15)
+        a2.set_xlabel("training step")
+        a2.set_ylabel("same-start / other-start disagreement")
+        a2.set_title("A shared start is forgotten early", loc="left", fontsize=10)
+        a2.legend(frameon=False, fontsize=8, loc="lower right")
+        a2.minorticks_off()
+        a2.set_xticks([100, 1000, 10000, 100000], ["100", "1k", "10k", "100k"])
     fig.tight_layout()
     FIG.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG / "pythia_turnover.png", dpi=200)
