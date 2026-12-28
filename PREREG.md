@@ -352,3 +352,27 @@ weight-seed 2 over that of original vs seed 1 at the same step (tokens as in Add
 - **O2.** At step 128 the ratio is below 0.05: with the same start and data, runs are nearly the same early on.
 - **O3.** By step 8,000 the ratio is at least 0.6: most of the eventual disagreement exists without any
   difference in data.
+
+## Addendum P — 29 Dec, 03:20, in the toy processes, does the recipe decide which belief a too-small model keeps?
+Why: in Pythia, runs that share their start and data order end up nearly as different, token by token, as
+unrelated runs. In the toy processes, a model with a one-dimensional stream must keep one of two beliefs
+(experiment E5, the contest). Is that choice decided by the recipe, and by which part of it?
+
+Seen before writing this: the E5 results already on file (seeds 600-611). In the hard contest each seed keeps the
+same belief at almost every value ratio r from 0.85 to 3, although r changes the data the model sees. One check
+run (seed 600, hard, r = 1) reproduced its E5 result exactly, twice.
+
+**Set-up (`experiments/instability.py`, committed with this addendum).** Hard contest at r = 1 and r = 2, plain
+contest at r = 1; seeds 600-623. For each seed: the base run; the same run with the least significant bit of one
+starting weight flipped (a relative change of about 1e-7); the same starting weights with another data stream;
+other starting weights with the same data stream; and, for four seeds, the base run again. A run keeps a belief
+if its retention is above 0.5. Agreement = share of seeds where a variant keeps the same belief as the base run;
+chance = the agreement expected from the base runs' split alone.
+
+**Predictions (hard contest).**
+- **P1 (the data does not decide).** With another data stream, the same belief is kept in at least 80% of seeds
+  (both r pooled).
+- **P2 (one bit does not decide).** With one bit flipped, the same belief is kept in at least 90% of seeds.
+- **P3 (the start decides).** With other starting weights, agreement is within 0.15 of chance, at both r.
+- **P4.** Replays are bit-for-bit identical.
+The plain contest is reported without predictions.
