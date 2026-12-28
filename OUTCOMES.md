@@ -131,6 +131,27 @@ After a second adversarial review (all checks recomputed by me):
 - The late-training (drift) results move a lot without the JSON page (70m knowledge minus skills +0.052
   [+0.008, +0.101]); they are not used for any claim.
 
+# Where small models leave the universal path (Addendum I)
+
+Numbers from `pythia/phase4.py` (`results/pythia/outcomes_i.json`). Shares are of the baseline's error (the 410m
+final loss plus a constant); each small run is compared with its own independent 410m path; 95% intervals from
+resampling documents.
+
+| Prediction | Outcome | Numbers |
+| --- | --- | --- |
+| I1 systematic departure real and 5-30% of the baseline's error (31m, 70m) | pass | 31m 0.098 [0.059, 0.148]; 70m 0.134 [0.067, 0.226] |
+| I2 shared across sizes, at least half the within-size agreement (31m x 70m, 70m x 160m) | **fail** | 31m x 70m 0.219 [0.127, 0.324] against 0.30 within (pass); 70m x 160m 0.065 [0.052, 0.075] against 0.16 (fail) |
+| I3 systematic variance at the end at least twice that at step 4,000 (31m, 70m, 160m) | **2 of 3** | 31m 0.280 to 0.321 (fail); 70m 0.138 to 0.292 (pass); 160m 0.024 to 0.112 (pass) |
+| I4 dimension demand predicts the departure (31m, 70m, 160m) | **1 of 3** | 31m +0.008 [-0.009, +0.022]; 70m +0.019 [-0.009, +0.044]; 160m +0.033 [+0.016, +0.063] |
+| I5 frequent tokens depart downwards (replication; 31m, 70m, 160m) | **fail** | upper ends +0.025, +0.026, +0.010 |
+
+Also reported:
+- Split of the baseline's error at the end (path / systematic / run noise): 14m 0.745 / 0.075 / 0.180; 31m 0.669 /
+  0.098 / 0.233; 70m 0.553 / 0.134 / 0.313; 160m 0.375 / 0.098 / 0.526. The two runs' residuals correlate 0.29,
+  0.30, 0.30 and 0.16.
+- The systematic share is flat through training for 14m (0.07-0.08 from step 4,000), and grows for 70m (0.044 at
+  step 4,000 to 0.134) and 160m (0.011 to 0.098, half of it after step 100,000).
+
 # Do training runs remember what they learned early? (Addendum J)
 
 Numbers from `pythia/phase5.py` (`results/pythia/outcomes_j.json`). Persistence = correlation over tokens between
@@ -154,3 +175,26 @@ After seeing the results (exploratory):
 - It is carried by content tokens: per token, names 0.94 / 0.89 / 0.48 (14m / 31m / 410m), word pieces
   1.19 / 0.90 / 0.33, other words 0.73 / 0.63 / 0.38, against function words 0.28 / 0.24 / 0.12 and copies
   0.33 / 0.24 / 0.08. All kinds turn over at about the same rate.
+
+# One turnover clock, and a fast part (Addenda L and M)
+
+Numbers from `pythia/turnover.py` (`results/pythia/outcomes_lm.json`). Curve frozen in Addendum L:
+persistence = 0.870 exp(-3.29e-5 x), x = learning-rate-weighted steps still to come.
+
+| Prediction | Outcome | Numbers (observed / predicted) |
+| --- | --- | --- |
+| L1 160m and late 70m values within 0.10 of the curve | **fail (6 of 7)** | 160m 0.060 / 0.083, 0.111 / 0.108, 0.185 / 0.177, 0.327 / 0.401, **0.518 / 0.689** (steps 8k-100k); 70m 0.355 / 0.401, 0.607 / 0.689 (64k, 100k) |
+| M1 persistence one thousand steps before the end below 0.95 (14m, 31m) | pass | 14m 0.861; 31m 0.808 |
+| M2 values at 120,000 and 133,000 within 0.10 of the curve (14m, 31m) | pass | 14m 0.822 / 0.795, 0.851 / 0.841; 31m 0.740 / 0.795, 0.765 / 0.841 |
+
+Also reported:
+- Between steps 120,000 and 142,000 the persistence barely moves (14m 0.82 to 0.86, 31m 0.74 to 0.81) and then
+  jumps to 1 at the end: 14% (14m) and 19% (31m) of the final disagreement is made in the last 1,000 steps.
+  Averaging each run's per-token losses over its last four checkpoints lowers the disagreement by 11% (14m) and
+  13% (31m).
+- Refitted on all 47 values: learning-rate-weighted clock rms error 0.045; plain steps 0.085. Plain steps would
+  have put persistence at step 120,000 near 0.5.
+
+After seeing the results:
+- The one miss, the 160m at step 100,000, falls where the original 160m run gets worse (mean loss 2.502 at step
+  100,000, 2.531 at the end): a slump in one run rewrites more of the difference than the clock allows.
