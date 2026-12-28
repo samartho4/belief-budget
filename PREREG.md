@@ -301,3 +301,16 @@ form in plain steps fits a little worse (rms 0.058).
   0.401 at 64,000.
 - Not a prediction: whether plain steps or learning-rate-weighted steps predict the new values better is
   reported, but the two curves differ by at most 0.07 here, so this test cannot settle it.
+
+## Addendum M — 28 Dec, 20:01, is part of the disagreement made in the last few steps? Written before scoring them
+The curve of Addendum L levels off at 0.87, not 1: read literally, 13% of the end-of-training disagreement
+between two runs would be made in the very last steps. A pure slow clock (the same curve forced through 1)
+puts 0.997 at one thousand steps before the end. Scoring the 14m and 31m runs (both seeds) at steps 120,000,
+133,000, 138,000, 141,000 and 142,000 settles which (`pythia/phase5.py` computes persistence as before).
+
+**Predictions.**
+- **M1 (a fast part).** For both 14m and 31m, persistence at step 142,000 is below 0.95.
+- **M2 (the slow part follows the curve).** For both, persistence at 120,000 and 133,000 is within 0.10 of the
+  curve (0.795 and 0.841).
+- Reported, not predicted: how much averaging each run's per-token losses over its last four checkpoints
+  lowers the disagreement between the two runs.
