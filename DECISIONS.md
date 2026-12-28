@@ -322,3 +322,57 @@ Format: what was open, what I chose, what else I considered, why.
 - Considered: re-running the frozen analysis without the page as the main result (that would be choosing the
   analysis after seeing the data); dropping the page from the test set altogether (same problem).
 - Lesson for later tests: pick test text by documents of similar length, or cap each document's share.
+
+## D46. Splitting departures into systematic part and run noise (Addendum I)
+- Chose: compare each small run with its own, independent 410m path (original with original, seed 1 with
+  seed 1), so the path's own checkpoint noise is independent between the two; the covariance of the two runs'
+  residuals is then the systematic part.
+- Considered: both runs against the same path (the path's noise would count as systematic); averaging the two
+  runs first (mixes the parts).
+
+## D47. Testing lock-in in real language models (Addendum J)
+- Chose: persistence = correlation over tokens between the run-to-run difference at step t and at the end,
+  means removed; also reported with each run's position on the 410m path removed, and with the part that is
+  linear in token difficulty removed (one run being more confident overall).
+- Considered: each run's own autocorrelation over time (dominated by learning that both runs share); comparing
+  absolute losses (dominated by the path).
+- Pass marks (0.3 at step 4,000; at least half the step-64,000 value): set to separate early lock-in from late
+  formation.
+
+## D48. Reading the lock-in test (28 Dec, 20:05)
+- All three predictions failed. Persistence at step 4,000 is 0.04-0.06 for every size; the run-to-run
+  difference forms steadily through training while its size stays roughly constant.
+- Chose: report it as a clean failure of the toy study's lock-in in real language models, then ask whether the
+  start matters at all (K) and what shape the turnover has (L, M), each frozen before scoring.
+- Considered: stopping at the failure (leaves the obvious next question open).
+
+## D49. The late-training slump of the 70m and 160m (exploratory, original runs only)
+- Chose: score the same checkpoints with short context (64-127 tokens) to split the rise into use of distant
+  text and the rest; one download now serves both scorings.
+- Considered: position in the window (done: nearly flat, not decisive); frequency bands (done: rare tokens rise
+  most); last-layer anisotropy as in Godey et al. (2024) (not needed for the first question).
+
+## D50. Which 160m runs share a start (Addendum K)
+- Chose: check the PolyPythias decoupled runs by hashing the first 4 KB of the first six weight blocks, read with
+  HTTP range requests, at steps 0, 1 and 2. Weight-seed 1 counts as a same-start run: it was reset to the
+  original's weights before its first update (also reported in arXiv 2610.30884).
+- Considered: trusting the model cards (wrong for the weight-seed runs); downloading whole step-0 files (650 MB
+  for one comparison); leaving the weight-seed runs out.
+
+## D51. Pass marks for the start test
+- K1: lasting share below 0.10 with the interval's upper end below 0.20. Persistence from step 4,000 is about
+  0.05, so a large lasting mark of the start would have to appear only later; the interval rule stops a noisy
+  estimate from passing. K2: ratio at least 0.8 at step 2,000. K3: within 0.15 at step 32,000.
+- Considered: one pair only (original vs data-seed 1), which would be exposed to the original's late slump.
+
+## D52. One turnover clock for all sizes (Addenda L and M)
+- Chose: fit persistence = A·exp(−k·x) on every value already seen, with x = learning-rate-weighted steps still
+  to come, and predict each unseen value within 0.10 (160m, the late 70m points, the same-start pair). Then test
+  the curve's level-off below 1 with dense late checkpoints of the cheap 14m and 31m runs.
+- Considered: plain steps as the clock (fits a little worse; the two differ too little on the new points to be
+  told apart); two exponentials (too many parameters for the points).
+
+## D53. Download economy
+- Hugging Face now warns that anonymous downloads from this machine are near a quota, after which they are
+  throttled or blocked. Chose: score full and short context from one download, check weights with range
+  requests, prefer the 14m and 31m where they answer the question, and not work around the quota.
