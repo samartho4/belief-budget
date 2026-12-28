@@ -87,3 +87,16 @@ unequal pairs do not share, that a head start could teach *any* model to ignore 
 - **C3 (layers as filters).** 12 new seeds, 1-3 layers, memory ratios 3.4 and 6.8, with ordinary attention and with
   attention that depends on position only. If extra layers act as extra filters, deeper models beat the
   one-filter limit in both versions; if only content-dependent attention does it, they do so only in the first.
+
+## Addendum D — 28 Dec, 06:35, after the first head-start runs of Addendum C, before running these
+- **C1 has failed:** with a 2,000-step head start, equal-memory pairs do not share either (0 of the first 16 runs;
+  I had predicted at least 75%). A belief that is learned first locks the stream whatever its memory. So the
+  dependence on memory in H4 could be a side effect of one belief being learned earlier than the other.
+- **D1 (start from sharing).** Train a width-1 model on the equal-memory pair until it shares (3,000 steps), then
+  change the two memories and train 5,000 steps more. Nobody is "first" now. *First-come account:* sharing
+  survives (weaker belief stays ≥ 0.4). *Filter account:* the weaker belief falls to the one-filter limit for the
+  new pair or below (within 0.05), in ≥ 80% of the one-layer models that were sharing. Control: "changing" to
+  the same equal-memory pair must leave sharing intact.
+- **D2 (how long a head start locks).** Head starts of 25-800 steps on the equal-memory pair, compared with the gap
+  between the two beliefs' natural learning times in wide models. If the natural gap for unequal pairs is
+  shorter than the shortest head start that locks, first come cannot explain H4 on its own.

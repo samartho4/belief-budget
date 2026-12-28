@@ -110,6 +110,12 @@ def experiments():
         q = pr[i]
         for nm, ph in (("A_first", Process((q.factors[0], silent(q.factors[1])))), ("B_first", Process((silent(q.factors[0]), q.factors[1])))):
             X["share_headstart"] += [job("share_headstart", nm, q, 520 + s, dict(d=1), dict(steps=7000), phases=[(2000, ph)], pair=i) for s in range(8)]
+    # Addendum D: filter mismatch or first come?
+    X["share_dose"] = [job("share_dose", "A_first", pr[0], 540 + s, dict(d=1), dict(steps=7000),
+                           phases=[(n, Process((pr[0].factors[0], silent(pr[0].factors[1]))))], pair=0, head_start=n) for n in (25, 50, 100, 200, 400, 800) for s in range(8)]
+    X["share_speed"] = [job("share_speed", f"share{i}", pr[i], 560 + s, dict(d=8), dict(steps=5000), evals=(25, 50, 75, 100, 150, 200, 300, 400, 600, 800, 1000), pair=i) for i in range(9) for s in range(2)]
+    X["from_shared"] = [job("from_shared", f"share{i}", pr[i], 580 + s, dict(d=1, L=L), dict(steps=8000), phases=[(3000, pr[0])], pair=i, L=L)
+                        for i in (0, 2, 4, 6, 7) for L in (1, 2) for s in range(12)]
     X["contest_wide_headstart"] = []
     for r in (2.0, 3.0):
         q = spec.contest(r, True)
