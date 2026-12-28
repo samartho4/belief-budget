@@ -394,3 +394,22 @@ base runs with neighbouring seeds. Runs that diverge are left out.
 - **Q2.** The one-bit ratio rises with the learning rate at both widths (rank correlation at least 0.9 over the
   rates that do not diverge).
 - **Q3.** At the highest rate that does not diverge, the one-bit ratio is above 0.3 for at least one width.
+
+## Addendum R — 29 Dec, 03:57, can small models forecast what a larger one will get right? Written before running
+Why: if being small is mostly being early, the direction in which each token's loss moves as small models get
+better should keep going in larger models. For safety work that would mean forecasting, token by token, what a
+larger model will get right, from smaller ones and a scaling-law estimate of its mean loss.
+
+**Set-up (`pythia/forecast.py`, committed with this addendum).** Only 14m-160m runs (both seeds, every scored
+step with mean loss at most 3.0) and the target's mean loss. Per token, a straight line of its loss against the
+model's mean loss, read at the target's mean loss, shifted to the target's mean. Baseline: the 160m's best state
+(step 100,000, both runs averaged), shifted the same way. Targets: the two 410m runs at the end. Skill = 1 − (sum
+of squared errors of the forecast) / (that of the baseline). Tokens as before, document 37 out, losses capped at
+20 nats. Also reported: the skill the other 410m run itself reaches (a ceiling set by run noise), and how well the
+forecast ranks the tokens the 410m gets at least 1 nat better (area under the curve).
+
+**Predictions.**
+- **R1.** Skill at least 0.10 for the original 410m run.
+- **R2.** Skill at least 0.10 for the 410m seed-1 run.
+- **R3.** The forecast's per-token improvement over the baseline correlates with the actual improvement at 0.3 or
+  more (original run).
