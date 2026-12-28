@@ -75,22 +75,32 @@ def rules(O):
 
 def curve(O):
     have = [n for n in TEST_MODELS if n in O["models"]]
-    fig, ax = plt.subplots(figsize=(6.4, 3.4))
+    fig, ax = plt.subplots(figsize=(6.6, 3.5))
+    ends = []
     for c, n in zip(RAMP, have):
         rows = np.array(O["models"][n]["curve"], float)
         ax.plot(rows[:, 0], rows[:, 2], color=c, lw=2, marker="o", ms=4.2, mec="white", mew=.8, zorder=3, label=label(n))
-        below = np.flatnonzero(rows[:, 2] < 0.5)
-        j = below[0] - 1 if len(below) and below[0] > 0 else len(rows) - 1
-        ax.annotate(n.split("-")[1], (rows[j, 0], rows[j, 2]), xytext=(5, 4), textcoords="offset points", va="bottom",
-                    fontsize=8.2, color=INK2, fontweight="semibold")
+        ends.append([rows[-1, 0], rows[-1, 2], n, c])
+        ax.plot([O["models"][n]["matched_step"]], [-0.065], marker="v", ms=6.5, color=c, mec="white", mew=.6,
+                clip_on=False, zorder=4)
+    # direct labels at the line ends, nudged apart
+    ends.sort(key=lambda e: e[1])
+    ys = [e[1] for e in ends]
+    for i in range(1, len(ys)):
+        ys[i] = max(ys[i], ys[i - 1] + .075)
+    for (x, _, n, c), yy in zip(ends, ys):
+        ax.annotate(n.split("-")[1], (x, yy), xytext=(7, 0), textcoords="offset points", va="center", fontsize=8.2,
+                    color=INK2, fontweight="semibold")
     ax.set_xscale("log")
     ax.axhline(0, color=AXIS, lw=.8, zorder=1)
-    ax.set_ylim(-.1, 1.12)
+    ax.set_ylim(-.1, 1.1)
     ax.set_yticks([0, .25, .5, .75, 1])
     ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
-    ax.set_xlabel("Step at which Pythia-410m had half of its final gain on the token (log scale)")
+    ax.set_xlabel("Step at which Pythia-410m first had half of its final gain on the token (log scale)")
     ax.set_ylabel("Share of the gain the small model keeps")
-    ax.legend(loc="lower left", fontsize=8, labelcolor=INK2, handlelength=1.6)
+    ax.legend(loc="lower left", fontsize=8, labelcolor=INK2, handlelength=1.6, title="Small model (triangle: step at equal loss)",
+              title_fontsize=7.8)
+    ax.get_legend().get_title().set_color(INK2)
     save(fig, "pythia_curve")
 
 

@@ -114,6 +114,34 @@ def gain_band_tests(D, y, idx50, rng):
                 thirds=third)
 
 
+def freq_controlled(D, y, idx50, rng):
+    """Exploratory: F2 within gain deciles AND bigram-frequency terciles (does learning order add to frequency?)."""
+    ref2 = D.get("ref2_final")
+    if ref2 is None:
+        ref2 = D["ref_final"]
+    g2 = D["u"] - ref2
+    m = (D["g"] > 1) & (g2 > 1)
+    ii = np.flatnonzero(m)
+    dec = np.digitize(g2[ii], np.quantile(g2[ii], np.linspace(0, 1, 11)[1:-1]))
+    cells, wins = 0, 0
+    for k in range(10):
+        sel = ii[dec == k]
+        f = D["bigram"][sel].astype(float) + rng.random(len(sel)) * 1e-3
+        ter = np.digitize(f, np.quantile(f, [1 / 3, 2 / 3]))
+        for t in range(3):
+            c = sel[ter == t]
+            if len(c) < 90:
+                continue
+            o = c[np.lexsort((rng.random(len(c)), idx50[c]))]
+            n3 = len(o) // 3
+            me, ml = np.zeros(len(y), bool), np.zeros(len(y), bool)
+            me[o[:n3]] = True
+            ml[o[-n3:]] = True
+            cells += 1
+            wins += retention(D, y, ref2, me) > retention(D, y, ref2, ml)
+    return dict(cells=cells, early_wins=wins)
+
+
 def matched(grid_means, values, target, increasing):
     for a in range(len(values) - 1):
         lo, hi = sorted((grid_means[a], grid_means[a + 1]))
@@ -212,6 +240,9 @@ def main(n_boot):
             matched_tau=matched(temp_means, D["tau"], y.mean(), increasing=True),
             bands=bands,
             domains=domain_retention(D, y), curve=retention_curve(D, y, idx50),
+            freq_controlled=freq_controlled(D, y, idx50, np.random.default_rng(2)),
+            neighbours={m2: R.score(y, R.shifted(load_loss(m2, FINAL), y.mean(), w1), R.null(D["ref_final"], y.mean(), w1), w1)
+                        for m2 in TEST_MODELS if m2 != name and loss_path(m2, "test", FINAL).exists()},
         )
         print(name, json.dumps({k: round(v, 3) for k, v in sc.items()}), "ratio", round(out["models"][name]["ratio"], 2),
               "F2", bands["f2_deciles"], "F5", bands["f5_deciles"], "thirds", np.round(bands["thirds"], 3), flush=True)
