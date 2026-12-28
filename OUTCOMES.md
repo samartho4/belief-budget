@@ -417,3 +417,13 @@ two extra toy checks, so its sections 1.6 and 2.6 are empty). All frozen numbers
   The reproducible departure from the path contains the effect of size but also the end-of-training learning-rate
   phase and interpolation between the 410m's checkpoints (for the 14m, the nearest 410m checkpoint instead of
   interpolation raises its systematic share from 0.084 to 0.139).
+
+# Second course pairs (Addendum T)
+
+Numbers from `pythia/phase7.py course2` (`results/pythia/outcomes_t.json`); ratios over original vs seed 2.
+
+| Prediction | Outcome | Numbers (steps 2k, 8k, 32k; first pair in brackets) |
+| --- | --- | --- |
+| T1 second same-order pair within 0.1 of the first | pass | 0.57, 0.75, 0.82 (0.52, 0.71, 0.79) |
+| T2 second other-order pair within 0.1 of the first | pass | 0.79, 0.91, 0.97 (0.76, 0.89, 0.94) |
+| T3 same order below other order at each step | pass | all three steps |
