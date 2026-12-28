@@ -206,3 +206,29 @@ per-token residual from learned first, or any loss with shortened context.
 
 Also reported, without a pass mark: retention by kind for each model and for its learned-first prediction, and
 how much the 14m model uses context beyond 64 tokens compared with the 410m.
+
+## Addendum I — 28 Dec, 19:20, the universal path and where small models leave it; written before computing any of it
+Question: how much of a small model's departure from learned first is systematic rather than training-run noise,
+when does it appear, is it shared across sizes, and is it driven by a shortage of dimensions?
+
+**Set-up (fixed now; code in `pythia/phase4.py`, committed with this addendum).**
+- Residual r[S,s,p] = loss of small model S, training run s, minus learned first from the 410m path p at the
+  small model's mean loss. Run 0 (original) is paired with path 0 and run 1 (PolyPythias seed 1) with path 1,
+  so the two residuals share no training run. Their covariance is the systematic departure; it is reported as a
+  share of the baseline's error (the 410m final loss plus a constant), beside the path's share and the noise.
+- Dimension demand of a token for a model of width k = the 410m model's loss on it through its best rank-k
+  read-out (closed form, Addendum F) minus its full loss.
+- Tokens with gains above 1 nat in both 410m runs; 95% intervals resample the 76 documents.
+
+**Predictions.**
+- **I1.** For 31m and 70m the systematic departure is real (interval above 0) and between 5% and 30% of the
+  baseline's error at the end of training.
+- **I2.** It is shared across sizes: the departures of 31m and 70m, and of 70m and 160m, correlate (interval above
+  0, runs and paths that share nothing), by at least half as much as the two runs of the same size do.
+- **I3.** It grows during training: for 31m, 70m and 160m, the systematic variance at the end is at least twice
+  that at the model's own step 4,000.
+- **I4.** Dimension demand at the model's own width predicts the run-averaged departure (positive coefficient,
+  interval above 0), with fixed effects for gain decile, learning time, frequency, domain and kind, for 31m, 70m
+  and 160m.
+- **I5 (replication of an effect already seen in Addendum H, so not a fresh test).** Frequent tokens depart
+  downwards relative to rare ones (interval below 0) for 31m, 70m and 160m.
