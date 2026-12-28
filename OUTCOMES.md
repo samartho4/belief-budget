@@ -196,5 +196,6 @@ Also reported:
   have put persistence at step 120,000 near 0.5.
 
 After seeing the results:
-- The one miss, the 160m at step 100,000, falls where the original 160m run gets worse (mean loss 2.502 at step
-  100,000, 2.531 at the end): a slump in one run rewrites more of the difference than the clock allows.
+- The one miss, the 160m at step 100,000, falls where both 160m runs get worse (mean loss 2.502 to 2.531 and
+  2.474 to 2.502 between step 100,000 and the end): that late slump rewrites more of the difference than the
+  clock allows, and is also when the 160m's systematic departure grows most (Addendum I).

@@ -146,7 +146,33 @@ def robustness(D, get, synthetic):
     for name, mask in [("without_doc37", D["m"] & (D["doc"] != 37)), ("all_tokens", np.ones_like(D["m"]))]:
         e = stats(get, mask, np.ones(mask.sum()), synthetic)
         out[name] = {"lasting_share": e["lasting_share"], "d_same": e["d_same"], "d_diff": e["d_diff"]}
+    out["without_weight_seed1"] = without_ws1(D, get, synthetic)
     return out
+
+
+def without_ws1(D, get, synthetic, n_boot=300):
+    """Added after seeing the results (DECISIONS.md, D54): weight-seed 1 ends 0.07 nats worse than every other
+    160m run and disagrees with each about twice as much, and it sits in 3 of the 6 same-start pairs but only 2 of
+    the 9 other-start pairs. The same lasting share, with every pair that involves it left out."""
+    global PAIR_SAME, PAIR_DIFF
+    keep_s, keep_d = PAIR_SAME, PAIR_DIFF
+    ws = "pythia-160m-weight-seed1"
+    PAIR_SAME = [p for p in keep_s if ws not in p]
+    PAIR_DIFF = [p for p in keep_d if ws not in p]
+    try:
+        m = D["m"]
+        doc = D["doc"][m]
+        ndoc = int(D["doc"].max()) + 1
+        est = stats(get, m, np.ones(m.sum()), synthetic)
+        rng = np.random.default_rng(1)
+        v = []
+        for _ in range(n_boot):
+            cnt = rng.multinomial(ndoc, np.full(ndoc, 1 / ndoc)).astype(np.float64)
+            v.append(stats(get, m, cnt[doc], synthetic)["lasting_share"])
+        return {"lasting_share": est["lasting_share"], "ci": [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))],
+                "d_same": est["d_same"], "d_diff": est["d_diff"], "n_same": len(PAIR_SAME), "n_diff": len(PAIR_DIFF)}
+    finally:
+        PAIR_SAME, PAIR_DIFF = keep_s, keep_d
 
 
 def checks(res):
