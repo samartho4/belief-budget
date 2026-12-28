@@ -265,3 +265,9 @@ Format: what was open, what I chose, what else I considered, why.
   (F1-F6) stay as they were scored.
 - Considered: keeping the draft and adding caveats at the end (the headline would still overclaim); dropping the
   ceiling comparison (it is informative once called what it is).
+
+## D39. How to put intervals on the Pythia scores
+- Frozen: resample the 96 sequences (refitting every rule's parameter each time).
+- Added: resample the 76 documents instead, because long documents span many sequences and their tokens are
+  not independent. Intervals widen (up to 2.6 times for the weakest rules) but no comparison changes.
+- Considered: per-token resampling (far too narrow); resampling domains (only 10, too few).
