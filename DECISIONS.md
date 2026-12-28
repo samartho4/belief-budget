@@ -461,3 +461,12 @@ Format: what was open, what I chose, what else I considered, why.
   settle (longer training, continual numerical noise, size).
 - Considered: claiming the learning rate as the explanation of Pythia's instability (the toy shows only that the
   rate is one switch).
+
+## D64. Forecasting from small models (Addendum R)
+- Chose: the simplest forecast that follows from "being small is being early" (each token's loss as a straight line
+  in mean loss over the best small-model states, read at a mean loss a scaling law would give), against the
+  nearest small model; the other 410m run as the ceiling.
+- Considered: fitting curves per token (too few states near the frontier); using the 410m's own early checkpoints
+  (not a forecast from small models); classification of big gains only (reported as a secondary number).
+- Reading (29 Dec, 06:10): all three predictions failed. Learned first runs backwards, not forwards: a small model
+  is a larger one's past, but its own trends do not show what the larger model learns next.

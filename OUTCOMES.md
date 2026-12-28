@@ -360,3 +360,23 @@ The split of Addendum I recomputed with losses capped at 20 nats and document 37
 | 70m | 0.594 | 0.072 | 0.334 | 0.89 | 0.950 |
 | 160m | 0.377 | 0.072 | 0.551 | 0.84 (0.88 at step 100,000) | 0.955 |
 | 410m | - | - | - | - | 0.961 |
+
+# Can small models forecast what a larger one will get right? (Addendum R)
+
+Numbers from `pythia/forecast.py` (`results/pythia/outcomes_r.json`). Skill is against the 160m's best state
+shifted to the target's mean loss.
+
+| Prediction | Outcome | Numbers |
+| --- | --- | --- |
+| R1 skill at least 0.10 (original 410m) | **fail** | -0.29 |
+| R2 skill at least 0.10 (410m seed 1) | **fail** | -0.30 |
+| R3 forecast improvement correlates with the actual at 0.3 or more | **fail** | 0.23 |
+
+Also reported: the other 410m run, used as a forecast, reaches 0.48 and 0.47 (the most any forecast could hope for
+given run noise). Ranking the tokens the 410m gets at least 1 nat better (10% of tokens): area under the curve 0.67.
+
+After seeing the results (exploratory, `/home/claude/scratch/forecast_explore.py`):
+- The 160m's own late training (steps 16,000 to 100,000) moves the wrong way: its per-token change correlates -0.07
+  with what the 410m gains beyond it. The step from 70m to 160m correlates 0.08. Shrinking either forecast does not
+  make the skill positive.
+- For reference, the 410m's own step-64,000 state predicts its end with skill 0.65.
