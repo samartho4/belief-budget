@@ -9,3 +9,4 @@ results/pythia/loss/
 results/pythia/grids.npz
 results/pythia/counts.npz
 results/pythia/kinds.npy
+results/chaos_loss/
