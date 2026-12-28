@@ -55,6 +55,7 @@ def build():
     D = dict(u=u, ref_final=traj[-1], g=u - traj[-1], traj=traj, steps=np.array(steps), bigram=bigram,
              temp_grid=G["temp"].astype(np.float64), code_grid=G["code"].astype(np.float64), k=G["k"],
              tau=G["tau"], seq=np.repeat(np.arange(S), L - 1), domain=T["test_domain"][:, 1:].reshape(-1),
+             doc=np.unique(T["test_doc"][:, 1:].reshape(-1), return_inverse=True)[1],
              copyable=copyable(toks))
     ind = runs().get("indep", {})
     if REF in ind and scored_steps(ind[REF], "test"):
@@ -180,6 +181,16 @@ def main(n_boot):
             for k in boots:
                 boots[k].append(s_b.get(k, np.nan))
         B = {k: np.array(v) for k, v in boots.items()}
+        # Not frozen: documents rather than sequences resampled (long documents span many sequences).
+        ndoc = int(D["doc"].max()) + 1
+        boots_doc = {k: [] for k in ["learned_first"] + R.RIVALS}
+        for _ in range(max(n_boot // 2, 1)):
+            cnt = rng.multinomial(ndoc, np.full(ndoc, 1 / ndoc)).astype(np.float64)
+            s_b, _ = evaluate(y, D, cnt[D["doc"]])
+            for k in boots_doc:
+                boots_doc[k].append(s_b.get(k, np.nan))
+        Bd = {k: np.array(v) for k, v in boots_doc.items()}
+        ratio_doc = Bd["learned_first"] / np.max(np.stack([Bd[k] for k in R.RIVALS]), 0)
         rivals = {k: sc[k] for k in R.RIVALS if k in sc}
         best_rival = max(rivals, key=rivals.get)
         diff = B["learned_first"] - np.max(np.stack([B[k] for k in rivals]), 0)
@@ -194,6 +205,8 @@ def main(n_boot):
             best_rival=best_rival, ratio=float(sc["learned_first"] / rivals[best_rival]),
             ratio_ci=[float(np.percentile(ratio, 2.5)), float(np.percentile(ratio, 97.5))],
             diff_ci=[float(np.percentile(diff, 2.5)), float(np.percentile(diff, 97.5))],
+            ci_doc={k: [float(np.nanpercentile(v, 2.5)), float(np.nanpercentile(v, 97.5))] for k, v in Bd.items()},
+            ratio_ci_doc=[float(np.nanpercentile(ratio_doc, 2.5)), float(np.nanpercentile(ratio_doc, 97.5))],
             best_param=best_param(y, D, w1),
             matched_k=k_match, code_loss_at_width=(float(code_means[kpos]) if kpos is not None else None),
             matched_tau=matched(temp_means, D["tau"], y.mean(), increasing=True),
