@@ -477,3 +477,52 @@ Format: what was open, what I chose, what else I considered, why.
   drop "95-96% shared"; give the bottom line with its anchor dependence.
 - Considered: restarting the review to finish its two extra toy checks (the review was stopped; not restarted
   without being asked); re-freezing the forecast with shrinkage (would be a new prediction on seen data).
+
+## D66. Putting the history under the user's name (29 Dec, 05:08)
+- Open: 77 commits were made as "belief-budget <research@local>", which GitHub links to nobody.
+- Chose: rewrite author and committer of every commit to Samarth Sharma with the account's GitHub no-reply address
+  (142962370+samartho4@users.noreply.github.com), keeping author dates, commit dates, messages and file contents.
+  Checked commit by commit: dates and messages identical, trees identical apart from the one file in D67. After the
+  push GitHub links all commits to samartho4.
+- Considered: the account's own email (would be published in every commit, and GitHub can refuse such pushes when
+  email privacy is on); keeping the old identity with Co-authored-by trailers (no contribution-graph credit);
+  squashing to one commit (would erase the record that each prediction was committed before its data).
+
+## D67. What goes on main (29 Dec, 05:08)
+- Chose: take `results/pythia/text.npz` (token ids of 172k tokens of Pile text) out of main's history. `python
+  pythia/data.py` rebuilds it; a rebuild from the cached download was identical, and data.py now checks the result
+  against SHA-256 sums in `results/pythia/text_sha256.json`. Per-token losses and other intermediate data stay off
+  main (D72).
+- Considered: keeping it (easiest reproduction, but redistributes third-party text if the repository is made public,
+  and a published file cannot be recalled); git LFS (one more tool for every reader).
+
+## D68. Visibility, name and branch (29 Dec, 05:15)
+- Chose: a private repository, samartho4/belief-budget, default branch main. Making it public later is one setting;
+  the reverse cannot recall copies. Created through the web page, since this session's GitHub access cannot create
+  repositories.
+- Considered: public at once (the first request asked for community engagement; the next message allowed private).
+
+## D69. Credit, voice and licence (29 Dec, 05:17)
+- Chose: Samarth Sharma, the name on the GitHub profile, as author of the commits, the licence and the citation
+  file; a short note in README and REPORT that Claude produced the experiments, code and text as a research agent on
+  Samarth's brief, and that the report's "I" is the agent's. MIT for code, CC BY 4.0 for text and figures.
+- Considered: no note (the report's first person would then read as Samarth's); Claude as an author in
+  CITATION.cff (citation practice does not list AI systems as authors); Apache-2.0 (heavier, patent clause); no
+  licence (nobody could reuse anything).
+
+## D70. What a newcomer gets on main (29 Dec, 05:17)
+- Chose: README with the findings first and the full report as REPORT.md (exported from the Claude doc, figures
+  taken from `figures/`); downloads default to `~/.cache/belief-budget`; the analyses no longer import PyTorch;
+  C-trainer tests skip on CPUs without AVX-512; pinned versions in requirements.txt; reviews and exploratory scripts
+  in their own folders; the early toy-phase draft removed.
+- Considered: CI on GitHub Actions and issue templates (started, dropped at the user's request); a portable C
+  trainer without AVX-512 (left as an open task).
+
+## D71. A branch to carry the work into a new session (29 Dec, 05:17)
+- Chose: branch `agent-workspace` with HANDOVER.md (state, standing instructions, next steps), and the data needed to
+  rerun every analysis without downloads: per-token losses, grids, counts, the evaluation text, the toy per-token
+  losses (about 130 MB). CLAUDE.md on main points a new agent session at it. Left out: the 410m feature caches
+  (517 MB, single files over GitHub's 100 MB limit; bestcode.py rebuilds them) and the raw Pile prefix (92 MB;
+  data.py downloads it).
+- Considered: everything on main (heavy for readers); a second private repository (the user asked for a branch);
+  git LFS.
