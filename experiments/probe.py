@@ -26,7 +26,7 @@ def probe_run(r, ev, code=None):
     allL = res.transpose(1, 2, 0, 3).reshape(B * T, S * d); fin = res[-1].reshape(B * T, d); out = {}
     for nm, X in (("final", fin), ("all_layers", allL)):
         out[nm] = [r2(X, e.reshape(B * T, -1)[:, :-1], ntr) for e in ev.etas]          # n-1 free coordinates of the belief
-        if code is not None: out[nm + "_code"] = r2(X, code, ntr)
+        if code is not None: out[nm + "_code"] = max(r2(X, c, ntr) for c in code)      # equivalent codes: sum or difference
     return out
 
 
@@ -38,7 +38,8 @@ def main():
         if nm not in cache:
             proc = spec.pload(r["factors"]); ev = CT.Evaluator(proc, spec.T, B=512, seed=EVAL_SEED)
             ps = [p.reshape(-1, 2) for p in ev.ps]; lin = Th.linear_optimum(proc, ps, 1)
-            cache[nm] = (ev, Th.logit_coords(ps) @ lin["A"], lin["retention"])
+            X = Th.logit_coords(ps); flip = np.r_[np.ones(2), -np.ones(2)]          # negating one belief gives an equally good code
+            cache[nm] = (ev, [X @ lin["A"], (X * flip) @ lin["A"]], lin["retention"])
         ev, code, _ = cache[nm]
         out["share"].append(dict(arm=r["tags"]["arm"], pair=r["tags"]["pair"], seed=r["seed"], retention=r["final"]["retention"], **probe_run(r, ev, code)))
     st = load("staircase")
@@ -53,6 +54,10 @@ def main():
 if __name__ == "__main__":
     o = main()
     print("width-1 stream, by pair: retention | R2 true beliefs (final) | R2 true (all layers) | R2 mixture (final)")
-    for r in o["share"]:
-        if r["arm"] == "stream1": print(r["pair"], r["seed"], np.round(r["retention"], 2), np.round(r["final"], 2), np.round(r["all_layers"], 2), round(r["final_code"], 3))
-    for r in o["staircase"]: print(r["d"], r["seed"], np.round(r["retention"], 2), np.round(r["all_layers"], 2))
+    S = [r for r in o["share"] if r["arm"] == "stream1" and r["pair"] <= 2 and min(r["retention"]) > .3]
+    T = np.array([r["final"] for r in S]).squeeze(); A = np.array([r["all_layers"] for r in S]).squeeze(); C = np.array([r["final_code"] for r in S])
+    print(len(S), "sharing models: true beliefs, final stream: mean %.2f max %.2f | all layers: mean %.2f, above .7 in %d models | mixture: mean %.3f min %.3f" % (T.mean(), T.max(), A.mean(), (A.max(1) > .7).sum(), C.mean(), C.min()))
+    D = [(max(np.array(r["all_layers"]).ravel()[k], 0), r["retention"][k]) for r in o["staircase"] for k in range(8)]; D = np.array(D)
+    gone = D[D[:, 1] < .02]; kept = D[D[:, 1] > .9]
+    print("staircase: beliefs with retention < .02:", len(gone), "max all-layer R2 %.3f, mean %.4f" % (gone[:, 0].max(), gone[:, 0].mean()), "| retention > .9:", len(kept), "min R2 %.3f" % kept[:, 0].min())
+    for d in range(1, 9): print(d, np.round(np.mean([np.array(r["all_layers"]).ravel() for r in o["staircase"] if r["d"] == d], 0), 2))

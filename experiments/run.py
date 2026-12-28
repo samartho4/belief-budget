@@ -104,6 +104,10 @@ def experiments():
     X["slack"] = ([job("slack", "hard", spec.two_easy_one_hard(True), 700 + s, dict(d=d, L=L), dict(steps=7000), d=d, L=L)
                    for d in (1, 2, 3, 4, 6, 8) for L in (2, 3) for s in range(8)] +
                   [job("slack", "plain", spec.two_easy_one_hard(False), 700 + s, dict(d=d, L=2), dict(steps=7000), d=d, L=2) for d in (1, 2, 3, 4) for s in range(8)])
+    # follow-ups decided after seeing the main runs (exploratory)
+    X["staircase_long"] = [job("staircase_long", v, st, 100 + s, dict(d=d, **m), dict(steps=n), variant=v, d=d)
+                           for d in (6, 8) for v, m, n in (("24000 steps", {}, 24000), ("8 heads", dict(H=8), 6000)) for s in range(2)]
+    X["bits_long"] = [job("bits_long", "bits", dvb, 400 + s, dict(d=16, channel=True), dict(steps=24000), snr=q, snr_=q) for q in (1, 2, 4) for s in range(2)]
     R = []
     variants = dict(heads8=(dict(H=8), {}), layers1=(dict(L=1), {}), layers3=(dict(L=3), {}), mlp256=(dict(m=256), {}),
                     long=({}, dict(steps=20000)), batch256=({}, dict(B=256)), lr_low=({}, dict(lr=2e-3)))
