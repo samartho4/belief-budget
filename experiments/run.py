@@ -122,6 +122,12 @@ def experiments():
         X["contest_wide_headstart"] += [job("contest_wide_headstart", "fast_first", q, 600 + s, dict(d=8), dict(steps=7000), phases=[(2000, Process((q.factors[0], silent(q.factors[1]))))], r=r) for s in range(6)]
     X["layers_more"] = [job("layers_more", f"share{i}", pr[i], 900 + s, dict(d=1, L=L, noqk=nq), dict(steps=6000), save=True, pair=i, L=L, position_only=nq)
                         for nq in (False, True) for i in (4, 6) for L in (1, 2, 3) for s in range(12)]
+    # does the main rule hold in an ordinary architecture? (LayerNorm + learned absolute positions)
+    G = dict(ln=True, abspos=True)
+    X["gpt2_scarcity"] = [job("gpt2_scarcity", "dims", dvb, 850 + s, dict(d=d, **G), dict(steps=8000), d=d) for d in (3, 4, 5, 6, 8) for s in range(3)]
+    X["gpt2_wide"] = ([job("gpt2_wide", f"plain{i}", plain[i], 860 + s, dict(d=plain[i].D + 8, **G), dict(steps=8000), evals=ev_wide + (5000, 6500), d=plain[i].D + 8) for i in (0, 2, 3, 4) for s in range(2)] +
+                      [job("gpt2_wide", f"mixed{i}", mixed[i], 860 + s, dict(d=mixed[i].D + 8, **G), dict(steps=8000), evals=ev_wide + (5000, 6500), d=mixed[i].D + 8) for i in range(4) for s in range(2)])
+    X["gpt2_mixed"] = [job("gpt2_mixed", f"mixed{i}", mixed[i], 870 + s, dict(d=d, **G), dict(steps=8000), d=d) for i in range(4) for d in range(2, mixed[i].D + 4) for s in range(2)]
     # follow-ups decided after seeing the main runs (exploratory)
     X["staircase_long"] = [job("staircase_long", v, st, 100 + s, dict(d=d, **m), dict(steps=n), variant=v, d=d)
                            for d in (6, 8) for v, m, n in (("24000 steps", {}, 24000), ("8 heads", dict(H=8), 6000)) for s in range(2)]

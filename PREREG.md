@@ -100,3 +100,11 @@ unequal pairs do not share, that a head start could teach *any* model to ignore 
 - **D2 (how long a head start locks).** Head starts of 25-800 steps on the equal-memory pair, compared with the gap
   between the two beliefs' natural learning times in wide models. If the natural gap for unequal pairs is
   shorter than the shortest head start that locks, first come cannot explain H4 on its own.
+
+## Addendum E — 28 Dec, 07:21, after the robustness runs, before running these
+- On four easy processes, GPT-2-style models (LayerNorm, learned absolute positions) do not separate the best
+  d-number code (error 0.11) from rate-distortion (0.12). Two sharper checks in that architecture:
+- **E1.** On the 2-way/12-way process the 2-way belief is still kept first: at the smallest width where anything is
+  kept, its retention exceeds 0.8 while the 12-way belief stays below 0.2.
+- **E2.** On four processes with hard beliefs, "learned first" (order taken from wide GPT-2-style models) has less than half
+  the error of the best d-number code.
