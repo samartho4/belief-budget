@@ -393,3 +393,15 @@ Format: what was open, what I chose, what else I considered, why.
 - Chose: report the pattern as "runs forget where they started within a few thousand steps, and their quirks are
   rewritten on a learning-rate clock", with the two misses stated where they occur.
 - Considered: re-fitting the clock without the slumping 160m points (would hide the one miss).
+
+## D56. Treating the weight-seed runs as same-start, same-data-order runs (Addendum N)
+- Seen first: weight-seed 1 changes on the same tokens as the original far more than any other pair (0.51 late,
+  0.16 mid-training, against 0.01-0.19), while disagreeing with it only a little less than unrelated runs.
+- Chose: test the model cards' statement that these runs keep the original's data order on a fresh run
+  (weight-seed 2), with predictions frozen before scoring it, rather than assume it; and ask how much disagreement
+  survives sharing both start and data order.
+- Considered: trusting the cards (Tang et al. 2026 report that the first update already differs, so I would not);
+  reconstructing the data order from the Pile index (several GB of downloads against a nearly used quota).
+- Pass marks: change correlation with the original at least 0.3 and 0.15 above that with seed 1 (late), 0.08
+  above (mid-training), from the gap seen for weight-seed 1; disagreement at least 0.75 of an unrelated pair's,
+  below the 0.89 seen for weight-seed 1, to leave room for chance.
